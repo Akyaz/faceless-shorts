@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-02T21:08:51Z",
-  "run": "41485358031",
-  "event": "workflow_dispatch",
-  "mode": "culture",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/41485358031",
-  "videos": [
-   {
-    "title": "Sevdam Karadeniz Final Yapıyor: Ekip Trabzon'dan Ayrıldı",
-    "url": "https://youtu.be/C4F39vgriEs",
-    "instagram": "https://www.instagram.com/reel/DfQPKHKFci9/"
-   }
-  ]
- },
- {
   "time": "2026-11-02T23:33:26Z",
   "run": "41545716997",
   "event": "schedule",
@@ -4418,5 +4403,21 @@
     "instagram": "https://www.instagram.com/reel/DgSHvwihlMQ/"
    }
   ]
+ },
+ {
+  "time": "2026-11-28T21:30:49Z",
+  "run": "46191563116",
+  "event": "schedule",
+  "mode": "culture",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46191563116",
+  "videos": [
+   {
+    "title": "Menekşe Dizisinin Yayın Tarihi Belli Oldu: 7 Aralık'ta Başlıyor",
+    "url": "https://youtu.be/s_ep3F9kooQ",
+    "instagram": "https://www.instagram.com/reel/DgTOWBATxw0/"
+   }
+  ],
+  "slot": "17:00"
  }
 ]

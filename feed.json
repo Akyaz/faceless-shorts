@@ -1,22 +1,5 @@
 [
  {
-  "time": "2026-11-03T00:43:49Z",
-  "run": "41552585560",
-  "event": "schedule",
-  "mode": "longform",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/41552585560",
-  "videos": [
-   {
-    "title": "The Library of Alexandria: Did It Really Burn in a Single Day?",
-    "url": "https://youtu.be/k7vMNLmDjyc",
-    "instagram": null
-   }
-  ],
-  "slot": "21:00",
-  "script": "scripts/longform/en-library-of-alexandria.json"
- },
- {
   "time": "2026-11-03T14:45:25Z",
   "run": "41656020153",
   "event": "schedule",
@@ -4407,5 +4390,22 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46198697642",
   "videos": [],
   "slot": "20:30"
+ },
+ {
+  "time": "2026-11-28T22:56:39Z",
+  "run": "46197776575",
+  "event": "schedule",
+  "mode": "longform",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46197776575",
+  "videos": [
+   {
+    "title": "Derinkuyu: Bir Evin Bodrumundan Çıkan Yeraltı Şehri",
+    "url": "https://youtu.be/7MRb-nIehZc",
+    "instagram": null
+   }
+  ],
+  "slot": "20:00",
+  "script": "scripts/longform/tr-derinkuyu.json"
  }
 ]

@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-02T23:58:32Z",
-  "run": "41549063335",
-  "event": "schedule",
-  "mode": "debate",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/41549063335",
-  "videos": [
-   {
-    "title": "İl Olmaya Aday 19 İlçe: Hangileri İl Statüsü Kazanmalı?",
-    "url": "https://youtu.be/H0B3fgcUZmQ",
-    "instagram": "https://www.instagram.com/reel/DfQikx-EVnu/"
-   }
-  ],
-  "slot": "20:30"
- },
- {
   "time": "2026-11-03T00:05:29Z",
   "run": "41549855560",
   "event": "schedule",
@@ -4412,6 +4396,22 @@
   "status": "failure",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46195708009",
   "videos": [],
+  "slot": "19:00"
+ },
+ {
+  "time": "2026-11-28T22:32:19Z",
+  "run": "46196862160",
+  "event": "schedule",
+  "mode": "sportstory",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46196862160",
+  "videos": [
+   {
+    "title": "Amedspor Deplasmanda Gaziantep FK'yi 2-1 Mağlup Etti",
+    "url": "https://youtu.be/nGbgVUns2sU",
+    "instagram": "https://www.instagram.com/reel/DgTVZpfR60M/"
+   }
+  ],
   "slot": "19:00"
  }
 ]

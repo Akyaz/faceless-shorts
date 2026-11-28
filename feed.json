@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-03T16:45:08Z",
-  "run": "41676200036",
-  "event": "schedule",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/41676200036",
-  "videos": [
-   {
-    "title": "Ahtapotlar Hakkında Az Bilinenler",
-    "url": "https://youtu.be/ZMkoZaclIjk",
-    "instagram": "https://www.instagram.com/reel/DfSVxJQjuHT/"
-   }
-  ],
-  "slot": "12:00"
- },
- {
   "time": "2026-11-03T17:53:34Z",
   "run": "41688300866",
   "event": "schedule",
@@ -4407,5 +4391,21 @@
    }
   ],
   "slot": "20:30"
+ },
+ {
+  "time": "2026-11-28T23:06:13Z",
+  "run": "46199197701",
+  "event": "schedule",
+  "mode": "story",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46199197701",
+  "videos": [
+   {
+    "title": "Real Madrid Alaves'e 2-1 Yenildi: Arda Güler İlk 11'de",
+    "url": "https://youtu.be/yjllBiuRmxk",
+    "instagram": "https://www.instagram.com/reel/DgTZQqFuWhN/"
+   }
+  ],
+  "slot": "21:00"
  }
 ]

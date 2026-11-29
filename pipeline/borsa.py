@@ -753,6 +753,8 @@ def stock_news(stock, since, kap_items=()):
     if problems:
         print(f"{stock['code']} haber cümlesi reddedildi ({'; '.join(problems)}): {sentence}")
         return None
+    # Model "Şirket'in" yazdı: cins isme kesme işareti konmaz (29 Kasım 2026 denemesi)
+    sentence = re.sub(r"^Şirket['’]", "Şirket", sentence)
     if not sentence.endswith("."):
         sentence += "."
     print(f"{stock['code']} haberi: {sentence} <- {head['title'][:160]} ({head['source']})")

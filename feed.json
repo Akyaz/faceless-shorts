@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-04T14:44:20Z",
-  "run": "41849762430",
-  "event": "workflow_dispatch",
-  "mode": "culture",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/41849762430",
-  "videos": [
-   {
-    "title": "Angelina Jolie ve Brad Pitt'in kızı Vivienne soyadını sildirdi",
-    "url": "https://youtu.be/tpF3WUYNryw",
-    "instagram": "https://www.instagram.com/reel/DfUsvdlmf-5/"
-   }
-  ],
-  "slot": "17:00"
- },
- {
   "time": "2026-11-04T14:49:51Z",
   "run": "41849768809",
   "event": "workflow_dispatch",
@@ -4400,5 +4384,21 @@
    }
   ],
   "slot": "17:00"
+ },
+ {
+  "time": "2026-11-29T22:22:10Z",
+  "run": "46316879065",
+  "event": "schedule",
+  "mode": "sportstory",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46316879065",
+  "videos": [
+   {
+    "title": "Fenerbahçe Erzurumspor FK'yı 3-0 Mağlup Etti",
+    "url": "https://youtu.be/zz5ozvdYNOA",
+    "instagram": "https://www.instagram.com/reel/DgV4_Sxhco7/"
+   }
+  ],
+  "slot": "19:00"
  }
 ]

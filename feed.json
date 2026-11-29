@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-04T11:55:43Z",
-  "run": "41824264896",
-  "event": "workflow_dispatch",
-  "mode": "story",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/41824264896",
-  "videos": [
-   {
-    "title": "Kar ne zaman yağacak? Meteoroloji'den fırtına ve sağanak uyarısı",
-    "url": "https://youtu.be/sFqFPul7WVc",
-    "instagram": "https://www.instagram.com/reel/DfUZcKYlRVm/"
-   }
-  ],
-  "slot": "10:00"
- },
- {
   "time": "2026-11-04T14:44:20Z",
   "run": "41849762430",
   "event": "workflow_dispatch",
@@ -4400,5 +4384,21 @@
     "instagram": "https://www.instagram.com/reel/DgVVN7Svvc3/"
    }
   ]
+ },
+ {
+  "time": "2026-11-29T21:38:01Z",
+  "run": "46312346474",
+  "event": "schedule",
+  "mode": "culture",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46312346474",
+  "videos": [
+   {
+    "title": "Susuz Yaz Dizisinin Kadrosu ve Yayın Tarihi Netleşti",
+    "url": "https://youtu.be/MhU7kC8Essg",
+    "instagram": "https://www.instagram.com/reel/DgVz9dLpxJm/"
+   }
+  ],
+  "slot": "17:00"
  }
 ]

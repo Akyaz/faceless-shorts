@@ -76,6 +76,21 @@ class Script(unittest.TestCase):
                          "Katmerciler")
 
 
+class Crosses(unittest.TestCase):
+    def test_cross_up_and_down(self):
+        self.assertEqual(borsa.crossed([100.0] * 50 + [95.0, 110.0], 50), 1)
+        self.assertEqual(borsa.crossed([100.0] * 50 + [105.0, 90.0], 50), -1)
+        self.assertEqual(borsa.crossed([100.0] * 50 + [105.0, 106.0], 50), 0)  # zaten üstünde: kırılım değil
+        self.assertEqual(borsa.crossed([100.0] * 10, 50), 0)  # veri yetmez
+
+    def test_cross_paragraph(self):
+        a, b = stock("ASELS", 0.05), stock("TUPRS", 0.03)
+        cx = {(50, 1): [a, b], (50, -1): [], (200, 1): [a], (200, -1): []}
+        text = borsa.cross_script(cx)
+        self.assertEqual(text, "Elli günlük ortalamayı bugün iki hisse yukarı kırdı. İki yüz günlüğü yukarı kıran: Aselsan.")
+        self.assertEqual(borsa.cross_script({k: [] for k in cx}), "")
+
+
 class Week(unittest.TestCase):
     def test_week_change_from_previous_friday(self):
         b = bars([100.0] * 10 + [110.0])

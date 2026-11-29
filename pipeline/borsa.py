@@ -34,7 +34,8 @@ W, H = render.W, render.H
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15"
 YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range=1y&interval=1d"
 BIST100_PAGE = "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/Temel-Degerler-Ve-Oranlar.aspx?endeks=01"
-MAX_WORDS = 100  # sayılar yazıyla okunuyor: "10.452" on bin dört yüz elli iki, beş kelime
+# Kırılım paragrafı eklenince sınır 115 (kanal sahibi daha çok teknik bilgi istedi, 29 Kasım 2026)
+MAX_WORDS = 115  # sayılar yazıyla okunuyor: "10.452" on bin dört yüz elli iki, beş kelime
 LARGE = 30  # teknik görünüm yalnızca 20 günlük ortalama işlem hacmi en yüksek 30 hisseden (BIST 30'a yakın)
 MONTHS = render.TR_MONTHS
 DAYS = ["pazartesi", "salı", "çarşamba", "perşembe", "cuma", "cumartesi", "pazar"]
@@ -306,8 +307,58 @@ def level_decimals(price):
     return 0 if price >= 100 else 1 if price >= 10 else 2
 
 
-def script(data, gainers, losers, featured, volume, compact=False):
-    """Dört paragraf, her sayı veriden; ekrandaki sayılar aynı yuvarlamada. Sayılar yazıyla okunduğu için kısa
+def crossed(closes, n):
+    """Bugün n günlük ortalamayı kırdı mı: 1 yukarı, -1 aşağı, 0 hayır (dünkü kapanış dünkü ortalamaya göre)."""
+    if len(closes) < n + 1:
+        return 0
+    now, before = sum(closes[-n:]) / n, sum(closes[-n - 1:-1]) / n
+    if closes[-2] <= before and closes[-1] > now:
+        return 1
+    if closes[-2] >= before and closes[-1] < now:
+        return -1
+    return 0
+
+
+def crosses(data):
+    """BIST 100'de bugün 50 ve 200 günlük ortalamayı yukarı ve aşağı kıranlar, işlem hacmine göre sıralı.
+    Kanal sahibi teknik görünümün yalnızca bir hisse için söylenmesini az buldu (29 Kasım 2026)."""
+    out = {(n, side): [] for n in (50, 200) for side in (1, -1)}
+    for st in sorted(data["stocks"], key=lambda x: x["turnover"], reverse=True):
+        for n in (50, 200):
+            side = crossed(st["bars"]["c"], n)
+            if side:
+                out[(n, side)].append(st)
+    return out
+
+
+def _names(items, limit=3):
+    """"Aselsan, Tüpraş ve Pegasus"; fazlası sayıyla söylenir."""
+    names = [x["name"] for x in items[:limit]]
+    if len(items) > limit:
+        return ", ".join(names) + f" dahil {say_int(len(items))} hisse"
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " ve " + names[-1]
+
+
+def cross_script(cx, compact=False):
+    """Ortalama kırılımları paragrafı; hiç kırılım yoksa boş."""
+    if not any(cx.values()):
+        return ""
+    parts = []
+    up, down = len(cx[(50, 1)]), len(cx[(50, -1)])
+    if up or down:
+        side = lambda k, w: f"{say_int(k)} hisse {w}" if k else ""  # noqa: E731
+        both = " ".join(x for x in (side(up, "yukarı,"), side(down, "aşağı")) if x).rstrip(",")
+        parts.append(f"Elli günlük ortalamayı bugün {both} kırdı.")
+    for side, word in ((1, "yukarı"), (-1, "aşağı")):
+        items = cx[(200, side)]
+        if items:
+            who = f"{say_int(len(items))} hisse" if compact and len(items) > 1 else _names(items)
+            parts.append(f"İki yüz günlüğü {word} {'kıran' if len(items) == 1 else 'kıranlar'}: {who}.")
+    return " ".join(parts)
+
+
+def script(data, gainers, losers, featured, volume, compact=False, cx=None):
+    """Dört ya da beş paragraf (ortalama kırılımı varsa), her sayı veriden; ekrandaki sayılar aynı yuvarlamada. Sayılar yazıyla okunduğu için kısa
     kalıplar: ilk denemede 121 kelimeydi (29 Kasım 2026)."""
     xu = data["xu"]["c"]
     change = xu[-1] / xu[-2] - 1
@@ -325,11 +376,12 @@ def script(data, gainers, losers, featured, volume, compact=False):
     dec = level_decimals(t["price"])
     parts = [f"{featured['name']} yüzde {say(abs(t['change']) * 100)} {'yükseldi' if t['change'] >= 0 else 'geriledi'}.",
              _averages(t), _rsi_note(t["rsi"])]
-    if t["support"] and t["resistance"]:
+    if t["support"] and t["resistance"] and not compact:  # sığmazsa yalnızca kartta
         parts.append(f"Destek {say(t['support'], dec)}, direnç {say(t['resistance'], dec)} lira.")
     p3 = " ".join(p for p in parts if p)
-    p4 = f"Hacim lideri {say(volume['turnover'] / 1e9)} milyar lirayla {volume['name']}. Yatırım tavsiyesi değildir."
-    return [p1, p2, p3, p4]
+    p4 = cross_script(cx or {}, compact)
+    p5 = f"Hacim lideri {say(volume['turnover'] / 1e9)} milyar lirayla {volume['name']}. Yatırım tavsiyesi değildir."
+    return [p for p in (p1, p2, p3, p4, p5) if p]
 
 
 def text_problems(paragraphs, limit=None):
@@ -519,17 +571,65 @@ def draw_company(data, featured, out, photo=None):
     img.save(out)
 
 
+def draw_crosses(data, cx, out):
+    """50 ve 200 günlük ortalamayı yukarı (yeşil) ve aşağı (kırmızı) kıranlar; her grupta en fazla 8 kod."""
+    img, d = _base("TEKNİK GÖRÜNÜM", "Ortalama Kırılımları", _day_label(data["session"]))
+    y = 570
+    f, small = _font(40), _font(34, False)
+    for n in (50, 200):
+        d.text((90, y), f"{n} günlük ortalama", font=_font(48), fill=GOLD if n == 50 else CYAN, anchor="lm",
+               stroke_width=3, stroke_fill="black")
+        y += 80
+        for side, word, color in ((1, "▲ Yukarı kıranlar", GREEN), (-1, "▼ Aşağı kıranlar", RED)):
+            items = cx[(n, side)]
+            d.text((90, y), word, font=small, fill=color, anchor="lm")
+            d.text((W - 90, y), say_count(len(items)), font=small, fill=MUTED, anchor="rm")
+            y += 60
+            x = 90
+            shown = items[:8]
+            if not shown:
+                d.text((x, y), "yok", font=f, fill=MUTED, anchor="lm")
+            for st in shown:
+                w = d.textlength(st["code"], font=f) + 44
+                if x + w > W - 80:
+                    x, y = 90, y + 76
+                d.rounded_rectangle([x, y - 32, x + w, y + 32], radius=30, fill=tuple(int(c * 0.45) for c in color))
+                d.text((x + w / 2, y), st["code"], font=f, fill="white", anchor="mm")
+                x += w + 16
+            if len(items) > 8:
+                d.text((W - 90, y + 60), f"+{len(items) - 8} hisse", font=small, fill=MUTED, anchor="rm")
+                y += 40
+            y += 100
+        y += 30
+    img.save(out)
+
+
+def say_count(k):
+    return f"{k} hisse" if k else ""
+
+
 def draw_closing(data, volume, out):
-    img, d = _base("BORSA ÖZETİ", "Hacim Lideri", _day_label(data["session"]))
-    d.text((W / 2, 680), volume["code"], font=_font(140), fill="white", anchor="mm", stroke_width=5,
-           stroke_fill="black")
-    d.text((W / 2, 800), volume["name"], font=_font(48, False), fill=MUTED, anchor="mm")
-    d.text((W / 2, 950), f"{tr_num(volume['turnover'] / 1e9, 1)} milyar TL", font=_font(80), fill=GOLD, anchor="mm",
-           stroke_width=4, stroke_fill="black")
-    _chip(d, pct(volume["change"]), W / 2, 1080, GREEN if volume["change"] >= 0 else RED, 46)
-    d.rounded_rectangle([110, 1240, W - 110, 1440], radius=30, outline=(255, 255, 255), width=4)
-    d.text((W / 2, 1300), "Yatırım tavsiyesi değildir", font=_font(52), fill="white", anchor="mm")
-    d.text((W / 2, 1380), "Veriler 15 dk gecikmeli · Yahoo Finance", font=_font(34, False), fill=MUTED, anchor="mm")
+    """Hacim lideri üstte büyük, altında ilk 10 (kanal sahibinin isteği, 29 Kasım 2026)."""
+    img, d = _base("BORSA ÖZETİ", "Hacim Liderleri", _day_label(data["session"]))
+    top10 = sorted(data["stocks"], key=lambda x: x["turnover"], reverse=True)[:10]
+    d.rounded_rectangle([80, 530, W - 80, 760], radius=30, fill=(30, 52, 92), outline=GOLD, width=4)
+    d.text((120, 600), f"1  {volume['code']}", font=_font(76), fill="white", anchor="lm")
+    d.text((120, 690), volume["name"], font=_font(38, False), fill=MUTED, anchor="lm")
+    d.text((W - 120, 600), f"{tr_num(volume['turnover'] / 1e9, 1)} mr TL", font=_font(56), fill=GOLD, anchor="rm")
+    d.text((W - 120, 690), pct(volume["change"]), font=_font(42), fill=GREEN if volume["change"] >= 0 else RED,
+           anchor="rm")
+    y, f = 815, _font(40)
+    for k, st in enumerate(top10[1:], 2):
+        if k % 2 == 0:
+            d.rounded_rectangle([80, y - 34, W - 80, y + 34], radius=16, fill=(18, 34, 62))
+        d.text((120, y), f"{k}", font=_font(36, False), fill=MUTED, anchor="lm")
+        d.text((190, y), st["code"], font=f, fill="white", anchor="lm")
+        d.text((W - 330, y), f"{tr_num(st['turnover'] / 1e9, 1)} mr TL", font=_font(38, False), fill="white",
+               anchor="rm")
+        d.text((W - 120, y), pct(st["change"]), font=_font(38), fill=GREEN if st["change"] >= 0 else RED, anchor="rm")
+        y += 68
+    d.text((W / 2, y + 40), "Yatırım tavsiyesi değildir · Veriler 15 dk gecikmeli · Yahoo Finance",
+           font=_font(28, False), fill=MUTED, anchor="mm")
     img.save(out)
 
 
@@ -897,7 +997,7 @@ def make_week(args, out, work):
     return week_metadata(data, gainers, loser, news_of, music_credit, credits)
 
 
-def metadata(data, gainers, losers, featured, volume, paragraphs, music_credit, image_credit):
+def metadata(data, gainers, losers, featured, volume, paragraphs, music_credit, image_credit, cx=None):
     day = data["session"]
     xu = data["xu"]["c"]
     change = xu[-1] / xu[-2] - 1
@@ -920,7 +1020,9 @@ def metadata(data, gainers, losers, featured, volume, paragraphs, music_credit, 
             + (f"Dolar/TL: {tr_num(data['usd'], 2)}\n" if data["usd"] else "")
             + f"\nEn çok yükselenler:\n{rows(gainers)}\n\nEn çok düşenler:\n{rows(losers)}\n\n"
             + f"{featured['code']} ({featured['name']}) teknik görünüm:\n" + "\n".join(tech) + "\n\n"
-            + f"Hacim lideri: {volume['code']} ({volume['name']}), {tr_num(volume['turnover'] / 1e9, 1)} milyar TL\n")
+            + "".join(f"{n} günlük ortalamayı {'yukarı' if side > 0 else 'aşağı'} kıranlar: "
+                      + ", ".join(x["code"] for x in items) + "\n" for (n, side), items in (cx or {}).items() if items)
+            + f"\nHacim lideri: {volume['code']} ({volume['name']}), {tr_num(volume['turnover'] / 1e9, 1)} milyar TL\n")
     tags = ["borsa", "bist100", "borsaistanbul", "hisse", featured["code"].lower(), "teknikanaliz"]
     return {
         "title": title[:100],
@@ -966,9 +1068,12 @@ def make_day(args, out, work):
     if data is None:
         return None
     gainers, losers, featured, volume = pick(data)
-    paragraphs = script(data, gainers, losers, featured, volume)
-    if len(" ".join(paragraphs).split()) > MAX_WORDS:  # uzun şirket adlarında dolar kuru düşer
-        paragraphs = script(data, gainers, losers, featured, volume, compact=True)
+    cx = crosses(data)
+    for (n, side), items in cx.items():
+        print(f"{n} günlük {'yukarı' if side > 0 else 'aşağı'}: {', '.join(x['code'] for x in items) or '-'}")
+    paragraphs = script(data, gainers, losers, featured, volume, cx=cx)
+    if len(" ".join(paragraphs).split()) > MAX_WORDS:  # sığmazsa dolar, destek/direnç ve 200 günlük adlar düşer
+        paragraphs = script(data, gainers, losers, featured, volume, compact=True, cx=cx)
     for p in paragraphs:
         print(f"  {p}")
     problems = text_problems(paragraphs)
@@ -976,14 +1081,16 @@ def make_day(args, out, work):
         raise SystemExit("Metin reddedildi: " + "; ".join(problems))
     print(f"Kelime: {len(' '.join(paragraphs).split())}")
     photo, credit = (None, None) if args.offline else company_photo(featured, work)
-    cards = [work / f"card{i}.png" for i in range(4)]
+    cards = [work / f"card{i}.png" for i in range(len(paragraphs))]
     draw_index(data, cards[0])
     draw_movers(data, gainers, losers, cards[1])
     draw_company(data, featured, cards[2], photo)
-    draw_closing(data, volume, cards[3])
+    if len(paragraphs) == 5:
+        draw_crosses(data, cx, cards[3])
+    draw_closing(data, volume, cards[-1])
     change = data["xu"]["c"][-1] / data["xu"]["c"][-2] - 1
     music_credit = _assemble(args, cards, paragraphs, work, out, "umutlu" if change >= 0 else "notr")
-    return metadata(data, gainers, losers, featured, volume, paragraphs, music_credit, credit)
+    return metadata(data, gainers, losers, featured, volume, paragraphs, music_credit, credit, cx)
 
 
 def main():

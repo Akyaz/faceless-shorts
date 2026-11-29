@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-03T20:25:47Z",
-  "run": "41711217124",
-  "event": "schedule",
-  "mode": "culture",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/41711217124",
-  "videos": [
-   {
-    "title": "Cevher Dizisi: Elçin Sangu ve Ertan Saban Yan Yana",
-    "url": "https://youtu.be/Mvh8x0UL8s8",
-    "instagram": "https://www.instagram.com/reel/DfSvBQyAED2/"
-   }
-  ],
-  "slot": "17:00"
- },
- {
   "time": "2026-11-03T21:22:11Z",
   "run": "41720394187",
   "event": "schedule",
@@ -4401,6 +4385,21 @@
   "videos": [
    {
     "title": "Borsa Kapanışı: BIST 100 +%2,2 | En Çok Yükselen ve Düşen Hisseler, TRALT Teknik Görünüm (27 Kasım)",
+    "url": null,
+    "instagram": null
+   }
+  ]
+ },
+ {
+  "time": "2026-11-29T15:24:01Z",
+  "run": "46277789552",
+  "event": "workflow_dispatch",
+  "mode": "borsahafta",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46277789552",
+  "videos": [
+   {
+    "title": "Borsada Haftanın Özeti: CWENE +%14,0, BIST 100 −%1,4 | 23–27 Kasım 2026",
     "url": null,
     "instagram": null
    }

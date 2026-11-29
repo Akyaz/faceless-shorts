@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-04T21:39:40Z",
-  "run": "41917335984",
-  "event": "schedule",
-  "mode": "sportstory",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/41917335984",
-  "videos": [
-   {
-    "title": "TFF Açıkladı: İskenderunspor Türkiye Kupası'ndan Men Edildi",
-    "url": "https://youtu.be/ue5NR8ulqCI",
-    "instagram": "https://www.instagram.com/reel/DfVcRwPlcx5/"
-   }
-  ],
-  "slot": "19:00"
- },
- {
   "time": "2026-11-04T22:45:50Z",
   "run": "41927460297",
   "event": "schedule",
@@ -4401,5 +4385,21 @@
    }
   ],
   "slot": "20:30"
+ },
+ {
+  "time": "2026-11-29T23:25:39Z",
+  "run": "46322856655",
+  "event": "schedule",
+  "mode": "story",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46322856655",
+  "videos": [
+   {
+    "title": "Spurs Celtics NBA Maçı Öncesi Son Durum ve Kadrolar",
+    "url": "https://youtu.be/erpSfzWTiR8",
+    "instagram": "https://www.instagram.com/reel/DgWAR5wswRV/"
+   }
+  ],
+  "slot": "21:00"
  }
 ]

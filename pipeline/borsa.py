@@ -1,0 +1,653 @@
+"""Hafta içi gün sonu borsa özeti (18:45): BIST 100 kapanışı, günün en çok yükselen ve düşen hisseleri, büyük bir
+hissenin teknik görünümü ve hacim lideri (29 Kasım 2026, kanal sahibinin isteği).
+
+Kanal sahibinin kararları (29 Kasım 2026):
+- "Borsa" alınmayan konulardan çıktı, "yatırım tavsiyesi" yasağı sürüyor. Video yalnızca veriyi ve göstergeleri söyler:
+  al, sat, tut, hedef fiyat, fırsat gibi yön ve tavsiye sözleri hiçbir zaman geçmez (ADVICE, metin denetimi).
+  SPK, sosyal medyada hisse önerenlere idari para cezası ve suç duyurusu uyguluyor.
+- Bu türde görüntü, gerçek veriden çizilen grafiktir (3. ilkenin istisnası, maç kartları gibi). Teknik görünümü
+  anlatılan şirketin serbest lisanslı fotoğrafı (Commons) bulunursa şirket kartının üstüne eklenir; yoksa grafik yeter.
+- Metin dil modeline yazdırılmaz: her sayı veriden gelir, cümleler kalıptır (4. ilke: doğruluk).
+
+Veri: Yahoo Finance günlük mumlar (15 dakika gecikmeli), BIST 100 listesi İş Yatırım'dan (bist-bot ile aynı kaynaklar).
+O gün seans yoksa (hafta sonu, tatil) video üretilmez; --last ile son seansın özeti çıkar (elle deneme için).
+
+Kullanım: python -m pipeline.borsa [--out out] [--last] [--offline]
+"""
+import argparse
+import datetime
+import json
+import random
+import re
+import ssl
+import subprocess
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+from . import music, render
+
+TR = datetime.timezone(datetime.timedelta(hours=3))
+W, H = render.W, render.H
+UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15"
+YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range=1y&interval=1d"
+BIST100_PAGE = "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/Temel-Degerler-Ve-Oranlar.aspx?endeks=01"
+MAX_WORDS = 100  # sayılar yazıyla okunuyor: "10.452" on bin dört yüz elli iki, beş kelime
+LARGE = 30  # teknik görünüm yalnızca 20 günlük ortalama işlem hacmi en yüksek 30 hisseden (BIST 30'a yakın)
+MONTHS = render.TR_MONTHS
+
+BG_TOP, BG_BOTTOM = (12, 28, 54), (4, 10, 24)
+GREEN, RED, GOLD, CYAN, MUTED = (0, 200, 110), (235, 64, 52), (255, 196, 0), (0, 200, 230), (170, 185, 205)
+GRID = (36, 56, 88)
+
+# Seslendirmede şirketin Türkçe adı okunur; listede olmayan hissede Yahoo'daki ad sadeleştirilir
+NAMES = {
+    "AEFES": "Anadolu Efes", "AKBNK": "Akbank", "AKSEN": "Aksa Enerji", "ALARK": "Alarko Holding",
+    "ARCLK": "Arçelik", "ASELS": "Aselsan", "ASTOR": "Astor Enerji", "BIMAS": "BİM", "BRSAN": "Borusan Boru",
+    "CCOLA": "Coca-Cola İçecek", "CIMSA": "Çimsa", "DOAS": "Doğuş Otomotiv", "DOHOL": "Doğan Holding",
+    "EKGYO": "Emlak Konut", "ENJSA": "Enerjisa", "ENKAI": "Enka İnşaat", "EREGL": "Ereğli Demir Çelik",
+    "FROTO": "Ford Otosan", "GARAN": "Garanti BBVA", "GUBRF": "Gübre Fabrikaları", "HALKB": "Halkbank",
+    "HEKTS": "Hektaş", "ISCTR": "İş Bankası", "ISMEN": "İş Yatırım", "KCHOL": "Koç Holding",
+    "KONTR": "Kontrolmatik", "KOZAA": "Koza Madencilik", "KOZAL": "Koza Altın", "KRDMD": "Kardemir",
+    "LOGO": "Logo Yazılım", "MAVI": "Mavi", "MGROS": "Migros", "MPARK": "MLP Sağlık", "ODAS": "Odaş Elektrik",
+    "OTKAR": "Otokar", "OYAKC": "Oyak Çimento", "PETKM": "Petkim", "PGSUS": "Pegasus", "SAHOL": "Sabancı Holding",
+    "SASA": "Sasa Polyester", "SISE": "Şişecam", "SKBNK": "Şekerbank", "SOKM": "Şok Marketler",
+    "TAVHL": "TAV Havalimanları", "TCELL": "Turkcell", "THYAO": "Türk Hava Yolları", "TKFEN": "Tekfen Holding",
+    "TOASO": "Tofaş", "TSKB": "TSKB", "TTKOM": "Türk Telekom", "TTRAK": "Türk Traktör", "TUPRS": "Tüpraş",
+    "ULKER": "Ülker", "VAKBN": "VakıfBank", "VESTL": "Vestel", "YKBNK": "Yapı Kredi", "ZOREN": "Zorlu Enerji",
+    "ALBRK": "Albaraka Türk", "AGHOL": "Anadolu Grubu Holding", "TABGD": "TAB Gıda", "BTCIM": "Batıçim",
+}
+# Tavsiye ya da yön bildiren sözler: metinde geçerse video üretilmez (yatırım tavsiyesi yasağı, 29 Kasım 2026)
+ADVICE = re.compile(r"\b(al|alın|alınır|alım fırsatı|sat|satın|satılır|tut|tutun|hedef|fırsat|kaçırma|öneri|"
+                    r"tavsiye ederiz|toplanmalı|yükselecek|düşecek|uçacak|patlayacak|kesin)\b", re.I)
+
+
+# ---------- sayılar ----------
+ONES = ["", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"]
+TENS = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"]
+
+
+def _hundreds(n):
+    h, rest = divmod(n, 100)
+    return " ".join(w for w in ((ONES[h] + " yüz" if h > 1 else "yüz" if h else ""), TENS[rest // 10],
+                                ONES[rest % 10]) if w)
+
+
+def say_int(n):
+    """Tam sayının Türkçe okunuşu: 10452 -> "on bin dört yüz elli iki". Seslendirme sayıyı yanlış okumasın diye
+    (binlik noktası "10.452" ondalık sanılabiliyor) metin sayıları yazıyla içerir."""
+    n = int(n)
+    if n == 0:
+        return "sıfır"
+    parts = []
+    for value, word in ((10 ** 9, "milyar"), (10 ** 6, "milyon"), (1000, "bin")):
+        k, n = divmod(n, value)
+        if k:
+            parts.append(word if (k == 1 and word == "bin") else f"{_hundreds(k)} {word}")
+    if n:
+        parts.append(_hundreds(n))
+    return " ".join(parts)
+
+
+def say(x, decimals=1):
+    """Ondalıklı sayının okunuşu: 1.25 -> "bir virgül yirmi beş", 3.05 -> "üç virgül sıfır beş"."""
+    text = f"{abs(x):.{decimals}f}"
+    whole, _, frac = text.partition(".")
+    spoken = say_int(int(whole))
+    frac = frac.rstrip("0")
+    if frac:
+        zeros = len(frac) - len(frac.lstrip("0"))
+        spoken += " virgül " + " ".join(["sıfır"] * zeros + [say_int(int(frac))])
+    return spoken
+
+
+def tr_num(x, decimals=0):
+    """Ekrandaki Türkçe yazım: 10452.3 -> "10.452,3"."""
+    return f"{x:,.{decimals}f}".replace(",", "_").replace(".", ",").replace("_", ".")
+
+
+def pct(x):
+    """Ekrandaki yüzde, seslendirmeyle aynı tek ondalıkla (karttaki her sayı metinde, 4. ilke)."""
+    return ("+" if x > 0 else "−" if x < 0 else "") + "%" + tr_num(abs(x) * 100, 1)
+
+
+# ---------- veri ----------
+SSL_CTX = ssl.create_default_context()
+
+
+def http(url, timeout=25):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json,text/html"})
+    with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
+        return resp.read().decode("utf-8", "replace")
+
+
+def fetch(symbol):
+    """Günlük mumlar ve şirket adı: {"t","o","h","l","c","v","name"}. Eksik mumlar atlanır."""
+    ticker = symbol if "=" in symbol or symbol.startswith("^") else f"{symbol}.IS"
+    res = json.loads(http(YAHOO.format(ticker=ticker)))["chart"]["result"][0]
+    q, meta = res["indicators"]["quote"][0], res.get("meta", {})
+    bars = {k: [] for k in "tohlcv"}
+    for row in zip(res.get("timestamp") or [], q["open"], q["high"], q["low"], q["close"], q["volume"]):
+        if None in row[:5]:
+            continue
+        for k, x in zip("tohlcv", row):
+            bars[k].append(x or 0)
+    bars["name"] = meta.get("longName") or meta.get("shortName") or symbol
+    return bars
+
+
+def bist100():
+    """İş Yatırım'ın Temel Değerler sayfasından güncel BIST 100 hisse kodları (bist-bot/kaynak.py ile aynı)."""
+    codes = sorted(set(re.findall(r"sirket-karti\.aspx\?hisse=([A-Z0-9]+)", http(BIST100_PAGE, 40))))
+    if not 90 <= len(codes) <= 110:
+        raise RuntimeError(f"BIST 100 listesi okunamadı ({len(codes)} kod)")
+    return codes
+
+
+def day_of(t):
+    return datetime.datetime.fromtimestamp(t, TR).date()
+
+
+def company_name(code, raw):
+    """Seslendirilecek ad: elle verilen Türkçe ad, yoksa Yahoo adından şirket türü ekleri atılmış hâli."""
+    if code in NAMES:
+        return NAMES[code]
+    name = re.sub(r"\b(A\.?\s?S\.?|T\.?\s?A\.?\s?S\.?|Anonim Sirketi|Anonim Şirketi|Sanayi|Ticaret|ve|Holding A\.S)\b\.?",
+                  " ", raw, flags=re.I)
+    name = re.sub(r"\s+", " ", name).strip(" .,")
+    return name.title() if name.isupper() else name or code
+
+
+# ---------- göstergeler (bist-bot/analiz.py'deki hesapların aynısı) ----------
+def sma(values, n):
+    return sum(values[-n:]) / n if len(values) >= n else None
+
+
+def rsi(closes, n=14):
+    """Wilder RSI, son değer."""
+    if len(closes) <= n:
+        return None
+    gains = [max(b - a, 0) for a, b in zip(closes, closes[1:])]
+    losses = [max(a - b, 0) for a, b in zip(closes, closes[1:])]
+    g, l = sum(gains[:n]) / n, sum(losses[:n]) / n
+    for gi, li in zip(gains[n:], losses[n:]):
+        g, l = (g * (n - 1) + gi) / n, (l * (n - 1) + li) / n
+    return 100.0 if l == 0 else 100 - 100 / (1 + g / l)
+
+
+def levels(bars, lookback=150, w=5):
+    """Dönüş noktalarından en az iki kez test edilmiş destek/direnç seviyeleri (bist-bot: analiz.levels)."""
+    h, l, i = bars["h"], bars["l"], len(bars["c"]) - 1
+    pts = []
+    for p in range(max(w, i - lookback), i - w):
+        if h[p] == max(h[p - w:p + w + 1]):
+            pts.append(h[p])
+        if l[p] == min(l[p - w:p + w + 1]):
+            pts.append(l[p])
+    groups = []
+    for x in sorted(pts):
+        if groups and x <= (sum(groups[-1]) / len(groups[-1])) * 1.015:
+            groups[-1].append(x)
+        else:
+            groups.append([x])
+    return [sum(g) / len(g) for g in groups if len(g) >= 2]
+
+
+def technical(bars):
+    c = bars["c"]
+    price = c[-1]
+    lv = levels(bars)
+    below, above = [x for x in lv if x < price * 0.995], [x for x in lv if x > price * 1.005]
+    return {"price": price, "change": price / c[-2] - 1, "rsi": rsi(c), "sma50": sma(c, 50), "sma200": sma(c, 200),
+            "support": max(below) if below else None, "resistance": min(above) if above else None}
+
+
+# ---------- özet ----------
+def market(day=None, last=False):
+    """Seansın bütün verisi. Seans o gün değilse None (last=True ise son seans)."""
+    xu = fetch("XU100")
+    session = day_of(xu["t"][-1])
+    if not last and session != day:
+        return None
+    try:
+        usd = fetch("USDTRY=X")["c"][-1]
+    except Exception as exc:  # kur yoksa video yine çıkar, cümle düşer
+        print(f"Dolar kuru alınamadı: {exc}")
+        usd = None
+    codes = bist100()
+    with ThreadPoolExecutor(8) as pool:
+        fetched = list(pool.map(lambda c: (c, _safe_fetch(c)), codes))
+    stocks = []
+    for code, bars in fetched:
+        if not bars or len(bars["c"]) < 30 or day_of(bars["t"][-1]) != session:
+            continue  # işlem görmeyen ya da durdurulmuş hisse
+        c, v = bars["c"], bars["v"]
+        stocks.append({"code": code, "name": company_name(code, bars["name"]), "bars": bars,
+                       "change": c[-1] / c[-2] - 1, "turnover": c[-1] * v[-1],
+                       "avg_turnover": sum(a * b for a, b in zip(c[-20:], v[-20:])) / 20})
+    if len(stocks) < 50:
+        raise RuntimeError(f"Yalnızca {len(stocks)} hissenin verisi geldi; özet üretilmiyor.")
+    return {"session": session, "xu": xu, "usd": usd, "stocks": stocks}
+
+
+def _safe_fetch(code):
+    try:
+        return fetch(code)
+    except Exception as exc:
+        print(f"{code} verisi alınamadı: {exc}")
+        return None
+
+
+def pick(data):
+    """Yükselenler, düşenler, teknik görünümü anlatılacak büyük hisse ve hacim lideri."""
+    stocks = sorted(data["stocks"], key=lambda s: s["change"], reverse=True)
+    gainers, losers = stocks[:3], stocks[::-1][:3]
+    large = sorted(data["stocks"], key=lambda s: s["avg_turnover"], reverse=True)[:LARGE]
+    spoken = {gainers[0]["code"], losers[0]["code"]}  # aynı hisse iki paragrafta anılmasın
+    featured = max([s for s in large if s["code"] not in spoken] or large, key=lambda s: abs(s["change"]))
+    volume = max(data["stocks"], key=lambda s: s["turnover"])
+    return gainers, losers, {**featured, "tech": technical(featured["bars"])}, volume
+
+
+def _averages(t):
+    above = [n for n in (50, 200) if t[f"sma{n}"] and t["price"] > t[f"sma{n}"]]
+    below = [n for n in (50, 200) if t[f"sma{n}"] and t["price"] < t[f"sma{n}"]]
+    if above == [50, 200]:
+        return "Fiyat elli ve iki yüz günlük ortalamaların üzerinde."
+    if below == [50, 200]:
+        return "Fiyat elli ve iki yüz günlük ortalamaların altında."
+    if above and below:
+        return f"Fiyat {say_int(above[0])} günlüğün üzerinde, {say_int(below[0])} günlüğün altında."
+    return ""
+
+
+def _rsi_note(value):
+    if value is None:
+        return ""
+    zone = " , aşırı alım bölgesinde" if value >= 70 else " , aşırı satım bölgesinde" if value <= 30 else ""
+    return f"Ar es ay {say_int(round(value))}{zone}.".replace(" ,", ",")
+
+
+def level_decimals(price):
+    """Destek ve direnç fiyatın büyüklüğüne göre yuvarlanır: 319,19 yerine 319 (okunuş kısalsın, 29 Kasım 2026)."""
+    return 0 if price >= 100 else 1 if price >= 10 else 2
+
+
+def script(data, gainers, losers, featured, volume, compact=False):
+    """Dört paragraf, her sayı veriden; ekrandaki sayılar aynı yuvarlamada. Sayılar yazıyla okunduğu için kısa
+    kalıplar: ilk denemede 121 kelimeydi (29 Kasım 2026)."""
+    xu = data["xu"]["c"]
+    change = xu[-1] / xu[-2] - 1
+    up = change >= 0
+    p1 = (f"Borsa bugün {'yükselişle' if up else 'düşüşle'} kapandı. Bist yüz yüzde {say(abs(change) * 100)} "
+          f"{'artışla' if up else 'kayıpla'} {say_int(round(xu[-1]))} puanda.")
+    if data["usd"] and not compact:
+        p1 += f" Dolar {say(data['usd'], 2)} lira."
+    g = gainers
+    p2 = (f"En çok yükselen yüzde {say(g[0]['change'] * 100)} ile {g[0]['name']}."
+          + ("" if compact else f" Ardından {g[1]['name']} ve {g[2]['name']} geliyor.")
+          + f" En sert düşüş yüzde {say(abs(losers[0]['change']) * 100)} ile {losers[0]['name']} hissesinde.")
+    t = featured["tech"]
+    dec = level_decimals(t["price"])
+    parts = [f"{featured['name']} yüzde {say(abs(t['change']) * 100)} {'yükseldi' if t['change'] >= 0 else 'geriledi'}.",
+             _averages(t), _rsi_note(t["rsi"])]
+    if t["support"] and t["resistance"]:
+        parts.append(f"Destek {say(t['support'], dec)}, direnç {say(t['resistance'], dec)} lira.")
+    p3 = " ".join(p for p in parts if p)
+    p4 = f"Hacim lideri {say(volume['turnover'] / 1e9)} milyar lirayla {volume['name']}. Yatırım tavsiyesi değildir."
+    return [p1, p2, p3, p4]
+
+
+def text_problems(paragraphs):
+    """Tavsiye ve yön sözü (yasak), kelime sınırı (5. ilke; sayılar yazıyla okunduğu için 100'e kadar)."""
+    text = " ".join(paragraphs)
+    problems = []
+    body = text.replace("Yatırım tavsiyesi değildir.", "")
+    if ADVICE.search(body):
+        problems.append(f"tavsiye sözü: {ADVICE.search(body).group(0)}")
+    words = len(text.split())
+    if words > MAX_WORDS:
+        problems.append(f"{words} kelime (en fazla {MAX_WORDS})")
+    if len(paragraphs[0].split(".")[0].split()) > 8:
+        problems.append("ilk cümle 8 kelimeden uzun")
+    return problems
+
+
+# ---------- çizim ----------
+def _font(size, bold=True):
+    return ImageFont.truetype(render._font_path(bold), size)
+
+
+def _base(label, title, subtitle):
+    """Koyu lacivert zemin, logo, etiket, başlık ve tarih; maç kartlarıyla aynı yerleşim."""
+    grad = Image.new("RGB", (1, H))
+    for y in range(H):
+        t = y / H
+        grad.putpixel((0, y), tuple(int(a + (b - a) * t) for a, b in zip(BG_TOP, BG_BOTTOM)))
+    img = grad.resize((W, H))
+    d = ImageDraw.Draw(img)
+    edge = render._brand(img)
+    lf = render._fit_label(d, label, 50, edge + 20, 36)
+    lw = d.textlength(label, font=lf)
+    d.rounded_rectangle([(W - lw) / 2 - 36, 184, (W + lw) / 2 + 36, 276], radius=46, fill=render.ACCENTS[1])
+    d.text((W / 2, 230), label, font=lf, fill="white", anchor="mm")
+    size = 84
+    while d.textlength(title, font=_font(size)) > W - 160 and size > 48:
+        size -= 2
+    d.text((W / 2, 380), title, font=_font(size), fill=(255, 214, 0), anchor="mm", stroke_width=5, stroke_fill="black")
+    d.text((W / 2, 466), subtitle, font=_font(44, False), fill="white", anchor="mm", stroke_width=3,
+           stroke_fill="black")
+    return img, d
+
+
+def _chip(d, text, cx, cy, color, size=46):
+    f = _font(size)
+    w = d.textlength(text, font=f)
+    d.rounded_rectangle([cx - w / 2 - 28, cy - size * 0.85, cx + w / 2 + 28, cy + size * 0.85], radius=int(size * 0.85),
+                        fill=color)
+    d.text((cx, cy), text, font=f, fill="white", anchor="mm")
+
+
+def _scale(lo, hi, top, bottom):
+    span = (hi - lo) or 1
+    return lambda v: bottom - (v - lo) / span * (bottom - top)
+
+
+def _line_chart(d, closes, box, color):
+    """Kapanış çizgisi ve altı yarı saydam dolgu yerine ızgara; son nokta vurgulu."""
+    x0, y0, x1, y1 = box
+    lo, hi = min(closes), max(closes)
+    pad = (hi - lo) * 0.08
+    ys = _scale(lo - pad, hi + pad, y0, y1)
+    for k in range(5):
+        y = y0 + (y1 - y0) * k / 4
+        d.line([x0, y, x1, y], fill=GRID, width=2)
+    step = (x1 - x0) / (len(closes) - 1)
+    pts = [(x0 + i * step, ys(v)) for i, v in enumerate(closes)]
+    d.polygon(pts + [(x1, y1), (x0, y1)], fill=tuple(int(c * 0.28) for c in color))
+    d.line(pts, fill=color, width=7, joint="curve")
+    x, y = pts[-1]
+    d.ellipse([x - 14, y - 14, x + 14, y + 14], fill=color, outline="white", width=4)
+    f = _font(30, False)
+    d.text((x0, y1 + 30), "3 ay önce", font=f, fill=MUTED, anchor="lm")
+    d.text((x1, y1 + 30), "bugün", font=f, fill=MUTED, anchor="rm")
+
+
+def _candles(d, bars, box, n=70, tech=None):
+    """Son n günün mumları, 50 (sarı) ve 200 (turkuaz) günlük ortalama, destek ve direnç çizgileri."""
+    x0, y0, x1, y1 = box
+    o, h, l, c = (bars[k][-n:] for k in "ohlc")
+    full = bars["c"]
+    avg = {m: [sum(full[len(full) - n + i - m + 1:len(full) - n + i + 1]) / m if len(full) - n + i + 1 >= m else None
+               for i in range(n)] for m in (50, 200)}
+    # Ölçek mumlardan; ortalama mumlardan çok uzaksa ölçeği bozmaz, kadraj dışındaki kısmı çizilmez (ilk denemede
+    # 200 günlük ortalama aşağıda kalınca mumlar grafiğin üst üçte birine sıkıştı, 29 Kasım 2026)
+    lo, hi = min(l), max(h)
+    span = hi - lo
+    near = [v for m in avg.values() for v in m if v and lo - span * 0.25 <= v <= hi + span * 0.25]
+    lo, hi = min([lo] + near), max([hi] + near)
+    pad = (hi - lo) * 0.06
+    ys = _scale(lo - pad, hi + pad, y0, y1)
+    for k in range(5):
+        y = y0 + (y1 - y0) * k / 4
+        d.line([x0, y, x1, y], fill=GRID, width=2)
+    step = (x1 - x0) / n
+    for i in range(n):
+        cx = x0 + step * (i + 0.5)
+        color = GREEN if c[i] >= o[i] else RED
+        d.line([cx, ys(h[i]), cx, ys(l[i])], fill=color, width=3)
+        top, bot = sorted((ys(o[i]), ys(c[i])))
+        d.rectangle([cx - step * 0.36, top, cx + step * 0.36, max(bot, top + 2)], fill=color)
+    for m, color in ((50, GOLD), (200, CYAN)):
+        pts = [(x0 + step * (i + 0.5), ys(v)) for i, v in enumerate(avg[m]) if v and lo - pad <= v <= hi + pad]
+        if len(pts) > 1:
+            d.line(pts, fill=color, width=5)
+    f = _font(30, False)
+    for key, color, name in (("support", GREEN, "Destek"), ("resistance", RED, "Direnç")):
+        v = (tech or {}).get(key)
+        if v and lo - pad <= v <= hi + pad:
+            y = ys(v)
+            for xs in range(int(x0), int(x1), 36):
+                d.line([xs, y, min(xs + 20, x1), y], fill=color, width=4)
+            d.text((x1 - 8, y - 10), f"{name} {tr_num(v, level_decimals(tech['price']))}", font=f, fill=color, anchor="rb", stroke_width=3,
+                   stroke_fill="black")
+    legend = [("50 gün", GOLD), ("200 gün", CYAN)]
+    x = x0
+    for name, color in legend:
+        d.line([x, y1 + 34, x + 50, y1 + 34], fill=color, width=6)
+        d.text((x + 62, y1 + 34), name, font=f, fill=MUTED, anchor="lm")
+        x += 62 + d.textlength(name, font=f) + 50
+
+
+def _day_label(day):
+    return f"{day.day} {MONTHS[day.month - 1]} {day.year} kapanış"
+
+
+def draw_index(data, out):
+    xu = data["xu"]
+    change = xu["c"][-1] / xu["c"][-2] - 1
+    img, d = _base("BORSA ÖZETİ", "BIST 100", _day_label(data["session"]))
+    d.text((W / 2, 610), tr_num(xu["c"][-1], 0), font=_font(150), fill="white", anchor="mm", stroke_width=5,
+           stroke_fill="black")
+    _chip(d, pct(change), W / 2, 750, GREEN if change >= 0 else RED, 54)
+    _line_chart(d, xu["c"][-63:], (90, 860, W - 90, 1300), GREEN if xu["c"][-1] >= xu["c"][-63] else RED)
+    if data["usd"]:
+        d.text((W / 2, 1420), f"Dolar/TL  {tr_num(data['usd'], 2)}", font=_font(52), fill=GOLD, anchor="mm",
+               stroke_width=3, stroke_fill="black")
+    img.save(out)
+
+
+def draw_movers(data, gainers, losers, out):
+    img, d = _base("BORSA ÖZETİ", "Günün Hisseleri", _day_label(data["session"]))
+    y = 580
+    for title, rows, color in (("En çok yükselenler", gainers, GREEN), ("En çok düşenler", losers, RED)):
+        d.text((90, y), title, font=_font(48), fill=color, anchor="lm", stroke_width=3, stroke_fill="black")
+        y += 90
+        for s in rows:
+            d.rounded_rectangle([80, y - 58, W - 80, y + 58], radius=24, fill=(20, 38, 68))
+            d.text((120, y - 14), s["code"], font=_font(52), fill="white", anchor="lm")
+            name = s["name"]
+            nf = _font(30, False)
+            while d.textlength(name, font=nf) > 520 and len(name) > 4:
+                name = name[:-2]
+            d.text((120, y + 32), name if name == s["name"] else name.rstrip() + "…", font=nf, fill=MUTED,
+                   anchor="lm")
+            d.text((W - 120, y), pct(s["change"]), font=_font(56), fill=color, anchor="rm")
+            y += 136
+        y += 50
+    img.save(out)
+
+
+def draw_company(data, featured, out, photo=None):
+    t = featured["tech"]
+    img, d = _base("TEKNİK GÖRÜNÜM", f"{featured['code']} · {featured['name']}", _day_label(data["session"]))
+    top = 540
+    if photo:
+        band = render._photo(photo, size=(W - 160, 380), dim=0.1)
+        mask = Image.new("L", band.size, 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, *band.size], radius=36, fill=255)
+        img.paste(band, (80, top), mask)
+        d = ImageDraw.Draw(img)
+        top += 410
+    d.text((90, top + 40), tr_num(t["price"], 2) + " TL", font=_font(70), fill="white", anchor="lm", stroke_width=4,
+           stroke_fill="black")
+    _chip(d, pct(t["change"]), W - 220, top + 40, GREEN if t["change"] >= 0 else RED, 46)
+    chart_top = top + 120
+    _candles(d, featured["bars"], (90, chart_top, W - 90, 1420 if not photo else 1460), tech=t)
+    chips = [f"RSI {round(t['rsi'])}" if t["rsi"] is not None else ""]
+    chips = [c for c in chips if c]
+    for c in chips:
+        _chip(d, c, W / 2, 1540, (40, 70, 120), 42)
+    img.save(out)
+
+
+def draw_closing(data, volume, out):
+    img, d = _base("BORSA ÖZETİ", "Hacim Lideri", _day_label(data["session"]))
+    d.text((W / 2, 680), volume["code"], font=_font(140), fill="white", anchor="mm", stroke_width=5,
+           stroke_fill="black")
+    d.text((W / 2, 800), volume["name"], font=_font(48, False), fill=MUTED, anchor="mm")
+    d.text((W / 2, 950), f"{tr_num(volume['turnover'] / 1e9, 1)} milyar TL", font=_font(80), fill=GOLD, anchor="mm",
+           stroke_width=4, stroke_fill="black")
+    _chip(d, pct(volume["change"]), W / 2, 1080, GREEN if volume["change"] >= 0 else RED, 46)
+    d.rounded_rectangle([110, 1240, W - 110, 1440], radius=30, outline=(255, 255, 255), width=4)
+    d.text((W / 2, 1300), "Yatırım tavsiyesi değildir", font=_font(52), fill="white", anchor="mm")
+    d.text((W / 2, 1380), "Veriler 15 dk gecikmeli · Yahoo Finance", font=_font(34, False), fill=MUTED, anchor="mm")
+    img.save(out)
+
+
+# ---------- fotoğraf ----------
+def company_photo(featured, work):
+    """Şirketin serbest lisanslı fotoğrafı (Commons), Gemini'ye gösterilerek seçilir; yoksa None."""
+    from . import images
+    name = featured["name"]
+    context = f"{name} ({featured['code']}), Borsa İstanbul'da işlem gören şirket"
+    try:
+        pool = []
+        own = images.subject_file(name, context=context)
+        if own:
+            pool += list(images.commons_files([own]))
+        pool += images.subject_photos(name, limit=6)
+        picked = images.vet_photos([name], context, pool, 1)
+        saved = images.save_direct(picked, work / "company", 1) if picked else []
+        return saved[0] if saved else (None, None)
+    except Exception as exc:
+        print(f"Şirket fotoğrafı bulunamadı: {exc}")
+        return None, None
+
+
+# ---------- video ----------
+def _silence(seconds, out_path):
+    """Ağsız denemede seslendirme yerine sessizlik (fixtures._silence ile aynı; tts'yi içe aktarmasın diye burada)."""
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
+                    "-t", f"{seconds:.2f}", "-c:a", "libmp3lame", str(out_path)], check=True)
+
+
+def offline_data():
+    """Ağsız deneme için uydurma ama tutarlı seans (yalnızca --offline)."""
+    rnd = random.Random(7)
+
+    def walk(start, n=260, vol=0.018):
+        bars, p, t0 = {k: [] for k in "tohlcv"}, start, 1_700_000_000
+        for i in range(n):
+            o = p
+            p = max(1, p * (1 + rnd.gauss(0.0006, vol)))
+            hi, lo = max(o, p) * (1 + abs(rnd.gauss(0, vol / 2))), min(o, p) * (1 - abs(rnd.gauss(0, vol / 2)))
+            for k, x in zip("tohlcv", (t0 + i * 86400, o, hi, lo, p, rnd.randint(2, 40) * 1e6)):
+                bars[k].append(x)
+        return bars
+
+    session = datetime.datetime.now(TR).date()
+    xu = walk(9500, vol=0.011)
+    stocks = []
+    for code in list(NAMES)[:60]:
+        b = walk(rnd.uniform(10, 300))
+        b["name"] = NAMES[code]
+        c, v = b["c"], b["v"]
+        stocks.append({"code": code, "name": NAMES[code], "bars": b, "change": c[-1] / c[-2] - 1,
+                       "turnover": c[-1] * v[-1], "avg_turnover": sum(x * y for x, y in zip(c[-20:], v[-20:])) / 20})
+    return {"session": session, "xu": xu, "usd": 42.37, "stocks": stocks}
+
+
+def metadata(data, gainers, losers, featured, volume, paragraphs, music_credit, image_credit):
+    day = data["session"]
+    xu = data["xu"]["c"]
+    change = xu[-1] / xu[-2] - 1
+    when = f"{day.day} {MONTHS[day.month - 1]}"
+    title = (f"Borsa Bugün: BIST 100 {pct(change)} | En Çok Yükselen ve Düşen Hisseler, {featured['code']} Teknik "
+             f"Görünüm ({when})")
+    rows = lambda items: "\n".join(f"{s['code']} ({s['name']}): {pct(s['change'])}" for s in items)  # noqa: E731
+    t = featured["tech"]
+    tech = [f"Kapanış: {tr_num(t['price'], 2)} TL ({pct(t['change'])})"]
+    if t["rsi"] is not None:
+        tech.append(f"RSI (14): {round(t['rsi'])}")
+    for n in (50, 200):
+        if t[f"sma{n}"]:
+            tech.append(f"{n} günlük ortalama: {tr_num(t[f'sma{n}'], 2)}")
+    if t["support"]:
+        tech.append(f"Destek: {tr_num(t['support'], level_decimals(t['price']))}")
+    if t["resistance"]:
+        tech.append(f"Direnç: {tr_num(t['resistance'], level_decimals(t['price']))}")
+    body = (f"BIST 100: {tr_num(xu[-1], 0)} puan ({pct(change)})\n"
+            + (f"Dolar/TL: {tr_num(data['usd'], 2)}\n" if data["usd"] else "")
+            + f"\nEn çok yükselenler:\n{rows(gainers)}\n\nEn çok düşenler:\n{rows(losers)}\n\n"
+            + f"{featured['code']} ({featured['name']}) teknik görünüm:\n" + "\n".join(tech) + "\n\n"
+            + f"Hacim lideri: {volume['code']} ({volume['name']}), {tr_num(volume['turnover'] / 1e9, 1)} milyar TL\n")
+    tags = ["borsa", "bist100", "borsaistanbul", "hisse", featured["code"].lower(), "teknikanaliz"]
+    return {
+        "title": title[:100],
+        "description": f"{title}\n\n{render.date_line()}\n{render.channel_line()}\n\n{body}\n"
+                       "Bu video yatırım tavsiyesi değildir; yalnızca seans verisini ve teknik göstergeleri aktarır. "
+                       "Yatırım kararları kişisel risk ve getiri tercihlerinize göre, yetkili kuruluşlardan alınacak "
+                       "danışmanlıkla verilmelidir.\n\n"
+                       "Kaynak: Yahoo Finance (15 dakika gecikmeli), BIST 100 listesi: İş Yatırım.\n"
+                       + (f"\nGörsel: {image_credit}\n" if image_credit else "")
+                       + f"\n{music_credit}\n\n" + " ".join(f"#{t}" for t in tags + ["shorts"]),
+        "tags": tags + ["borsa istanbul", "bist 100", "günün hisseleri", "borsa yorum", "shorts"],
+        "category": "25",
+        "comment": "",  # soru yok: hisse üzerine yorum çağrısı tavsiye tartışmasına döner
+        "language": "tr",
+        "playlist": "Borsa Özeti",
+        "spoken": paragraphs,
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="out")
+    ap.add_argument("--last", action="store_true", help="bugün seans yoksa son seansın özeti (elle deneme)")
+    ap.add_argument("--offline", action="store_true", help="ağsız deneme: uydurma veri, sessiz ses")
+    args = ap.parse_args()
+    out = Path(args.out)
+    work = out / "work"
+    work.mkdir(parents=True, exist_ok=True)
+
+    data = offline_data() if args.offline else market(datetime.datetime.now(TR).date(), last=args.last)
+    if data is None:
+        print("Bugün seans yok; borsa özeti üretilmedi.")
+        return
+    gainers, losers, featured, volume = pick(data)
+    paragraphs = script(data, gainers, losers, featured, volume)
+    if len(" ".join(paragraphs).split()) > MAX_WORDS:  # uzun şirket adlarında dolar ve sonraki iki hisse düşer
+        paragraphs = script(data, gainers, losers, featured, volume, compact=True)
+    for p in paragraphs:
+        print(f"  {p}")
+    problems = text_problems(paragraphs)
+    if problems:
+        raise SystemExit("Metin reddedildi: " + "; ".join(problems))
+    print(f"Kelime: {len(' '.join(paragraphs).split())}")
+
+    photo, credit = (None, None) if args.offline else company_photo(featured, work)
+    cards = [work / f"card{i}.png" for i in range(4)]
+    draw_index(data, cards[0])
+    draw_movers(data, gainers, losers, cards[1])
+    draw_company(data, featured, cards[2], photo)
+    draw_closing(data, volume, cards[3])
+
+    ass = work / "empty.ass"
+    render.write_ass([], ass)  # sayılar ekranda yazıyor; altyazı grafiği kapatmasın (maç kartlarındaki gibi)
+    clips = []
+    for i, (card, text) in enumerate(zip(cards, paragraphs)):
+        audio = work / f"seg{i}.mp3"
+        if args.offline:
+            _silence(max(3.0, len(text.split()) / 2.6), audio)
+        else:
+            from .tts import synthesize
+            synthesize(text, audio)
+        clip = work / f"part{i}.mp4"
+        # Grafik okunabilsin: ses bitince kısa bekleme, hafif hareket
+        render.render_segment(card, audio, ass, clip, pad=1.2 if i < 3 else 0.8, motion=True)
+        clips.append(clip)
+    render.concat(clips, work / "voice.mp4")
+    render.add_subscribe(work / "voice.mp4", work / "voice_sub.mp4")
+    change = data["xu"]["c"][-1] / data["xu"]["c"][-2] - 1
+    music_credit = music.add(work / "voice_sub.mp4", "umutlu" if change >= 0 else "notr", out / "short.mp4")
+    meta = metadata(data, gainers, losers, featured, volume, paragraphs, music_credit, credit)
+    (out / "metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2))
+    print(f"Başlık: {meta['title']}")
+    print(f"Hazır: {out / 'short.mp4'} ({render.audio_duration(out / 'short.mp4'):.1f} sn)")
+
+
+if __name__ == "__main__":
+    main()

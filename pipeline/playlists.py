@@ -17,6 +17,8 @@ PLAYLISTS = {
     "Spor Haberleri": "Süper Lig, derbiler, transferler ve Avrupa'daki Türk takımları: günün spor haberi.",
     "Maç Programı": "Günün maçları ve sonuçları: Süper Lig ve Türk takımlarının Avrupa maçları, Türkiye saatiyle.",
     "Sen Ne Dersin?": "Gündemin tartışılan kararları: iki seçenek, senin tercihin.",
+    "Borsa Özeti": "Hafta içi her gün Borsa İstanbul kapanışı: BIST 100, en çok yükselen ve düşen hisseler, teknik "
+                   "görünüm. Yatırım tavsiyesi değildir.",
     "Gündem": "Türkiye gündeminden günün haberi, kısa ve net.",
     "Günün Özeti": "Günün öne çıkan haberleri tek videoda.",
     "Bilim ve Teknoloji": "Bilim ve teknolojiden merak uyandıran gelişmeler.",

@@ -51,6 +51,9 @@ SLOTS = {
     "50 11 * * *": ("15:00", "fact"), "15 12 * * *": ("15:00", "fact"),
     # 17:00: magazin ve kültür-sanat (film, dizi, konser, tiyatro, ödül)
     "50 13 * * *": ("17:00", "culture"), "15 14 * * *": ("17:00", "culture"),
+    # Hafta içi 18:45: borsa gün sonu özeti (pipeline/borsa.py). Kanal sahibi istedi (29 Kasım 2026); seans yoksa
+    # (tatil) video çıkmaz
+    "45 15 * * 1-5": ("18:45", "borsa"), "10 16 * * 1-5": ("18:45", "borsa"),
     # 19:00: tek konulu spor haberi (taraftarı yoruma çağıran soruyla biter)
     "50 15 * * *": ("19:00", "sportstory"), "15 16 * * *": ("19:00", "sportstory"),
     # 20:30 günün özeti yorum getirmiyordu: yerine "Sen ne dersin?" tartışma videosu

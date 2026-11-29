@@ -41,7 +41,8 @@ Amaç paylaşım: izleyici videoyu birine göndermek istemeli. Kurallar bu yedi 
 Görsel kararı konuya göre verilir, video türüne göre değil (`subject_kind`): dizi ve film → yalnızca yapımın kareleri;
 kişi → kişinin kendi fotoğrafları ve olayın geçtiği şehir; yer ve olay → o yerin fotoğrafı; ne kişisi ne yeri olan
 haber (burs, zam) → video yok, sıradaki haber. Bilgi kartı yalnızca fotoğraflı videoda tek bir paragrafı destekler
-(19 Kasım 2026). Beğenilen örnek: Kızılcık Şerbeti videosu (15 Kasım 2026).
+(19 Kasım 2026). Maç programı ve borsa özeti gerçek veriden çizilen kartlarla anlatılır; borsada şirketin serbest
+lisanslı fotoğrafı varsa eklenir (29 Kasım 2026). Beğenilen örnek: Kızılcık Şerbeti videosu (15 Kasım 2026).
 
 **Değişiklik kuralı:** Bir hata çıkınca önce hangi ilkenin tutmadığı bulunur ve o ilkenin tek uygulaması düzeltilir.
 Yeni kural ancak eskisi kaldırılarak ya da birleştirilerek eklenir. Tür silmek ya da kapatmak için kanal sahibine sorulur.
@@ -55,11 +56,12 @@ Yeni kural ancak eskisi kaldırılarak ya da birleştirilerek eklenir. Tür silm
 - **Kullanılmayan görseller:** kanal ve medya binaları, televizyon stüdyosu, büst ve heykel, "temsili" stok, eski ya
   da başka olaya ait görüntü. 29 Ekim'de Anıtkabir yok (10 Kasım içindir); Atatürk anılarında yalnızca belgeli olanlar.
 - **Alınmayan konular:** NASCAR, Amishler, Amerikan tarihi, poker, işkence tarihi, kadın suçlular, mahkeme davaları,
-  komplo teorileri, dini hikâyeler; borsa ve yatırım tavsiyesi; yaşlılara sağlık tavsiyesi; magazinde söylenti ve
+  komplo teorileri, dini hikâyeler; yatırım tavsiyesi (borsa özeti yalnızca veriyi ve göstergeleri söyler; al, sat, hedef
+  gibi sözler yok, 29 Kasım 2026); yaşlılara sağlık tavsiyesi; magazinde söylenti ve
   özel hayat. Para serisinde yalnızca kesinleşmiş skandallar. Can kaybı olan haberde soru, merak kancası ve abone
   çağrısı yok.
 - **Takvim:** `pipeline/slots.py` `SLOTS`; saat değişirse panelin planı da (`faceless-shorts-panel/api.js`, `PLAN`).
-  Uzun tarih videosu her gün 20:00'de (17 Kasım 2026); haftalık derleme takvimden çıktı, elle çalışır (15 Kasım 2026 ölçümü).
+  Borsa özeti hafta içi 18:45 (29 Kasım 2026). Uzun tarih videosu her gün 20:00'de (17 Kasım 2026); haftalık derleme takvimden çıktı, elle çalışır (15 Kasım 2026 ölçümü).
 - Yabancı isimler Türkçe seslendirmede doğru okunur (`pronounce`). Son ~10 günde kullanılan görsel tekrar seçilmez.
 
 ## Geliştirme

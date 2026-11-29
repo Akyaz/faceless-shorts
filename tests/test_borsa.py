@@ -50,7 +50,8 @@ class Script(unittest.TestCase):
         paragraphs = borsa.script(data, *borsa.pick(data))
         self.assertEqual(borsa.text_problems(paragraphs), [])
         self.assertTrue(paragraphs[-1].endswith("Yatırım tavsiyesi değildir."))
-        self.assertTrue(paragraphs[0].startswith("Borsa bugün yükselişle kapandı."))
+        # Son seans bugün değilse günün adı söylenir (elle deneme, hafta sonu)
+        self.assertTrue(paragraphs[0].startswith("Borsa salı günü yükselişle kapandı."))
 
     def test_advice_words_rejected(self):
         self.assertTrue(borsa.text_problems(["Borsa bugün yükseldi.", "Aselsan için hedef 300 lira."]))
@@ -69,6 +70,10 @@ class Script(unittest.TestCase):
     def test_company_name_cleanup(self):
         self.assertEqual(borsa.company_name("THYAO", "TURK HAVA YOLLARI A.O."), "Türk Hava Yolları")
         self.assertEqual(borsa.company_name("ZZZZZ", "ORNEK ENERJI A.S."), "Ornek Enerji")
+        # Yahoo adları Türkçe harfsiz ve uzun (29 Kasım denemesi)
+        self.assertEqual(borsa.company_name("TRALT", "Turk Altin Isletmeleri A.S."), "Türk Altın İşletmeleri")
+        self.assertEqual(borsa.company_name("KATMR", "Katmerciler Arac Ustu Ekipman Sanayi ve Ticaret A.S."),
+                         "Katmerciler")
 
 
 class Session(unittest.TestCase):

@@ -37,6 +37,7 @@ BIST100_PAGE = "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/Temel-D
 MAX_WORDS = 100  # sayılar yazıyla okunuyor: "10.452" on bin dört yüz elli iki, beş kelime
 LARGE = 30  # teknik görünüm yalnızca 20 günlük ortalama işlem hacmi en yüksek 30 hisseden (BIST 30'a yakın)
 MONTHS = render.TR_MONTHS
+DAYS = ["pazartesi", "salı", "çarşamba", "perşembe", "cuma", "cumartesi", "pazar"]
 
 BG_TOP, BG_BOTTOM = (12, 28, 54), (4, 10, 24)
 GREEN, RED, GOLD, CYAN, MUTED = (0, 200, 110), (235, 64, 52), (255, 196, 0), (0, 200, 230), (170, 185, 205)
@@ -150,14 +151,44 @@ def day_of(t):
     return datetime.datetime.fromtimestamp(t, TR).date()
 
 
+# Yahoo adları Türkçe harfsiz geliyor ("Turk Altin Isletmeleri"): seslendirme yanlış okuyordu (29 Kasım denemesi)
+ASCII_WORDS = {
+    "turk": "Türk", "turkiye": "Türkiye", "altin": "Altın", "isletmeleri": "İşletmeleri", "dogal": "Doğal",
+    "kaynaklari": "Kaynakları", "arastirma": "Araştırma", "uretim": "Üretim", "arac": "Araç", "ustu": "Üstü",
+    "gida": "Gıda", "celik": "Çelik", "cimento": "Çimento", "insaat": "İnşaat", "yatirim": "Yatırım",
+    "yatirimlari": "Yatırımları", "ortakligi": "Ortaklığı", "bankasi": "Bankası", "saglik": "Sağlık",
+    "kagit": "Kağıt", "ilac": "İlaç", "dagitim": "Dağıtım", "uluslararasi": "Uluslararası", "magazacilik": "Mağazacılık",
+    "yazilim": "Yazılım", "bilisim": "Bilişim", "iletisim": "İletişim", "havacilik": "Havacılık", "tarim": "Tarım",
+    "urunleri": "Ürünleri", "mimarlik": "Mimarlık", "muhendislik": "Mühendislik", "donanim": "Donanım",
+    "aglari": "Ağları", "girisim": "Girişim", "sirketi": "Şirketi", "sise": "Şişe", "denizcilik": "Denizcilik",
+    "isik": "Işık", "dis": "Dış", "ticaret": "Ticaret", "gayrimenkul": "Gayrimenkul", "makina": "Makina",
+    "makine": "Makine", "boru": "Boru", "kimya": "Kimya", "mensucat": "Mensucat", "gubre": "Gübre",
+    "seker": "Şeker", "ozel": "Özel", "egitim": "Eğitim", "hizmetleri": "Hizmetleri", "pazarlama": "Pazarlama",
+}
+# Ad bu sözlerden birine gelince kesilir: seslendirmede kısa ad yeter ("Katmerciler Araç Üstü Ekipman" yerine
+# "Katmerciler")
+TAIL = {"sanayi", "ticaret", "ve", "anonim", "sirketi", "ortakligi", "a.s", "a.s.", "as", "t.a.s", "tas", "a.o",
+        "a.o.", "arac", "arastirma", "uretim", "pazarlama", "hizmetleri", "yatirimlari", "ithalat", "ihracat",
+        "kaynaklari"}
+MAX_NAME_WORDS = 3
+
+
 def company_name(code, raw):
-    """Seslendirilecek ad: elle verilen Türkçe ad, yoksa Yahoo adından şirket türü ekleri atılmış hâli."""
+    """Seslendirilecek ad: elle verilen Türkçe ad, yoksa Yahoo adının Türkçe harfli ve kısaltılmış hâli."""
     if code in NAMES:
         return NAMES[code]
-    name = re.sub(r"\b(A\.?\s?S\.?|T\.?\s?A\.?\s?S\.?|Anonim Sirketi|Anonim Şirketi|Sanayi|Ticaret|ve|Holding A\.S)\b\.?",
-                  " ", raw, flags=re.I)
-    name = re.sub(r"\s+", " ", name).strip(" .,")
-    return name.title() if name.isupper() else name or code
+    words = []
+    for word in re.split(r"\s+", raw.strip()):
+        key = word.lower().strip(".,")
+        if not key or (words and key in TAIL):
+            break
+        fixed = ASCII_WORDS.get(key)
+        words.append(fixed or (word.capitalize() if word.isupper() and len(word) > 3 else word))
+        if len(words) == MAX_NAME_WORDS:
+            break
+    while len(words) > 1 and words[-1].lower() in TAIL:
+        words.pop()
+    return " ".join(words) or code
 
 
 # ---------- göstergeler (bist-bot/analiz.py'deki hesapların aynısı) ----------
@@ -281,13 +312,14 @@ def script(data, gainers, losers, featured, volume, compact=False):
     xu = data["xu"]["c"]
     change = xu[-1] / xu[-2] - 1
     up = change >= 0
-    p1 = (f"Borsa bugün {'yükselişle' if up else 'düşüşle'} kapandı. Bist yüz yüzde {say(abs(change) * 100)} "
+    when = "bugün" if data["session"] == datetime.datetime.now(TR).date() else f"{DAYS[data['session'].weekday()]} günü"
+    p1 = (f"Borsa {when} {'yükselişle' if up else 'düşüşle'} kapandı. Bist yüz yüzde {say(abs(change) * 100)} "
           f"{'artışla' if up else 'kayıpla'} {say_int(round(xu[-1]))} puanda.")
     if data["usd"] and not compact:
         p1 += f" Dolar {say(data['usd'], 2)} lira."
     g = gainers
+    # Sonraki iki hisse yalnızca kartta: uzun şirket adlarıyla metin 100 kelimeyi aşıyordu (29 Kasım denemesi)
     p2 = (f"En çok yükselen yüzde {say(g[0]['change'] * 100)} ile {g[0]['name']}."
-          + ("" if compact else f" Ardından {g[1]['name']} ve {g[2]['name']} geliyor.")
           + f" En sert düşüş yüzde {say(abs(losers[0]['change']) * 100)} ile {losers[0]['name']} hissesinde.")
     t = featured["tech"]
     dec = level_decimals(t["price"])
@@ -555,7 +587,7 @@ def metadata(data, gainers, losers, featured, volume, paragraphs, music_credit, 
     xu = data["xu"]["c"]
     change = xu[-1] / xu[-2] - 1
     when = f"{day.day} {MONTHS[day.month - 1]}"
-    title = (f"Borsa Bugün: BIST 100 {pct(change)} | En Çok Yükselen ve Düşen Hisseler, {featured['code']} Teknik "
+    title = (f"Borsa Kapanışı: BIST 100 {pct(change)} | En Çok Yükselen ve Düşen Hisseler, {featured['code']} Teknik "
              f"Görünüm ({when})")
     rows = lambda items: "\n".join(f"{s['code']} ({s['name']}): {pct(s['change'])}" for s in items)  # noqa: E731
     t = featured["tech"]

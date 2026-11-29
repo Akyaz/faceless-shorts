@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-04T18:01:35Z",
-  "run": "41882566707",
-  "event": "schedule",
-  "mode": "matchday",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/41882566707",
-  "videos": [
-   {
-    "title": "Fenerbahçe - Liverpool Maçı Bugün Saat Kaçta? 4 Kasım Maç Programı",
-    "url": "https://youtu.be/g2_GiyQwUxQ",
-    "instagram": "https://www.instagram.com/reel/DfVDUH_FLzh/"
-   }
-  ],
-  "slot": "13:30"
- },
- {
   "time": "2026-11-04T21:39:40Z",
   "run": "41917335984",
   "event": "schedule",
@@ -4401,5 +4385,21 @@
   ],
   "slot": "20:00",
   "script": "scripts/longform/en-mansa-musa.json"
+ },
+ {
+  "time": "2026-11-29T23:20:43Z",
+  "run": "46321954758",
+  "event": "schedule",
+  "mode": "debate",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46321954758",
+  "videos": [
+   {
+    "title": "Kerem Aktürkoğlu'na Kadıköy'de Islıklı Protesto: Taraftar Haklı Mı?",
+    "url": "https://youtu.be/S81i5VYetHg",
+    "instagram": "https://www.instagram.com/reel/DgV_ttIhOyZ/"
+   }
+  ],
+  "slot": "20:30"
  }
 ]

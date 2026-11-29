@@ -164,13 +164,13 @@ ASCII_WORDS = {
     "aglari": "Ağları", "girisim": "Girişim", "sirketi": "Şirketi", "sise": "Şişe", "denizcilik": "Denizcilik",
     "isik": "Işık", "dis": "Dış", "ticaret": "Ticaret", "gayrimenkul": "Gayrimenkul", "makina": "Makina",
     "makine": "Makine", "boru": "Boru", "kimya": "Kimya", "mensucat": "Mensucat", "gubre": "Gübre",
-    "seker": "Şeker", "ozel": "Özel", "egitim": "Eğitim", "hizmetleri": "Hizmetleri", "pazarlama": "Pazarlama",
+    "seker": "Şeker", "kirac": "Kiraç", "celebi": "Çelebi", "dogus": "Doğuş", "dogan": "Doğan", "koc": "Koç", "ozel": "Özel", "egitim": "Eğitim", "hizmetleri": "Hizmetleri", "pazarlama": "Pazarlama",
 }
 # Ad bu sözlerden birine gelince kesilir: seslendirmede kısa ad yeter ("Katmerciler Araç Üstü Ekipman" yerine
 # "Katmerciler")
 TAIL = {"sanayi", "ticaret", "ve", "anonim", "sirketi", "ortakligi", "a.s", "a.s.", "as", "t.a.s", "tas", "a.o",
         "a.o.", "arac", "arastirma", "uretim", "pazarlama", "hizmetleri", "yatirimlari", "ithalat", "ihracat",
-        "kaynaklari"}
+        "kaynaklari", "telekomunikasyon", "telekominikasyon"}
 MAX_NAME_WORDS = 3
 
 
@@ -339,7 +339,7 @@ def _names(items, limit=3):
     return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " ve " + names[-1]
 
 
-def cross_script(cx, compact=False):
+def cross_script(cx, compact=False, when="bugün"):
     """Ortalama kırılımları paragrafı; hiç kırılım yoksa boş."""
     if not any(cx.values()):
         return ""
@@ -348,7 +348,7 @@ def cross_script(cx, compact=False):
     if up or down:
         side = lambda k, w: f"{say_int(k)} hisse {w}" if k else ""  # noqa: E731
         both = " ".join(x for x in (side(up, "yukarı,"), side(down, "aşağı")) if x).rstrip(",")
-        parts.append(f"Elli günlük ortalamayı bugün {both} kırdı.")
+        parts.append(f"Elli günlük ortalamayı {when} {both} kırdı.")
     for side, word in ((1, "yukarı"), (-1, "aşağı")):
         items = cx[(200, side)]
         if items:
@@ -379,7 +379,7 @@ def script(data, gainers, losers, featured, volume, compact=False, cx=None):
     if t["support"] and t["resistance"] and not compact:  # sığmazsa yalnızca kartta
         parts.append(f"Destek {say(t['support'], dec)}, direnç {say(t['resistance'], dec)} lira.")
     p3 = " ".join(p for p in parts if p)
-    p4 = cross_script(cx or {}, compact)
+    p4 = cross_script(cx or {}, compact, when)
     p5 = f"Hacim lideri {say(volume['turnover'] / 1e9)} milyar lirayla {volume['name']}. Yatırım tavsiyesi değildir."
     return [p for p in (p1, p2, p3, p4, p5) if p]
 

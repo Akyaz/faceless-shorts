@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-03T21:22:11Z",
-  "run": "41720394187",
-  "event": "schedule",
-  "mode": "sportstory",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/41720394187",
-  "videos": [
-   {
-    "title": "Galatasaray 2-0 Stuttgart: Batrakov Rekorları Altüst Etti",
-    "url": "https://youtu.be/gMguomBas2A",
-    "instagram": "https://www.instagram.com/reel/DfS1eS2gUrz/"
-   }
-  ],
-  "slot": "19:00"
- },
- {
   "time": "2026-11-04T05:35:30Z",
   "run": "41740151789",
   "event": "schedule",
@@ -4397,6 +4381,21 @@
   "mode": "borsahafta",
   "status": "success",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46277789552",
+  "videos": [
+   {
+    "title": "Borsada Haftanın Özeti: CWENE +%14,0, BIST 100 −%1,4 | 23–27 Kasım 2026",
+    "url": null,
+    "instagram": null
+   }
+  ]
+ },
+ {
+  "time": "2026-11-29T15:34:54Z",
+  "run": "46278428038",
+  "event": "workflow_dispatch",
+  "mode": "borsahafta",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46278428038",
   "videos": [
    {
     "title": "Borsada Haftanın Özeti: CWENE +%14,0, BIST 100 −%1,4 | 23–27 Kasım 2026",

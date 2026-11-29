@@ -656,6 +656,9 @@ def news_problems(sentence, headline):
         problems.append(f"kayıtta olmayan sayı: {', '.join(tr_num(v, 2) for v in extra)}")
     if len(sentence.split()) > NEWS_WORDS + 2:
         problems.append("uzun")
+    # Ad bir önceki cümlede söyleniyor: "...ile CW Enerji. CW Enerji, ABD'ye..." tekrarı (29 Kasım 2026 denemesi)
+    if not sentence.startswith("Şirket"):
+        problems.append("'Şirket' ile başlamıyor")
     return problems
 
 
@@ -666,7 +669,7 @@ Seçme: fiyat hareketini, hedef fiyatı, al/sat önerisini, analist ya da kurum 
 borsa yorumunu anlatan kayıtlar; devre kesici, işlem yasağı, fon ve rutin idari bildirimler; başka şirketin haberi.
 Seçtiğin kaydı tek cümleyle, en fazla {words} kelimeyle, nötr Türkçe yaz. Yalnızca kayıtta yazanı söyle: kayıtta
 olmayan sayı, neden-sonuç ("bu yüzden yükseldi"), yorum ve abartı yok. Sayıları kayıttaki gibi rakamla yaz.
-Şirketin adıyla başla ({name}).
+"Şirket" diye başla, adını tekrarlama: ad bir önceki cümlede söyleniyor.
 Uygun kayıt yoksa index -1 ve sentence boş olsun.
 Kayıtlar:
 {titles}

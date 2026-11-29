@@ -88,11 +88,11 @@ class Week(unittest.TestCase):
 
     def test_news_numbers_must_be_in_headline(self):
         head = "Aselsan 120 milyon dolarlık sözleşme imzaladı"
-        self.assertEqual(borsa.news_problems("Aselsan 120 milyon dolarlık sözleşme imzaladı.", head), [])
-        self.assertTrue(borsa.news_problems("Aselsan 150 milyon dolarlık sözleşme imzaladı.", head))
+        self.assertEqual(borsa.news_problems("Şirket 120 milyon dolarlık sözleşme imzaladı.", head), [])
+        self.assertTrue(borsa.news_problems("Şirket 150 milyon dolarlık sözleşme imzaladı.", head))
         self.assertTrue(borsa.news_problems("Aselsan için hedef fiyat yükseldi.", "Aselsan için hedef fiyat"))
         # KAP tutarı rakamla yazar, cümle milyonla söyler
-        self.assertEqual(borsa.news_problems("Aselsan 12 milyon dolarlık sözleşme imzaladı.",
+        self.assertEqual(borsa.news_problems("Şirket 12 milyon dolarlık sözleşme imzaladı.",
                                              "Yeni İş İlişkisi: 12.000.000 USD tutarında sözleşme"), [])
 
     def test_spoken_numbers(self):

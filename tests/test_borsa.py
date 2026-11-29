@@ -76,6 +76,30 @@ class Script(unittest.TestCase):
                          "Katmerciler")
 
 
+class Week(unittest.TestCase):
+    def test_week_change_from_previous_friday(self):
+        b = bars([100.0] * 10 + [110.0])
+        # son 3 mum pazartesi-çarşamba: hafta önceki cuma kapanışına göre
+        days = [datetime.datetime(2026, 11, d, 10, tzinfo=borsa.TR) for d in (13, 14, 15, 16, 17, 18, 19, 20, 24, 25, 26)]
+        b["t"] = [d.timestamp() for d in days]
+        b["c"] = [100.0] * 8 + [105.0, 108.0, 110.0]
+        self.assertEqual(borsa.week_start(b["t"]), 8)
+        self.assertAlmostEqual(borsa.week_change(b), 0.10)
+
+    def test_news_numbers_must_be_in_headline(self):
+        head = "Aselsan 120 milyon dolarlık sözleşme imzaladı"
+        self.assertEqual(borsa.news_problems("Aselsan 120 milyon dolarlık sözleşme imzaladı.", head), [])
+        self.assertTrue(borsa.news_problems("Aselsan 150 milyon dolarlık sözleşme imzaladı.", head))
+        self.assertTrue(borsa.news_problems("Aselsan için hedef fiyat yükseldi.", "Aselsan için hedef fiyat"))
+
+    def test_spoken_numbers(self):
+        self.assertEqual(borsa.spoken_numbers("%12,5 artış, 1.250 adet"), "yüzde on iki virgül beş artış, bin iki yüz elli adet")
+
+    def test_first_sentence_counts_numbers_as_one(self):
+        # "Bist yüz bu hafta yüzde iki virgül iki yükseldi." 8 kelime sayılır
+        self.assertEqual(borsa.text_problems(["Bist yüz bu hafta yüzde iki virgül iki yükseldi.", "x"]), [])
+
+
 class Session(unittest.TestCase):
     def test_no_session_no_video(self):
         # Hafta sonu ya da tatil: son mum bugünün değilse zamanlanmış saatte video yok

@@ -332,7 +332,7 @@ def script(data, gainers, losers, featured, volume, compact=False):
     return [p1, p2, p3, p4]
 
 
-def text_problems(paragraphs):
+def text_problems(paragraphs, limit=None):
     """Tavsiye ve yön sözü (yasak), kelime sınırı (5. ilke; sayılar yazıyla okunduğu için 100'e kadar)."""
     text = " ".join(paragraphs)
     problems = []
@@ -340,9 +340,13 @@ def text_problems(paragraphs):
     if ADVICE.search(body):
         problems.append(f"tavsiye sözü: {ADVICE.search(body).group(0)}")
     words = len(text.split())
-    if words > MAX_WORDS:
-        problems.append(f"{words} kelime (en fazla {MAX_WORDS})")
-    if len(paragraphs[0].split(".")[0].split()) > 8:
+    limit = limit or MAX_WORDS
+    if words > limit:
+        problems.append(f"{words} kelime (en fazla {limit})")
+    # İlk cümle 8 kelime (2. ilke); sayılar yazıyla okunduğu için ("iki virgül iki") rakamsız sayılır
+    first = re.sub(r"\b(" + "|".join(ONES[1:] + TENS[1:] + ["yüz", "bin", "milyon", "milyar", "virgül", "sıfır"])
+                   + r")\b", "#", paragraphs[0].split(".")[0])
+    if len(re.sub(r"#(\s+#)+", "#", first).split()) > 8:
         problems.append("ilk cümle 8 kelimeden uzun")
     return problems
 
@@ -582,6 +586,258 @@ def offline_data():
     return {"session": session, "xu": xu, "usd": 42.37, "stocks": stocks}
 
 
+# ---------- haftalık özet (pazar, 29 Kasım 2026) ----------
+# Kanal sahibi: "BIST 100 pek ilgi çekmez, birkaç hisse haberi de olsun". Haftalık videoda endeks tek cümle; asıl
+# konu haftanın en çok yükselen iki hissesi ve en çok düşen hisse, her biri o haftanın şirket haberiyle.
+NEWS_WORDS = 16
+WEEK_MAX_WORDS = 110
+
+
+def week_start(t):
+    """Son mumun haftasındaki ilk mumun sırası; haftalık değişim bir önceki mumun kapanışına göre."""
+    last = day_of(t[-1])
+    monday = last - datetime.timedelta(days=last.weekday())
+    i = len(t) - 1
+    while i > 0 and day_of(t[i - 1]) >= monday:
+        i -= 1
+    return i
+
+
+def week_change(bars):
+    i = week_start(bars["t"])
+    return bars["c"][-1] / bars["c"][max(i - 1, 0)] - 1
+
+
+def week_label(bars):
+    i = week_start(bars["t"])
+    a, b = day_of(bars["t"][i]), day_of(bars["t"][-1])
+    if a.month == b.month:
+        return f"{a.day}–{b.day} {MONTHS[b.month - 1]} {b.year} haftası"
+    return f"{a.day} {MONTHS[a.month - 1]} – {b.day} {MONTHS[b.month - 1]} {b.year} haftası"
+
+
+NUMBER = re.compile(r"%?\d+(?:[.,]\d+)*")
+
+
+def spoken_numbers(text):
+    """Haber cümlesindeki rakamlar yazıyla: "%12,5" -> "yüzde on iki virgül beş", "1.250" -> "bin iki yüz elli"."""
+    from .scenes import parse
+
+    def repl(m):
+        token = m.group(0)
+        percent = token.startswith("%")
+        parsed = parse(token.lstrip("%"))
+        if not parsed:
+            return token
+        value, decimals, _ = parsed
+        words = say(value, decimals) if decimals else say_int(value)
+        return f"yüzde {words}" if percent else words
+    return NUMBER.sub(repl, text)
+
+
+def _numbers(text):
+    return {m.group(0).lstrip("%") for m in NUMBER.finditer(text)}
+
+
+def news_problems(sentence, headline):
+    """Haber cümlesi: tavsiye sözü yok, başlıkta olmayan sayı yok, kısa (4. ilke: her bilgi kaynakta)."""
+    problems = []
+    if ADVICE.search(sentence):
+        problems.append(f"tavsiye sözü: {ADVICE.search(sentence).group(0)}")
+    extra = _numbers(sentence) - _numbers(headline)
+    if extra:
+        problems.append(f"başlıkta olmayan sayı: {', '.join(sorted(extra))}")
+    if len(sentence.split()) > NEWS_WORDS + 2:
+        problems.append("uzun")
+    return problems
+
+
+NEWS_PROMPT = """Aşağıda {name} ({code}) hissesiyle ilgili son bir haftanın haber başlıkları var.
+Şirketin kendisiyle ilgili somut bir gelişmeyi anlatan en önemli başlığı seç: sözleşme, ihale, sipariş, bilanço,
+temettü, sermaye artırımı, yatırım, ortaklık, satın alma, üretim, ceza, dava sonucu gibi.
+Seçme: fiyat hareketini, hedef fiyatı, al/sat önerisini, analist ya da kurum tavsiyesini, "hisse uçtu/çakıldı" gibi
+borsa yorumunu anlatan başlıklar; başka şirketin haberi.
+Seçtiğin başlığı tek cümleyle, en fazla {words} kelimeyle, nötr Türkçe yaz. Yalnızca başlıkta yazanı söyle:
+başlıkta olmayan sayı, neden-sonuç ("bu yüzden yükseldi"), yorum ve abartı yok. Şirketin adıyla başla.
+Uygun başlık yoksa sentence boş olsun.
+Başlıklar:
+{titles}
+Yalnızca JSON: {{"index": <başlık numarası>, "sentence": "..."}}"""
+
+
+def stock_news(stock, since):
+    """Hissenin o haftaki şirket haberi: {"sentence","title","source","link"} ya da None.
+    Google News araması; cümleyi Gemini başlıktan yazar, sayılar ve tavsiye sözü kodla denetlenir."""
+    import os
+    from . import news, script as script_mod
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        return None
+    try:
+        found = news.search_headlines(f'"{stock["code"]}" hisse', 15)
+    except Exception as exc:
+        print(f"{stock['code']} haberleri alınamadı: {exc}")
+        return None
+    pool = [h for h in found if h.get("published", "") >= since.isoformat() and not news.sensitive_headline(h)][:8]
+    if not pool:
+        print(f"{stock['code']}: bu hafta haber yok")
+        return None
+    titles = "\n".join(f"{i}. {h['title']} ({h['source']})" for i, h in enumerate(pool))
+    try:
+        out = json.loads(script_mod._generate(NEWS_PROMPT.format(name=stock["name"], code=stock["code"],
+                                                                 words=NEWS_WORDS, titles=titles), key))
+        idx, sentence = int(out.get("index", -1)), " ".join(str(out.get("sentence", "")).split())
+    except Exception as exc:
+        print(f"{stock['code']} haber cümlesi yazılamadı: {exc}")
+        return None
+    if not sentence or not 0 <= idx < len(pool):
+        print(f"{stock['code']}: uygun şirket haberi yok")
+        return None
+    head = pool[idx]
+    problems = news_problems(sentence, head["title"])
+    if problems:
+        print(f"{stock['code']} haber cümlesi reddedildi ({'; '.join(problems)}): {sentence}")
+        return None
+    if not sentence.endswith("."):
+        sentence += "."
+    print(f"{stock['code']} haberi: {sentence} <- {head['title']} ({head['source']})")
+    return {"sentence": sentence, "title": head["title"], "source": head["source"], "link": head.get("link", "")}
+
+
+def pick_week(data):
+    """Haftanın en çok yükselen iki ve en çok düşen hissesi; çok küçük hacimli hisse alınmaz (BIST 100 içinde
+    ortalama hacmi en düşük üçte biri: tahtası sığ hisse haftanın hikâyesi değil)."""
+    stocks = [dict(s, week=week_change(s["bars"])) for s in data["stocks"]]
+    cut = sorted(s["avg_turnover"] for s in stocks)[len(stocks) // 3]
+    liquid = [s for s in stocks if s["avg_turnover"] >= cut]
+    ranked = sorted(liquid, key=lambda s: s["week"], reverse=True)
+    return ranked[:2], ranked[-1]
+
+
+def week_script(data, gainers, loser, items):
+    """items: {code: haber ya da None}. Haber cümleleri sığmazsa sondan başlayarak düşer."""
+    change = week_change(data["xu"])
+    up = change >= 0
+    news_of = dict(items)
+    while True:
+        p1 = (f"Bist yüz bu hafta yüzde {say(abs(change) * 100)} {'yükseldi' if up else 'geriledi'}. "
+              f"Endeks {say_int(round(data['xu']['c'][-1]))} puandan kapandı.")
+        g1, g2 = gainers
+        line = lambda s: (" " + spoken_numbers(news_of[s["code"]]["sentence"])) if news_of.get(s["code"]) else ""  # noqa: E731
+        p2 = f"Haftanın en çok yükseleni yüzde {say(g1['week'] * 100)} ile {g1['name']}.{line(g1)}"
+        p3 = f"İkinci sırada yüzde {say(g2['week'] * 100)} ile {g2['name']} var.{line(g2)}"
+        p4 = (f"En çok düşen yüzde {say(abs(loser['week']) * 100)} ile {loser['name']}.{line(loser)} "
+              "Yatırım tavsiyesi değildir.")
+        paragraphs = [p1, p2, p3, p4]
+        if len(" ".join(paragraphs).split()) <= WEEK_MAX_WORDS or not any(news_of.values()):
+            return paragraphs, news_of
+        drop = next(s["code"] for s in (loser, g2, g1) if news_of.get(s["code"]))
+        print(f"Metin uzun; {drop} haberi çıkarıldı")
+        news_of[drop] = None
+
+
+def draw_week_index(data, out):
+    xu = data["xu"]
+    change = week_change(xu)
+    img, d = _base("HAFTANIN BORSASI", "BIST 100", week_label(xu))
+    d.text((W / 2, 610), tr_num(xu["c"][-1], 0), font=_font(150), fill="white", anchor="mm", stroke_width=5,
+           stroke_fill="black")
+    _chip(d, "Haftalık " + pct(change), W / 2, 750, GREEN if change >= 0 else RED, 54)
+    closes = xu["c"][-63:]
+    box = (90, 860, W - 90, 1300)
+    first = len(xu["c"]) - week_start(xu["t"])  # bu haftanın mum sayısı
+    step = (box[2] - box[0]) / (len(closes) - 1)
+    d.rectangle([box[2] - step * first, box[1], box[2], box[3]], fill=(22, 44, 78))  # bu hafta
+    _line_chart(d, closes, box, GREEN if change >= 0 else RED)
+    d.text((box[2] - step * first / 2, box[1] - 26), "bu hafta", font=_font(30, False), fill=MUTED, anchor="mm")
+    img.save(out)
+
+
+def draw_week_stock(data, stock, rank, news_item, out, photo=None):
+    good = stock["week"] >= 0
+    img, d = _base("HAFTANIN HİSSELERİ", f"{stock['code']} · {stock['name']}", rank)
+    top = 530
+    if photo:
+        band = render._photo(photo, size=(W - 160, 300), dim=0.1)
+        mask = Image.new("L", band.size, 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, *band.size], radius=36, fill=255)
+        img.paste(band, (80, top), mask)
+        d = ImageDraw.Draw(img)
+        top += 330
+    d.text((90, top + 40), tr_num(stock["bars"]["c"][-1], 2) + " TL", font=_font(64), fill="white", anchor="lm",
+           stroke_width=4, stroke_fill="black")
+    _chip(d, "Haftalık " + pct(stock["week"]), W - 290, top + 40, GREEN if good else RED, 42)
+    chart_bottom = 1130 if news_item else 1420
+    _candles(d, stock["bars"], (90, top + 110, W - 90, chart_bottom), n=60)
+    if news_item:
+        f = _font(40, False)
+        lines = render._wrap(d, news_item["sentence"], f, W - 240)[:4]
+        y0 = 1230
+        d.rounded_rectangle([80, y0 - 30, W - 80, y0 + 56 * len(lines) + 70], radius=28, fill=(20, 38, 68))
+        for k, line in enumerate(lines):
+            d.text((120, y0 + 56 * k), line, font=f, fill="white", anchor="la")
+        d.text((120, y0 + 56 * len(lines) + 12), f"Kaynak: {news_item['source']}", font=_font(28, False), fill=MUTED,
+               anchor="la")
+    img.save(out)
+
+
+def week_metadata(data, gainers, loser, news_of, music_credit, image_credits):
+    xu = data["xu"]
+    change = week_change(xu)
+    label = week_label(xu).replace(" haftası", "")
+    g1 = gainers[0]
+    title = f"Borsada Haftanın Özeti: {g1['code']} {pct(g1['week'])}, BIST 100 {pct(change)} | {label}"
+    rows = [f"{s['code']} ({s['name']}): {pct(s['week'])}" for s in (*gainers, loser)]
+    sources = [f"- {n['title']} ({n['source']})" + (f": {n['link']}" if n.get("link") else "")
+               for n in news_of.values() if n]
+    tags = ["borsa", "bist100", "borsaistanbul", "hisse", "haftalıközet"] + [s["code"].lower() for s in (*gainers, loser)]
+    return {
+        "title": title[:100],
+        "description": f"{title}\n\n{render.date_line()}\n{render.channel_line()}\n\n"
+                       f"BIST 100: {tr_num(xu['c'][-1], 0)} puan (haftalık {pct(change)})\n\n"
+                       "Haftanın hisseleri:\n" + "\n".join(rows) + "\n\n"
+                       + ("Haber kaynakları:\n" + "\n".join(sources) + "\n\n" if sources else "")
+                       + "Bu video yatırım tavsiyesi değildir; yalnızca haftanın verisini ve şirket haberlerini aktarır. "
+                       "Yatırım kararları kişisel risk ve getiri tercihlerinize göre, yetkili kuruluşlardan alınacak "
+                       "danışmanlıkla verilmelidir.\n\n"
+                       "Veri: Yahoo Finance (15 dakika gecikmeli), BIST 100 listesi: İş Yatırım.\n"
+                       + ("".join(f"\nGörsel: {c}" for c in image_credits if c) + "\n" if any(image_credits) else "")
+                       + f"\n{music_credit}\n\n" + " ".join(f"#{t}" for t in tags + ["shorts"]),
+        "tags": tags + ["borsa istanbul", "haftalık borsa", "haftanın hisseleri", "hisse haberleri", "shorts"],
+        "category": "25",
+        "comment": "",
+        "language": "tr",
+        "playlist": "Borsa Özeti",
+    }
+
+
+def make_week(args, out, work):
+    data = offline_data() if args.offline else market(last=True)
+    gainers, loser = pick_week(data)
+    monday = day_of(data["xu"]["t"][week_start(data["xu"]["t"])])
+    since = monday - datetime.timedelta(days=2)  # hafta sonu açıklanan haber de haftaya girer
+    items = {s["code"]: (None if args.offline else stock_news(s, since)) for s in (*gainers, loser)}
+    paragraphs, news_of = week_script(data, gainers, loser, items)
+    for p in paragraphs:
+        print(f"  {p}")
+    problems = text_problems(paragraphs, limit=WEEK_MAX_WORDS)
+    if problems:
+        raise SystemExit("Metin reddedildi: " + "; ".join(problems))
+    print(f"Kelime: {len(' '.join(paragraphs).split())}")
+    cards = [work / f"card{i}.png" for i in range(4)]
+    draw_week_index(data, cards[0])
+    credits = []
+    for card, stock, rank in zip(cards[1:], (*gainers, loser),
+                                 ("Haftanın en çok yükseleni", "Haftanın ikinci en çok yükseleni",
+                                  "Haftanın en çok düşeni")):
+        photo, credit = (None, None) if args.offline else company_photo(stock, work / stock["code"])
+        credits.append(credit)
+        draw_week_stock(data, stock, rank, news_of.get(stock["code"]), card, photo)
+    change = week_change(data["xu"])
+    music_credit = _assemble(args, cards, paragraphs, work, out, "umutlu" if change >= 0 else "notr")
+    return week_metadata(data, gainers, loser, news_of, music_credit, credits)
+
+
 def metadata(data, gainers, losers, featured, volume, paragraphs, music_credit, image_credit):
     day = data["session"]
     xu = data["xu"]["c"]
@@ -625,38 +881,8 @@ def metadata(data, gainers, losers, featured, volume, paragraphs, music_credit, 
     }
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="out")
-    ap.add_argument("--last", action="store_true", help="bugün seans yoksa son seansın özeti (elle deneme)")
-    ap.add_argument("--offline", action="store_true", help="ağsız deneme: uydurma veri, sessiz ses")
-    args = ap.parse_args()
-    out = Path(args.out)
-    work = out / "work"
-    work.mkdir(parents=True, exist_ok=True)
-
-    data = offline_data() if args.offline else market(datetime.datetime.now(TR).date(), last=args.last)
-    if data is None:
-        print("Bugün seans yok; borsa özeti üretilmedi.")
-        return
-    gainers, losers, featured, volume = pick(data)
-    paragraphs = script(data, gainers, losers, featured, volume)
-    if len(" ".join(paragraphs).split()) > MAX_WORDS:  # uzun şirket adlarında dolar ve sonraki iki hisse düşer
-        paragraphs = script(data, gainers, losers, featured, volume, compact=True)
-    for p in paragraphs:
-        print(f"  {p}")
-    problems = text_problems(paragraphs)
-    if problems:
-        raise SystemExit("Metin reddedildi: " + "; ".join(problems))
-    print(f"Kelime: {len(' '.join(paragraphs).split())}")
-
-    photo, credit = (None, None) if args.offline else company_photo(featured, work)
-    cards = [work / f"card{i}.png" for i in range(4)]
-    draw_index(data, cards[0])
-    draw_movers(data, gainers, losers, cards[1])
-    draw_company(data, featured, cards[2], photo)
-    draw_closing(data, volume, cards[3])
-
+def _assemble(args, cards, paragraphs, work, out, mood):
+    """Kartlar ve seslendirme -> out/short.mp4; müzik satırını döner."""
     ass = work / "empty.ass"
     render.write_ass([], ass)  # sayılar ekranda yazıyor; altyazı grafiği kapatmasın (maç kartlarındaki gibi)
     clips = []
@@ -669,13 +895,52 @@ def main():
             synthesize(text, audio)
         clip = work / f"part{i}.mp4"
         # Grafik okunabilsin: ses bitince kısa bekleme, hafif hareket
-        render.render_segment(card, audio, ass, clip, pad=1.2 if i < 3 else 0.8, motion=True)
+        render.render_segment(card, audio, ass, clip, pad=1.2 if i < len(cards) - 1 else 0.8, motion=True)
         clips.append(clip)
     render.concat(clips, work / "voice.mp4")
     render.add_subscribe(work / "voice.mp4", work / "voice_sub.mp4")
+    return music.add(work / "voice_sub.mp4", mood, out / "short.mp4")
+
+
+def make_day(args, out, work):
+    data = offline_data() if args.offline else market(datetime.datetime.now(TR).date(), last=args.last)
+    if data is None:
+        return None
+    gainers, losers, featured, volume = pick(data)
+    paragraphs = script(data, gainers, losers, featured, volume)
+    if len(" ".join(paragraphs).split()) > MAX_WORDS:  # uzun şirket adlarında dolar kuru düşer
+        paragraphs = script(data, gainers, losers, featured, volume, compact=True)
+    for p in paragraphs:
+        print(f"  {p}")
+    problems = text_problems(paragraphs)
+    if problems:
+        raise SystemExit("Metin reddedildi: " + "; ".join(problems))
+    print(f"Kelime: {len(' '.join(paragraphs).split())}")
+    photo, credit = (None, None) if args.offline else company_photo(featured, work)
+    cards = [work / f"card{i}.png" for i in range(4)]
+    draw_index(data, cards[0])
+    draw_movers(data, gainers, losers, cards[1])
+    draw_company(data, featured, cards[2], photo)
+    draw_closing(data, volume, cards[3])
     change = data["xu"]["c"][-1] / data["xu"]["c"][-2] - 1
-    music_credit = music.add(work / "voice_sub.mp4", "umutlu" if change >= 0 else "notr", out / "short.mp4")
-    meta = metadata(data, gainers, losers, featured, volume, paragraphs, music_credit, credit)
+    music_credit = _assemble(args, cards, paragraphs, work, out, "umutlu" if change >= 0 else "notr")
+    return metadata(data, gainers, losers, featured, volume, paragraphs, music_credit, credit)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="out")
+    ap.add_argument("--last", action="store_true", help="bugün seans yoksa son seansın özeti (elle deneme)")
+    ap.add_argument("--week", action="store_true", help="haftalık özet: son seansın haftası, hisse haberleriyle")
+    ap.add_argument("--offline", action="store_true", help="ağsız deneme: uydurma veri, sessiz ses")
+    args = ap.parse_args()
+    out = Path(args.out)
+    work = out / "work"
+    work.mkdir(parents=True, exist_ok=True)
+    meta = make_week(args, out, work) if args.week else make_day(args, out, work)
+    if meta is None:
+        print("Bugün seans yok; borsa özeti üretilmedi.")
+        return
     (out / "metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2))
     print(f"Başlık: {meta['title']}")
     print(f"Hazır: {out / 'short.mp4'} ({render.audio_duration(out / 'short.mp4'):.1f} sn)")

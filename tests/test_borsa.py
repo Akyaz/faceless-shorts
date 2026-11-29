@@ -91,6 +91,9 @@ class Week(unittest.TestCase):
         self.assertEqual(borsa.news_problems("Aselsan 120 milyon dolarlık sözleşme imzaladı.", head), [])
         self.assertTrue(borsa.news_problems("Aselsan 150 milyon dolarlık sözleşme imzaladı.", head))
         self.assertTrue(borsa.news_problems("Aselsan için hedef fiyat yükseldi.", "Aselsan için hedef fiyat"))
+        # KAP tutarı rakamla yazar, cümle milyonla söyler
+        self.assertEqual(borsa.news_problems("Aselsan 12 milyon dolarlık sözleşme imzaladı.",
+                                             "Yeni İş İlişkisi: 12.000.000 USD tutarında sözleşme"), [])
 
     def test_spoken_numbers(self):
         self.assertEqual(borsa.spoken_numbers("%12,5 artış, 1.250 adet"), "yüzde on iki virgül beş artış, bin iki yüz elli adet")

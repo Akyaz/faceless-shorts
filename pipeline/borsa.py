@@ -635,58 +635,110 @@ def spoken_numbers(text):
     return NUMBER.sub(repl, text)
 
 
-def _numbers(text):
-    return {m.group(0).lstrip("%") for m in NUMBER.finditer(text)}
+def _values(text):
+    from .scenes import parse
+    return [p[0] for p in (parse(m.group(0).lstrip("%")) for m in NUMBER.finditer(text)) if p]
+
+
+def _supported(value, source_values):
+    """KAP "12.000.000 USD" yazar, cümle "12 milyon dolar" der: bin, milyon ve milyar katları da aynı sayıdır."""
+    return any(abs(value * scale - v) <= abs(v) * 0.01 for v in source_values for scale in (1, 1e3, 1e6, 1e9))
 
 
 def news_problems(sentence, headline):
-    """Haber cümlesi: tavsiye sözü yok, başlıkta olmayan sayı yok, kısa (4. ilke: her bilgi kaynakta)."""
+    """Haber cümlesi: tavsiye sözü yok, kayıtta olmayan sayı yok, kısa (4. ilke: her bilgi kaynakta)."""
     problems = []
     if ADVICE.search(sentence):
         problems.append(f"tavsiye sözü: {ADVICE.search(sentence).group(0)}")
-    extra = _numbers(sentence) - _numbers(headline)
+    source = _values(headline)
+    extra = [v for v in _values(sentence) if not _supported(v, source)]
     if extra:
-        problems.append(f"başlıkta olmayan sayı: {', '.join(sorted(extra))}")
+        problems.append(f"kayıtta olmayan sayı: {', '.join(tr_num(v, 2) for v in extra)}")
     if len(sentence.split()) > NEWS_WORDS + 2:
         problems.append("uzun")
     return problems
 
 
-NEWS_PROMPT = """Aşağıda {name} ({code}) hissesiyle ilgili son bir haftanın haber başlıkları var.
-Şirketin kendisiyle ilgili somut bir gelişmeyi anlatan en önemli başlığı seç: sözleşme, ihale, sipariş, bilanço,
-temettü, sermaye artırımı, yatırım, ortaklık, satın alma, üretim, ceza, dava sonucu gibi.
+NEWS_PROMPT = """Aşağıda {name} ({code}) şirketiyle ilgili son bir haftanın KAP bildirimleri ve haber başlıkları var.
+Şirketin kendisiyle ilgili somut bir gelişmeyi anlatan en önemli kaydı seç: sözleşme, ihale, sipariş, yeni iş ilişkisi,
+bilanço, temettü, sermaye artırımı, pay geri alımı, yatırım, ortaklık, satın alma, üretim, ceza, dava sonucu gibi.
 Seçme: fiyat hareketini, hedef fiyatı, al/sat önerisini, analist ya da kurum tavsiyesini, "hisse uçtu/çakıldı" gibi
-borsa yorumunu anlatan başlıklar; başka şirketin haberi.
-Seçtiğin başlığı tek cümleyle, en fazla {words} kelimeyle, nötr Türkçe yaz. Yalnızca başlıkta yazanı söyle:
-başlıkta olmayan sayı, neden-sonuç ("bu yüzden yükseldi"), yorum ve abartı yok. Şirketin adıyla başla.
-Uygun başlık yoksa sentence boş olsun.
-Başlıklar:
+borsa yorumunu anlatan kayıtlar; devre kesici, işlem yasağı, fon ve rutin idari bildirimler; başka şirketin haberi.
+Seçtiğin kaydı tek cümleyle, en fazla {words} kelimeyle, nötr Türkçe yaz. Yalnızca kayıtta yazanı söyle: kayıtta
+olmayan sayı, neden-sonuç ("bu yüzden yükseldi"), yorum ve abartı yok. Sayıları kayıttaki gibi rakamla yaz.
+Şirketin adıyla başla ({name}).
+Uygun kayıt yoksa index -1 ve sentence boş olsun.
+Kayıtlar:
 {titles}
-Yalnızca JSON: {{"index": <başlık numarası>, "sentence": "..."}}"""
+Yalnızca JSON: {{"index": <kayıt numarası>, "sentence": "..."}}"""
+KAP_LIST = "https://www.kap.org.tr/tr/api/disclosure/list/main"
+# Hiçbir zaman haber sayılmayan rutin bildirimler (seçim yine modelde; bunlar listeye hiç girmez)
+KAP_ROUTINE = re.compile(r"devre kesici|işlem yasağı|tedbir|fon |kurumsal yönetim|sürdürülebilirlik|faaliyet raporu|"
+                         r"genel kurul|esas sözleşme|bağımsız denetim|vekaleten|sorumluluk beyanı|pay alım satım", re.I)
 
 
-def stock_news(stock, since):
+def kap_week(codes, start, end):
+    """Haftanın KAP bildirimleri (bist-bot/kaynak.kap ile aynı uç): {kod: [{"title","source","link"}]}.
+    Şirket haberinin asıl kaynağı: Google News araması üç hissede de sonuç vermedi (29 Kasım 2026 denemesi)."""
+    found = {c: [] for c in codes}
+    day = start
+    while day <= end:
+        try:
+            req = urllib.request.Request(KAP_LIST, data=json.dumps({
+                "fromDate": day.strftime("%d.%m.%Y"), "toDate": day.strftime("%d.%m.%Y"),
+                "memberTypes": ["IGS"]}).encode(), headers={"User-Agent": UA, "Accept": "application/json",
+                                                            "Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=30, context=SSL_CTX) as resp:
+                rows = json.load(resp)
+        except Exception as exc:
+            print(f"KAP {day} okunamadı: {exc}")
+            rows = []
+        for row in rows or []:
+            b = row.get("disclosureBasic") or {}
+            title, summary = (b.get("title") or "").strip(), " ".join((b.get("summary") or "").split())
+            hit = {c.strip() for c in (b.get("stockCode") or "").split(",")} & set(codes)
+            if not hit or KAP_ROUTINE.search(title):
+                continue
+            text = f"{title}: {summary}" if summary else title
+            for code in hit:
+                found[code].append({"title": text[:400], "source": "KAP",
+                                    "link": f"https://www.kap.org.tr/tr/Bildirim/{b.get('disclosureIndex')}"})
+        day += datetime.timedelta(days=1)
+    return found
+
+
+def stock_news(stock, since, kap_items=()):
     """Hissenin o haftaki şirket haberi: {"sentence","title","source","link"} ya da None.
-    Google News araması; cümleyi Gemini başlıktan yazar, sayılar ve tavsiye sözü kodla denetlenir."""
+    Kaynaklar: KAP bildirimleri ve Google News (şirket adı ve kodu, son 7 gün). Cümleyi Gemini kayıttan yazar;
+    kayıtta olmayan sayı ve tavsiye sözü kodla reddedilir."""
     import os
     from . import news, script as script_mod
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         return None
-    try:
-        found = news.search_headlines(f'"{stock["code"]}" hisse', 15)
-    except Exception as exc:
-        print(f"{stock['code']} haberleri alınamadı: {exc}")
-        return None
-    pool = [h for h in found if h.get("published", "") >= since.isoformat() and not news.sensitive_headline(h)][:8]
+    pool = list(kap_items)[:8]
+    seen = set()
+    for query in (f'"{stock["name"]}" when:7d', f'{stock["code"]} hisse when:7d'):
+        try:
+            for h in news.search_headlines(query, 12):
+                if h["title"] in seen or news.sensitive_headline(h) or h.get("published", "9") < since.isoformat():
+                    continue
+                seen.add(h["title"])
+                pool.append(h)
+        except Exception as exc:
+            print(f"{stock['code']} haber araması ({query}) başarısız: {exc}")
+    pool = pool[:16]
+    print(f"{stock['code']}: {sum(1 for h in pool if h['source'] == 'KAP')} KAP bildirimi, "
+          f"{sum(1 for h in pool if h['source'] != 'KAP')} haber")
     if not pool:
-        print(f"{stock['code']}: bu hafta haber yok")
         return None
-    titles = "\n".join(f"{i}. {h['title']} ({h['source']})" for i, h in enumerate(pool))
+    titles = "\n".join(f"{i}. [{h['source']}] {h['title']}" for i, h in enumerate(pool))
     try:
         out = json.loads(script_mod._generate(NEWS_PROMPT.format(name=stock["name"], code=stock["code"],
                                                                  words=NEWS_WORDS, titles=titles), key))
-        idx, sentence = int(out.get("index", -1)), " ".join(str(out.get("sentence", "")).split())
+        idx = out.get("index")
+        idx = int(idx) if isinstance(idx, (int, float, str)) and str(idx).lstrip("-").isdigit() else -1
+        sentence = " ".join(str(out.get("sentence") or "").split())
     except Exception as exc:
         print(f"{stock['code']} haber cümlesi yazılamadı: {exc}")
         return None
@@ -700,7 +752,7 @@ def stock_news(stock, since):
         return None
     if not sentence.endswith("."):
         sentence += "."
-    print(f"{stock['code']} haberi: {sentence} <- {head['title']} ({head['source']})")
+    print(f"{stock['code']} haberi: {sentence} <- {head['title'][:160]} ({head['source']})")
     return {"sentence": sentence, "title": head["title"], "source": head["source"], "link": head.get("link", "")}
 
 
@@ -816,7 +868,9 @@ def make_week(args, out, work):
     gainers, loser = pick_week(data)
     monday = day_of(data["xu"]["t"][week_start(data["xu"]["t"])])
     since = monday - datetime.timedelta(days=2)  # hafta sonu açıklanan haber de haftaya girer
-    items = {s["code"]: (None if args.offline else stock_news(s, since)) for s in (*gainers, loser)}
+    chosen = (*gainers, loser)
+    kap = {} if args.offline else kap_week([s["code"] for s in chosen], since, data["session"])
+    items = {s["code"]: (None if args.offline else stock_news(s, since, kap.get(s["code"], ()))) for s in chosen}
     paragraphs, news_of = week_script(data, gainers, loser, items)
     for p in paragraphs:
         print(f"  {p}")

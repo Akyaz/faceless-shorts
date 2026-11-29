@@ -1,22 +1,5 @@
 [
  {
-  "time": "2026-11-04T05:35:30Z",
-  "run": "41740151789",
-  "event": "schedule",
-  "mode": "longform",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/41740151789",
-  "videos": [
-   {
-    "title": "Preveze 1538: Barbaros Hayreddin Akdeniz'i Nasıl Kazandı?",
-    "url": "https://youtu.be/HZbOQzzFhtQ",
-    "instagram": null
-   }
-  ],
-  "slot": "21:00",
-  "script": "scripts/longform/tr-preveze.json"
- },
- {
   "time": "2026-11-04T10:19:25Z",
   "run": "41813163713",
   "event": "workflow_dispatch",
@@ -4396,6 +4379,21 @@
   "mode": "borsahafta",
   "status": "success",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46278428038",
+  "videos": [
+   {
+    "title": "Borsada Haftanın Özeti: CWENE +%14,0, BIST 100 −%1,4 | 23–27 Kasım 2026",
+    "url": null,
+    "instagram": null
+   }
+  ]
+ },
+ {
+  "time": "2026-11-29T15:52:16Z",
+  "run": "46279789774",
+  "event": "workflow_dispatch",
+  "mode": "borsahafta",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46279789774",
   "videos": [
    {
     "title": "Borsada Haftanın Özeti: CWENE +%14,0, BIST 100 −%1,4 | 23–27 Kasım 2026",

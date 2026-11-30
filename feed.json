@@ -4390,18 +4390,12 @@
   "slot": "pazartesi 09:00"
  },
  {
-  "time": "2026-11-30T14:54:03Z",
+  "time": "2026-11-30T15:08:52Z",
   "run": "46436864297",
   "event": "workflow_dispatch",
   "mode": "story",
   "status": "failure",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46436864297",
-  "videos": [
-   {
-    "title": "Bambi Yatak 41 Talihliye Togg Veriyor: Togg'dan Kadınlara Özel Kredi",
-    "url": "https://youtu.be/-eMg5TDQy4Y",
-    "instagram": "https://www.instagram.com/reel/DgXqhwJBXYi/"
-   }
-  ]
+  "videos": []
  }
 ]

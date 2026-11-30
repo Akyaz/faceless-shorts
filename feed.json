@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-05T11:48:24Z",
-  "run": "42019239798",
-  "event": "workflow_dispatch",
-  "mode": "culture",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42019239798",
-  "videos": [
-   {
-    "title": "Ara Güler-Master of Leica Sergisi Açıldı: Ustanın Arşivi Gün Yüzünde",
-    "url": "https://youtu.be/mzVdqGSa_9o",
-    "instagram": "https://www.instagram.com/reel/DfW9aQHgtyT/"
-   }
-  ],
-  "slot": "17:00"
- },
- {
   "time": "2026-11-05T11:51:41Z",
   "run": "42019251938",
   "event": "workflow_dispatch",
@@ -4398,5 +4382,21 @@
     "instagram": null
    }
   ]
+ },
+ {
+  "time": "2026-11-30T14:22:18Z",
+  "run": "46436805330",
+  "event": "workflow_dispatch",
+  "mode": "horoscope1",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46436805330",
+  "videos": [
+   {
+    "title": "Koç, Boğa, İkizler, Yengeç Haftalık Burç Yorumu (30 Kasım - 6 Aralık)",
+    "url": "https://youtu.be/WaXAr_YXMTw",
+    "instagram": "https://www.instagram.com/reel/DgXm2jMTIvv/"
+   }
+  ],
+  "slot": "pazartesi 08:00"
  }
 ]

@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-05T11:33:16Z",
-  "run": "42019214593",
-  "event": "workflow_dispatch",
-  "mode": "story",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42019214593",
-  "videos": [
-   {
-    "title": "Milli Enerji 2040 Vizyonu: Türkiye'den Dev Hedef",
-    "url": "https://youtu.be/wx4I-AXj5tw",
-    "instagram": "https://www.instagram.com/reel/DfW7qnCjvnO/"
-   }
-  ],
-  "slot": "10:00"
- },
- {
   "time": "2026-11-05T11:35:34Z",
   "run": "42019223836",
   "event": "workflow_dispatch",
@@ -4396,6 +4380,21 @@
   "videos": [
    {
     "title": "Borsa Açılmadan: Küresel Piyasalar | Altın, Petrol, ABD Borsaları (30 Kasım)",
+    "url": null,
+    "instagram": null
+   }
+  ]
+ },
+ {
+  "time": "2026-11-30T12:53:44Z",
+  "run": "46422492370",
+  "event": "workflow_dispatch",
+  "mode": "borsa",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46422492370",
+  "videos": [
+   {
+    "title": "Borsa Kapanışı: BIST 100 +%0,3 | En Çok Yükselen ve Düşen Hisseler, ASTOR Teknik Görünüm (30 Kasım)",
     "url": null,
     "instagram": null
    }

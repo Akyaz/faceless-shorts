@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-05T11:35:34Z",
-  "run": "42019223836",
-  "event": "workflow_dispatch",
-  "mode": "matchday",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42019223836",
-  "videos": [
-   {
-    "title": "Türk Takımlarının Avrupa Maçları Bugün Saat Kaçta? 5 Kasım Maç Programı",
-    "url": "https://youtu.be/gaOJmBl36cs",
-    "instagram": "https://www.instagram.com/reel/DfW777tmSdA/"
-   }
-  ],
-  "slot": "13:30"
- },
- {
   "time": "2026-11-05T11:48:24Z",
   "run": "42019239798",
   "event": "workflow_dispatch",
@@ -4395,6 +4379,21 @@
   "videos": [
    {
     "title": "Borsa Kapanışı: BIST 100 +%0,3 | En Çok Yükselen ve Düşen Hisseler, ASTOR Teknik Görünüm (30 Kasım)",
+    "url": null,
+    "instagram": null
+   }
+  ]
+ },
+ {
+  "time": "2026-11-30T14:11:36Z",
+  "run": "46435961379",
+  "event": "workflow_dispatch",
+  "mode": "borsasabah",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46435961379",
+  "videos": [
+   {
+    "title": "Borsa Açılmadan: Küresel Piyasalar | Altın, Petrol, ABD Borsaları (30 Kasım)",
     "url": null,
     "instagram": null
    }

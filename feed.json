@@ -1,22 +1,5 @@
 [
  {
-  "time": "2026-11-05T11:55:18Z",
-  "run": "41936926743",
-  "event": "schedule",
-  "mode": "longform",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/41936926743",
-  "videos": [
-   {
-    "title": "Hannibal Crosses the Alps: Elephants, Ambushes and a Route Nobody Can Find",
-    "url": "https://youtu.be/dt_fsW94S1Y",
-    "instagram": null
-   }
-  ],
-  "slot": "21:00",
-  "script": "scripts/longform/en-hannibal.json"
- },
- {
   "time": "2026-11-05T16:35:35Z",
   "run": "42041314167",
   "event": "workflow_dispatch",
@@ -4404,5 +4387,21 @@
    }
   ],
   "slot": "pazartesi 08:30"
+ },
+ {
+  "time": "2026-11-30T14:36:46Z",
+  "run": "46436814896",
+  "event": "workflow_dispatch",
+  "mode": "horoscope3",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46436814896",
+  "videos": [
+   {
+    "title": "Yay, Oğlak, Kova, Balık Haftalık Burç Yorumu (30 Kasım - 6 Aralık)",
+    "url": "https://youtu.be/MLQ8RLI1aQc",
+    "instagram": "https://www.instagram.com/reel/DgXoho3hMQV/"
+   }
+  ],
+  "slot": "pazartesi 09:00"
  }
 ]

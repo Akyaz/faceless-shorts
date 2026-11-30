@@ -4377,13 +4377,19 @@
   "videos": []
  },
  {
-  "time": "2026-11-30T16:54:11Z",
+  "time": "2026-11-30T18:12:10Z",
   "run": "46466762749",
   "event": "workflow_dispatch",
   "mode": "borsa",
-  "status": "failure",
+  "status": "success",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46466762749",
-  "videos": [],
+  "videos": [
+   {
+    "title": "Borsa Kapanışı: BIST 100 −%0,3 | En Çok Yükselen ve Düşen Hisseler, EREGL Teknik Görünüm (30 Kasım)",
+    "url": "https://youtu.be/yts3GPwQjsg",
+    "instagram": "https://www.instagram.com/reel/DgYBNF6TRqs/"
+   }
+  ],
   "slot": "18:45"
  }
 ]

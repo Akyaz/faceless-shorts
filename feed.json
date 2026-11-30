@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-04T22:45:50Z",
-  "run": "41927460297",
-  "event": "schedule",
-  "mode": "debate",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/41927460297",
-  "videos": [
-   {
-    "title": "Okullarda uzaktan eğitim kararı doğru mu?",
-    "url": "https://youtu.be/GGm3hs8DZ7A",
-    "instagram": "https://www.instagram.com/reel/DfVj2KOEQ20/"
-   }
-  ],
-  "slot": "20:30"
- },
- {
   "time": "2026-11-05T11:33:16Z",
   "run": "42019214593",
   "event": "workflow_dispatch",
@@ -4401,5 +4385,20 @@
    }
   ],
   "slot": "21:00"
+ },
+ {
+  "time": "2026-11-30T12:52:09Z",
+  "run": "46422511132",
+  "event": "workflow_dispatch",
+  "mode": "borsasabah",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46422511132",
+  "videos": [
+   {
+    "title": "Borsa Açılmadan: Küresel Piyasalar | Altın, Petrol, ABD Borsaları (30 Kasım)",
+    "url": null,
+    "instagram": null
+   }
+  ]
  }
 ]

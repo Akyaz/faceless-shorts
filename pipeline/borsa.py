@@ -34,8 +34,8 @@ W, H = render.W, render.H
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15"
 YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range=1y&interval=1d"
 BIST100_PAGE = "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/Temel-Degerler-Ve-Oranlar.aspx?endeks=01"
-# Kırılım paragrafı eklenince sınır 115 (kanal sahibi daha çok teknik bilgi istedi, 29 Kasım 2026)
-MAX_WORDS = 115  # sayılar yazıyla okunuyor: "10.452" on bin dört yüz elli iki, beş kelime
+# Kırılım paragrafı eklenince 115, sektör ve genişlik eklenince 125 (29-30 Kasım 2026, kanal sahibinin isteği)
+MAX_WORDS = 125  # sayılar yazıyla okunuyor: "10.452" on bin dört yüz elli iki, beş kelime
 LARGE = 30  # teknik görünüm yalnızca 20 günlük ortalama işlem hacmi en yüksek 30 hisseden (BIST 30'a yakın)
 MONTHS = render.TR_MONTHS
 DAYS = ["pazartesi", "salı", "çarşamba", "perşembe", "cuma", "cumartesi", "pazar"]
@@ -261,7 +261,38 @@ def market(day=None, last=False):
                        "avg_turnover": sum(a * b for a, b in zip(c[-20:], v[-20:])) / 20})
     if len(stocks) < 50:
         raise RuntimeError(f"Yalnızca {len(stocks)} hissenin verisi geldi; özet üretilmiyor.")
-    return {"session": session, "xu": xu, "usd": usd, "stocks": stocks}
+    return {"session": session, "xu": xu, "usd": usd, "stocks": stocks, "sectors": sectors(session)}
+
+
+# Sektör endeksleri: uzman gün sonunda önce banka-sanayi ayrışmasına bakar (rapor, 30 Kasım 2026)
+SECTORS = [("XBANK", "Bankacılık"), ("XUSIN", "Sanayi"), ("XHOLD", "Holding"), ("XU030", "BIST 30")]
+BANKS = {"AKBNK", "GARAN", "ISCTR", "YKBNK", "HALKB", "VAKBN", "TSKB", "SKBNK", "ALBRK"}
+
+
+def sectors(session):
+    """Sektör endekslerinin günlük değişimi: [{"code","name","change","close"}]; Yahoo'da olmayan atlanır."""
+    out = []
+    for code, name in SECTORS:
+        try:
+            b = fetch(code)
+        except Exception as exc:
+            print(f"{code} endeksi alınamadı: {exc}")
+            continue
+        if len(b["c"]) < 2 or day_of(b["t"][-1]) != session:
+            print(f"{code} endeksinde bu seansın verisi yok")
+            continue
+        out.append({"code": code, "name": name, "change": b["c"][-1] / b["c"][-2] - 1, "close": b["c"][-1]})
+    return out
+
+
+def breadth(data):
+    """BIST 100'de yükselen, düşen ve değişmeyen hisse sayısı; toplam ve 20 günlük ortalama işlem hacmi."""
+    up = sum(1 for x in data["stocks"] if x["change"] > 0.0005)
+    down = sum(1 for x in data["stocks"] if x["change"] < -0.0005)
+    total = sum(x["turnover"] for x in data["stocks"])
+    avg = sum(x["avg_turnover"] for x in data["stocks"])
+    return {"up": up, "down": down, "flat": len(data["stocks"]) - up - down, "turnover": total,
+            "vs_avg": total / avg - 1 if avg else 0}
 
 
 def _safe_fetch(code):
@@ -364,10 +395,14 @@ def script(data, gainers, losers, featured, volume, compact=False, cx=None):
     change = xu[-1] / xu[-2] - 1
     up = change >= 0
     when = "bugün" if data["session"] == datetime.datetime.now(TR).date() else f"{DAYS[data['session'].weekday()]} günü"
+    br = breadth(data)
+    # Dolar sabah videosuna taşındı; yerine piyasa genişliği (30 Kasım 2026)
     p1 = (f"Borsa {when} {'yükselişle' if up else 'düşüşle'} kapandı. Bist yüz yüzde {say(abs(change) * 100)} "
-          f"{'artışla' if up else 'kayıpla'} {say_int(round(xu[-1]))} puanda.")
-    if data["usd"] and not compact:
-        p1 += f" Dolar {say(data['usd'], 2)} lira."
+          f"{'artışla' if up else 'kayıpla'} {say_int(round(xu[-1]))} puanda. Yükselen hisse sayısı "
+          f"{say_int(br['up'])}, düşen {say_int(br['down'])}.")
+    sec = {x["code"]: x for x in data.get("sectors") or []}
+    ps = " ".join(f"{label} yüzde {say(abs(sec[c]['change']) * 100)} {'yükseldi' if sec[c]['change'] >= 0 else 'geriledi'}."
+                  for c, label in (("XBANK", "Bankacılık"), ("XUSIN", "Sanayi")) if c in sec)
     g = gainers
     # Sonraki iki hisse yalnızca kartta: uzun şirket adlarıyla metin 100 kelimeyi aşıyordu (29 Kasım denemesi)
     p2 = (f"En çok yükselen yüzde {say(g[0]['change'] * 100)} ile {g[0]['name']}."
@@ -380,8 +415,9 @@ def script(data, gainers, losers, featured, volume, compact=False, cx=None):
         parts.append(f"Destek {say(t['support'], dec)}, direnç {say(t['resistance'], dec)} lira.")
     p3 = " ".join(p for p in parts if p)
     p4 = cross_script(cx or {}, compact, when)
-    p5 = f"Hacim lideri {say(volume['turnover'] / 1e9)} milyar lirayla {volume['name']}. Yatırım tavsiyesi değildir."
-    return [p for p in (p1, p2, p3, p4, p5) if p]
+    p5 = (f"Toplam işlem hacmi {say(br['turnover'] / 1e9)} milyar lira, lider {volume['name']}. "
+          "Yatırım tavsiyesi değildir.")
+    return [p for p in (p1, ps, p2, p3, p4, p5) if p]
 
 
 def text_problems(paragraphs, limit=None):
@@ -521,9 +557,38 @@ def draw_index(data, out):
            stroke_fill="black")
     _chip(d, pct(change), W / 2, 750, GREEN if change >= 0 else RED, 54)
     _line_chart(d, xu["c"][-63:], (90, 860, W - 90, 1300), GREEN if xu["c"][-1] >= xu["c"][-63] else RED)
-    if data["usd"]:
-        d.text((W / 2, 1420), f"Dolar/TL  {tr_num(data['usd'], 2)}", font=_font(52), fill=GOLD, anchor="mm",
-               stroke_width=3, stroke_fill="black")
+    br = breadth(data)
+    f = _font(52)
+    items = [(f"▲ {br['up']}", GREEN), (f"▼ {br['down']}", RED), (f"= {br['flat']}", MUTED)]
+    widths = [d.textlength(t, font=f) for t, _ in items]
+    x = (W - sum(widths) - 80 * (len(items) - 1)) / 2
+    for (t, color), w in zip(items, widths):
+        d.text((x, 1400), t, font=f, fill=color, anchor="lm", stroke_width=3, stroke_fill="black")
+        x += w + 80
+    sign = "+" if br["vs_avg"] >= 0 else "−"
+    d.text((W / 2, 1490), f"Hacim {tr_num(br['turnover'] / 1e9, 1)} mr TL · 20 gün ort. {sign}%{tr_num(abs(br['vs_avg']) * 100, 0)}",
+           font=_font(38, False), fill="white", anchor="mm")
+    img.save(out)
+
+
+def draw_sectors(data, out):
+    """Sektör endeksleri yatay çubuklarla; sıfır çizgisi ortada."""
+    img, d = _base("BORSA ÖZETİ", "Sektörler", _day_label(data["session"]))
+    rows = data["sectors"]
+    top, step = 640, 200
+    biggest = max(abs(r["change"]) for r in rows) or 0.01
+    mid, half = W / 2 + 60, (W - 160) / 2 - 120
+    d.line([mid, top - 60, mid, top + step * len(rows) - 80], fill=GRID, width=3)
+    for i, r in enumerate(rows):
+        y = top + i * step
+        color = GREEN if r["change"] >= 0 else RED
+        length = half * abs(r["change"]) / biggest
+        x0, x1 = (mid, mid + length) if r["change"] >= 0 else (mid - length, mid)
+        d.text((90, y - 50), r["name"], font=_font(46), fill="white", anchor="lm")
+        d.text((90, y + 4), tr_num(r["close"], 0), font=_font(32, False), fill=MUTED, anchor="lm")
+        d.rounded_rectangle([x0, y + 30, max(x1, x0 + 4), y + 86], radius=12, fill=color)
+        d.text((x1 + 16 if r["change"] >= 0 else x0 - 16, y + 58), pct(r["change"]), font=_font(42), fill=color,
+               anchor="lm" if r["change"] >= 0 else "rm")
     img.save(out)
 
 
@@ -628,6 +693,10 @@ def draw_closing(data, volume, out):
                anchor="rm")
         d.text((W - 120, y), pct(st["change"]), font=_font(38), fill=GREEN if st["change"] >= 0 else RED, anchor="rm")
         y += 68
+    br = breadth(data)
+    d.text((W / 2, y + 30), f"Toplam işlem hacmi {tr_num(br['turnover'] / 1e9, 1)} milyar TL", font=_font(40),
+           fill=GOLD, anchor="mm")
+    y += 60
     d.text((W / 2, y + 40), "Yatırım tavsiyesi değildir · Veriler 15 dk gecikmeli · Yahoo Finance",
            font=_font(28, False), fill=MUTED, anchor="mm")
     img.save(out)
@@ -683,7 +752,9 @@ def offline_data():
         c, v = b["c"], b["v"]
         stocks.append({"code": code, "name": NAMES[code], "bars": b, "change": c[-1] / c[-2] - 1,
                        "turnover": c[-1] * v[-1], "avg_turnover": sum(x * y for x, y in zip(c[-20:], v[-20:])) / 20})
-    return {"session": session, "xu": xu, "usd": 42.37, "stocks": stocks}
+    secs = [{"code": c, "name": n, "change": rnd.gauss(0, 0.015), "close": rnd.uniform(5000, 20000)}
+            for c, n in SECTORS]
+    return {"session": session, "xu": xu, "usd": 42.37, "stocks": stocks, "sectors": secs}
 
 
 # ---------- haftalık özet (pazar, 29 Kasım 2026) ----------
@@ -1081,13 +1152,19 @@ def make_day(args, out, work):
         raise SystemExit("Metin reddedildi: " + "; ".join(problems))
     print(f"Kelime: {len(' '.join(paragraphs).split())}")
     photo, credit = (None, None) if args.offline else company_photo(featured, work)
+    # Kartlar paragraflarla aynı sırada: endeks, [sektörler], hisseler, teknik, [kırılımlar], hacim
+    draws = [lambda o: draw_index(data, o)]
+    if data.get("sectors") and any(x["code"] in ("XBANK", "XUSIN") for x in data["sectors"]):
+        draws.append(lambda o: draw_sectors(data, o))
+    draws += [lambda o: draw_movers(data, gainers, losers, o), lambda o: draw_company(data, featured, o, photo)]
+    if any(cx.values()):
+        draws.append(lambda o: draw_crosses(data, cx, o))
+    draws.append(lambda o: draw_closing(data, volume, o))
+    if len(draws) != len(paragraphs):
+        raise SystemExit(f"Kart ({len(draws)}) ve paragraf ({len(paragraphs)}) sayısı tutmuyor")
     cards = [work / f"card{i}.png" for i in range(len(paragraphs))]
-    draw_index(data, cards[0])
-    draw_movers(data, gainers, losers, cards[1])
-    draw_company(data, featured, cards[2], photo)
-    if len(paragraphs) == 5:
-        draw_crosses(data, cx, cards[3])
-    draw_closing(data, volume, cards[-1])
+    for draw, card in zip(draws, cards):
+        draw(card)
     change = data["xu"]["c"][-1] / data["xu"]["c"][-2] - 1
     music_credit = _assemble(args, cards, paragraphs, work, out, "umutlu" if change >= 0 else "notr")
     return metadata(data, gainers, losers, featured, volume, paragraphs, music_credit, credit, cx)

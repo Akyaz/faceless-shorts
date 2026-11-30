@@ -1,0 +1,16 @@
+{
+  "_not": "Sabah borsa videosunun takvimi (pipeline/borsa_sabah.py). Tarihler TÜİK 2026 veri yayın takvimi ve TCMB 2026 PPK takviminden (30 Kasım 2026). Yılda bir güncellenir: TÜİK ve TCMB yeni yılın takvimini Aralık-Ocak'ta yayımlar. 'soz' seslendirmede okunan addır; 'onem' yuksek olanlar önceki günlerde 'yaklaşan' olarak da anılır.",
+  "olaylar": [
+    {"tarih": "2026-12-01", "saat": "10:00", "ad": "III. çeyrek büyüme (GSYH)", "soz": "üçüncü çeyrek büyüme verisi", "kaynak": "TÜİK", "onem": "yuksek"},
+    {"tarih": "2026-12-03", "saat": "10:00", "ad": "Kasım enflasyonu (TÜFE, ÜFE)", "soz": "Kasım enflasyonu", "kaynak": "TÜİK", "onem": "yuksek"},
+    {"tarih": "2026-12-08", "saat": "10:00", "ad": "Yatırım araçlarının reel getirisi (Kasım)", "soz": "yatırım araçlarının Kasım getirisi", "kaynak": "TÜİK", "onem": "orta"},
+    {"tarih": "2026-12-10", "saat": "10:00", "ad": "Sanayi üretimi (Ekim)", "soz": "Ekim sanayi üretimi", "kaynak": "TÜİK", "onem": "orta"},
+    {"tarih": "2026-12-10", "saat": "14:00", "ad": "TCMB faiz kararı (PPK)", "soz": "Merkez Bankası faiz kararı", "kaynak": "TCMB", "onem": "yuksek"},
+    {"tarih": "2026-12-30", "saat": "10:00", "ad": "İşgücü istatistikleri (Kasım)", "soz": "Kasım işsizlik verisi", "kaynak": "TÜİK", "onem": "orta"},
+    {"tarih": "2026-12-31", "saat": "10:00", "ad": "Dış ticaret (Kasım)", "soz": "Kasım dış ticaret verisi", "kaynak": "TÜİK", "onem": "orta"}
+  ],
+  "kurallar": [
+    {"kural": "ayin_ilk_is_gunu", "saat": "10:00", "ad": "İSO imalat PMI", "soz": "imalat endeksi", "kaynak": "İSO", "onem": "orta"}
+  ],
+  "tatiller": ["2027-01-01"]
+}

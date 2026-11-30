@@ -1,0 +1,53 @@
+"""Borsa açılmadan videosu (pipeline/borsa_sabah.py): takvim, saat okunuşu, metin kuralları."""
+import datetime
+import unittest
+
+from pipeline import borsa, borsa_sabah as bs, slots
+
+CAL = {"olaylar": [
+    {"tarih": "2026-12-01", "saat": "10:00", "ad": "GSYH", "soz": "üçüncü çeyrek büyüme verisi", "kaynak": "TÜİK", "onem": "yuksek"},
+    {"tarih": "2026-12-03", "saat": "10:00", "ad": "TÜFE", "soz": "Kasım enflasyonu", "kaynak": "TÜİK", "onem": "yuksek"},
+    {"tarih": "2026-12-10", "saat": "14:00", "ad": "PPK", "soz": "Merkez Bankası faiz kararı", "kaynak": "TCMB", "onem": "yuksek"}],
+    "kurallar": [{"kural": "ayin_ilk_is_gunu", "saat": "10:00", "ad": "PMI", "soz": "imalat endeksi", "kaynak": "İSO", "onem": "orta"}],
+    "tatiller": ["2027-01-01"]}
+
+
+class Calendar(unittest.TestCase):
+    def test_first_workday_rule(self):
+        names = [e["ad"] for e in bs.events_on(datetime.date(2026, 12, 1), CAL)]
+        self.assertEqual(names, ["GSYH", "PMI"])
+        # 1 Ocak tatil, 2-3 hafta sonu: ilk iş günü 4 Ocak
+        self.assertEqual(bs.first_workday(2027, 1, CAL), datetime.date(2027, 1, 4))
+
+    def test_upcoming_only_important(self):
+        self.assertEqual([e["ad"] for e in bs.upcoming(datetime.date(2026, 12, 1), CAL)], ["TÜFE"])
+
+    def test_real_calendar_loads(self):
+        cal = bs.load_calendar()
+        self.assertTrue(all(set(e) >= {"tarih", "saat", "ad", "soz", "kaynak"} for e in cal["olaylar"]))
+        # Tavsiye denetimine takılan söz takvimde olmasın ("satın alma endeksi" takılmıştı)
+        self.assertFalse(any(borsa.ADVICE.search(e["soz"]) for e in cal["olaylar"] + cal["kurallar"]))
+
+
+class Speech(unittest.TestCase):
+    def test_time(self):
+        self.assertEqual(bs.say_time("10:00"), "saat onda")
+        self.assertEqual(bs.say_time("14:00"), "saat on dörtte")
+        self.assertEqual(bs.say_time("14:30"), "saat on dört otuzda")
+
+    def test_script_rules(self):
+        day = datetime.date(2026, 12, 1)
+        mk = {"^GSPC": {"value": 6800, "change": 0.004, "day": None}, "XU100": {"value": 10977, "change": 0.01, "day": None},
+              "GC=F": {"value": 4150, "change": -0.01, "day": None}, "USDTRY=X": {"value": 42.51, "change": 0.001, "day": None}}
+        ps = bs.script(day, bs.events_on(day, CAL), bs.upcoming(day, CAL), mk)
+        self.assertEqual(ps[0], "Saat onda üçüncü çeyrek büyüme verisi açıklanacak. Aynı saatte imalat endeksi de geliyor. "
+                                "Perşembe günü Kasım enflasyonu var.")
+        self.assertEqual(borsa.text_problems(ps, limit=bs.MAX_WORDS), [])
+        self.assertTrue(ps[-1].endswith("Yatırım tavsiyesi değildir."))
+
+    def test_slot(self):
+        self.assertEqual(slots.SLOTS["20 6 * * 1-5"], ("09:20", "borsasabah"))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -76,6 +76,14 @@ class Script(unittest.TestCase):
                          "Katmerciler")
 
 
+class Breadth(unittest.TestCase):
+    def test_counts_and_volume(self):
+        data = {"stocks": [stock("A", 0.02, 2e9), stock("B", -0.01, 1e9), stock("C", 0.0, 1e9)]}
+        br = borsa.breadth(data)
+        self.assertEqual((br["up"], br["down"], br["flat"]), (1, 1, 1))
+        self.assertEqual(br["turnover"], 4e9)
+
+
 class Crosses(unittest.TestCase):
     def test_cross_up_and_down(self):
         self.assertEqual(borsa.crossed([100.0] * 50 + [95.0, 110.0], 50), 1)

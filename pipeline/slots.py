@@ -40,6 +40,8 @@ SLOTS = {
     # (ortanca 124 izlenme, 12 Kasım ölçümü); elle üretilebilir.
     "50 6 * * *": ("10:00", "platform"), "15 7 * * *": ("10:00", "platform"),
     # 12:00 ve 15:00: eskimeyen "Biliyor muydun?" (haber birkaç saatte eskiyor, bu videolar aylarca önerilebilir)
+    # Hafta içi 09:20: borsa açılmadan (pipeline/borsa_sabah.py), seans 10:00'da açılıyor (30 Kasım 2026)
+    "20 6 * * 1-5": ("09:20", "borsasabah"), "45 6 * * 1-5": ("09:20", "borsasabah"),
     "50 8 * * *": ("12:00", "fact"), "15 9 * * *": ("12:00", "fact"),
     # 13:30: maç programı; Süper Lig maçı yoksa Türk takımlarının Avrupa maçları, o da yoksa video çıkmaz
     # Maç programı pazartesi yok: o gün sabah üç burç videosu çıkıyor (günlük yükleme sınırı)

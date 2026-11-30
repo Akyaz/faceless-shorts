@@ -84,6 +84,12 @@ class Breadth(unittest.TestCase):
         self.assertEqual(br["turnover"], 4e9)
 
 
+class Sector(unittest.TestCase):
+    def test_flat(self):
+        self.assertEqual(borsa._sector_sentence("Sanayi", 0.0003), "Sanayi yatay kapandı.")
+        self.assertEqual(borsa._sector_sentence("Bankacılık", -0.012), "Bankacılık yüzde bir virgül iki geriledi.")
+
+
 class Crosses(unittest.TestCase):
     def test_cross_up_and_down(self):
         self.assertEqual(borsa.crossed([100.0] * 50 + [95.0, 110.0], 50), 1)

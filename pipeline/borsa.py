@@ -285,6 +285,13 @@ def sectors(session):
     return out
 
 
+def _sector_sentence(label, change):
+    """Yuvarlanınca sıfır olan değişim "yatay": ilk denemede "Sanayi yüzde sıfır yükseldi" dedi (30 Kasım 2026)."""
+    if round(abs(change) * 100, 1) == 0:
+        return f"{label} yatay kapandı."
+    return f"{label} yüzde {say(abs(change) * 100)} {'yükseldi' if change >= 0 else 'geriledi'}."
+
+
 def breadth(data):
     """BIST 100'de yükselen, düşen ve değişmeyen hisse sayısı; toplam ve 20 günlük ortalama işlem hacmi."""
     up = sum(1 for x in data["stocks"] if x["change"] > 0.0005)
@@ -401,8 +408,8 @@ def script(data, gainers, losers, featured, volume, compact=False, cx=None):
           f"{'artışla' if up else 'kayıpla'} {say_int(round(xu[-1]))} puanda. Yükselen hisse sayısı "
           f"{say_int(br['up'])}, düşen {say_int(br['down'])}.")
     sec = {x["code"]: x for x in data.get("sectors") or []}
-    ps = " ".join(f"{label} yüzde {say(abs(sec[c]['change']) * 100)} {'yükseldi' if sec[c]['change'] >= 0 else 'geriledi'}."
-                  for c, label in (("XBANK", "Bankacılık"), ("XUSIN", "Sanayi")) if c in sec)
+    ps = " ".join(_sector_sentence(label, sec[c]["change"]) for c, label in (("XBANK", "Bankacılık"), ("XUSIN", "Sanayi"))
+                  if c in sec)
     g = gainers
     # Sonraki iki hisse yalnızca kartta: uzun şirket adlarıyla metin 100 kelimeyi aşıyordu (29 Kasım denemesi)
     p2 = (f"En çok yükselen yüzde {say(g[0]['change'] * 100)} ile {g[0]['name']}."

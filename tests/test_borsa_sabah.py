@@ -45,6 +45,15 @@ class Speech(unittest.TestCase):
         self.assertEqual(borsa.text_problems(ps, limit=bs.MAX_WORDS), [])
         self.assertTrue(ps[-1].endswith("Yatırım tavsiyesi değildir."))
 
+    def test_tomorrow_and_last_session(self):
+        day = datetime.date(2026, 11, 30)
+        ps = bs.script(day, [], bs.upcoming(day, CAL), {})
+        self.assertEqual(ps[0], "Bugün yurt içinde önemli veri yok. Yarın üçüncü çeyrek büyüme verisi var.")
+        ts = [datetime.datetime(2026, 11, d, 10, tzinfo=borsa.TR).timestamp() for d in (26, 27, 30)]
+        q = {"value": 3, "change": 0, "day": None, "bars": {"c": [1.0, 2.0, 3.0], "t": ts}}
+        last = bs.last_session(q, day)
+        self.assertEqual((last["value"], last["day"]), (2.0, datetime.date(2026, 11, 27)))
+
     def test_slot(self):
         self.assertEqual(slots.SLOTS["20 6 * * 1-5"], ("09:20", "borsasabah"))
 

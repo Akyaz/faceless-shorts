@@ -115,6 +115,19 @@ def markets(offline=False):
     return data
 
 
+def last_session(q, day):
+    """BIST'in bugünden önceki son kapanışı: video seans içinde elle üretilirse bugünün yarım mumu sayılmaz
+    (30 Kasım 2026 denemesi)."""
+    b = q["bars"]
+    if "t" not in b:
+        return q
+    i = len(b["c"]) - 1
+    while i > 0 and borsa.day_of(b["t"][i]) >= day:
+        i -= 1
+    return {"value": b["c"][i], "change": b["c"][i] / b["c"][i - 1] - 1, "day": borsa.day_of(b["t"][i]),
+            "bars": {"c": b["c"][:i + 1], "t": b["t"][:i + 1]}}
+
+
 def _dir(change, up="yükselişle", down="düşüşle"):
     return up if change >= 0 else down
 
@@ -139,7 +152,8 @@ def script(day, today, ahead, mk):
     if ahead:
         e = ahead[0]
         d = datetime.date.fromisoformat(e["tarih"])
-        p += f" {DAYS[d.weekday()].capitalize()} günü {e['soz']} var."
+        when = "Yarın" if d == day + datetime.timedelta(days=1) else f"{DAYS[d.weekday()].capitalize()} günü"
+        p += f" {when} {e['soz']} var."
     paragraphs.append(p)
 
     us = [(name, mk[s]) for s, _, name, _ in US if s in mk]
@@ -299,6 +313,8 @@ def main():
     calendar_warning(day, cal)
     today, ahead = events_on(day, cal), upcoming(day, cal)
     mk = markets(args.offline)
+    if "XU100" in mk:
+        mk["XU100"] = last_session(mk["XU100"], day)
     paragraphs = script(day, today, ahead, mk)
     for p in paragraphs:
         print(f"  {p}")

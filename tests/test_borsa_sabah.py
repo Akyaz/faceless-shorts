@@ -54,6 +54,29 @@ class Speech(unittest.TestCase):
         last = bs.last_session(q, day)
         self.assertEqual((last["value"], last["day"]), (2.0, datetime.date(2026, 11, 27)))
 
+    def test_tcmb_rates_from_evds(self):
+        # 30 Kasım 2026: kur TCMB gösterge kurundan; hafta sonu boş satırlar atlanır, anahtar başlıkta gider
+        from unittest import mock
+        import io, json
+        body = {"items": [{"Tarih": "27-11-2026", "TP_DK_USD_S_YTL": "42.40", "TP_DK_EUR_S_YTL": "49.10"},
+                          {"Tarih": "28-11-2026", "TP_DK_USD_S_YTL": None, "TP_DK_EUR_S_YTL": None},
+                          {"Tarih": "30-11-2026", "TP_DK_USD_S_YTL": "42.51", "TP_DK_EUR_S_YTL": "49.20"}]}
+        seen = []
+        def urlopen(req, **kw):
+            seen.append(req)
+            return mock.MagicMock(__enter__=lambda s: io.BytesIO(json.dumps(body).encode()), __exit__=lambda *a: False)
+        with mock.patch("urllib.request.urlopen", urlopen):
+            rates = bs.tcmb_rates(datetime.date(2026, 11, 30), "k")
+        self.assertEqual(seen[0].get_header("Key"), "k")
+        self.assertEqual(rates["USDTRY=X"]["value"], 42.51)
+        self.assertAlmostEqual(rates["USDTRY=X"]["change"], 42.51 / 42.40 - 1)
+        self.assertEqual(rates["EURTRY=X"]["day"], datetime.date(2026, 11, 30))
+
+    def test_tcmb_rate_named_in_script(self):
+        day = datetime.date(2026, 11, 30)
+        mk = {"USDTRY=X": {"value": 42.51, "change": 0.001, "day": day, "source": "TCMB"}}
+        self.assertIn("Merkez Bankası'nın dolar kuru kırk iki virgül elli bir lira", " ".join(bs.script(day, [], [], mk)))
+
     def test_slot(self):
         self.assertEqual(slots.SLOTS["20 6 * * 1-5"], ("09:20", "borsasabah"))
 

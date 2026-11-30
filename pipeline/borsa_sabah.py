@@ -13,6 +13,7 @@ Kullanım: python -m pipeline.borsa_sabah [--out out] [--offline] [--date YYYY-M
 import argparse
 import datetime
 import json
+import os
 import random
 from pathlib import Path
 
@@ -28,6 +29,10 @@ ASIA = ("^N225", "Nikkei 225")
 COMMODITIES = [("GC=F", "Ons altın", "Ons altın", "dolar", 0), ("BZ=F", "Brent petrol", "Brent petrol", "dolar", 1),
                ("USDTRY=X", "Dolar/TL", "Dolar kuru", "lira", 2), ("EURTRY=X", "Euro/TL", "Euro", "lira", 2)]
 MAX_WORDS = 90
+# Kur TCMB'nin resmi gösterge kurundan (EVDS, döviz satış); anahtar yoksa ya da EVDS yanıt vermezse Yahoo kalır
+# (30 Kasım 2026, kanal sahibi EVDS anahtarını ekledi). Gösterge kur her iş günü 15:30'da bir sonraki gün için ilan edilir.
+EVDS = "https://evds3.tcmb.gov.tr/igmevdsms-dis/"
+TCMB_SERIES = {"USDTRY=X": "TP.DK.USD.S.YTL", "EURTRY=X": "TP.DK.EUR.S.YTL"}
 
 
 # ---------- takvim ----------
@@ -97,7 +102,29 @@ def quote(symbol):
     return {"value": b["c"][-1], "change": b["c"][-1] / b["c"][-2] - 1, "day": borsa.day_of(b["t"][-1]), "bars": b}
 
 
-def markets(offline=False):
+def tcmb_rates(day, key):
+    """TCMB gösterge kurları: {sembol: {"value", "change", "day", "source": "TCMB"}}; son iki dolu gün karşılaştırılır
+    (hafta sonu ve tatilde değer yok)."""
+    import urllib.parse
+    import urllib.request
+    start = (day - datetime.timedelta(days=12)).strftime("%d-%m-%Y")
+    query = urllib.parse.urlencode({"startDate": start, "endDate": day.strftime("%d-%m-%Y"), "type": "json"})
+    url = f"{EVDS}series={'-'.join(TCMB_SERIES.values())}&{query}"
+    req = urllib.request.Request(url, headers={"key": key, "User-Agent": borsa.UA})
+    with urllib.request.urlopen(req, timeout=30, context=borsa.SSL_CTX) as resp:
+        items = json.loads(resp.read())["items"]
+    out = {}
+    for sym, series in TCMB_SERIES.items():
+        field = series.replace(".", "_")
+        rows = [(r["Tarih"], float(r[field])) for r in items if r.get(field) not in (None, "", "null")]
+        if len(rows) >= 2:
+            (_, prev), (date, value) = rows[-2], rows[-1]
+            out[sym] = {"value": value, "change": value / prev - 1, "source": "TCMB",
+                        "day": datetime.datetime.strptime(date, "%d-%m-%Y").date()}
+    return out
+
+
+def markets(offline=False, day=None):
     if offline:
         rnd = random.Random(3)
         fake = lambda v: {"value": v, "change": rnd.gauss(0, 0.01), "day": None,  # noqa: E731
@@ -112,6 +139,15 @@ def markets(offline=False):
             data[sym] = quote(sym)
         except Exception as exc:
             print(f"{sym} alınamadı: {exc}")
+    key = os.environ.get("EVDS_API_KEY")
+    if key:
+        try:
+            rates = tcmb_rates(day or datetime.date.today(), key)
+            print("TCMB gösterge kuru: " + (", ".join(f"{sym} {q['value']} ({q['day']})" for sym, q in rates.items()) or "yok"))
+            for sym, q in rates.items():
+                data[sym] = {**data.get(sym, {"bars": {"c": [q["value"]]}}), **q}
+        except Exception as exc:
+            print(f"TCMB kuru alınamadı, Yahoo kullanılıyor: {exc}")
     return data
 
 
@@ -173,6 +209,8 @@ def script(day, today, ahead, mk):
     if parts:
         emtia = [x for x in parts if not x.startswith("Dolar")]
         kur = [x for x in parts if x.startswith("Dolar")]
+        if kur and mk["USDTRY=X"].get("source") == "TCMB":  # resmi kur kaynağıyla söylenir
+            kur = ["Merkez Bankası'nın d" + kur[0][1:]]
         paragraphs.append(" ".join(([", ".join(emtia) + "."] if emtia else []) + ([kur[0] + "."] if kur else [])))
 
     if "XU100" in mk:
@@ -260,7 +298,9 @@ def draw_bist(day, mk, out):
         _line_chart(d, closes, (90, 870, W - 90, 1250), GREEN if closes[-1] >= closes[0] else RED)
     d.rounded_rectangle([110, 1350, W - 110, 1500], radius=30, outline=(255, 255, 255), width=4)
     d.text((W / 2, 1400), "Yatırım tavsiyesi değildir", font=_font(50), fill="white", anchor="mm")
-    d.text((W / 2, 1460), "Veriler: Yahoo Finance · Takvim: TÜİK, TCMB, İSO", font=_font(30, False), fill=MUTED,
+    tcmb = (mk.get("USDTRY=X") or {}).get("source") == "TCMB"
+    d.text((W / 2, 1460), f"Veriler: Yahoo Finance{', kur TCMB' if tcmb else ''} · Takvim: TÜİK, TCMB, İSO",
+           font=_font(30, False), fill=MUTED,
            anchor="mm")
     img.save(out)
 
@@ -286,7 +326,9 @@ def metadata(day, today, ahead, mk, paragraphs, music_credit):
                        + "\n".join(lines) + ("\n\nYaklaşan:\n" + "\n".join(soon) if soon else "")
                        + "\n\nPiyasalar:\n" + "\n".join(rows) + "\n\n"
                        "Bu video yatırım tavsiyesi değildir; yalnızca veri takvimini ve piyasa verilerini aktarır.\n\n"
-                       "Kaynak: TÜİK ve TCMB yayın takvimleri, İSO; piyasa verileri Yahoo Finance (gecikmeli).\n\n"
+                       "Kaynak: TÜİK ve TCMB yayın takvimleri, İSO; piyasa verileri Yahoo Finance (gecikmeli)"
+                       + ("; döviz kurları TCMB gösterge kuru, EVDS" if (mk.get("USDTRY=X") or {}).get("source") == "TCMB"
+                          else "") + ".\n\n"
                        f"{music_credit}\n\n" + " ".join(f"#{t}" for t in tags + ["shorts"]),
         "tags": tags + ["borsa açılmadan", "günün gündemi", "ekonomik takvim", "shorts"],
         "category": "25",
@@ -312,7 +354,7 @@ def main():
         return
     calendar_warning(day, cal)
     today, ahead = events_on(day, cal), upcoming(day, cal)
-    mk = markets(args.offline)
+    mk = markets(args.offline, day)
     if "XU100" in mk:
         mk["XU100"] = last_session(mk["XU100"], day)
     paragraphs = script(day, today, ahead, mk)

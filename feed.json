@@ -1,15 +1,5 @@
 [
  {
-  "time": "2026-11-05T11:51:41Z",
-  "run": "42019251938",
-  "event": "workflow_dispatch",
-  "mode": "debate",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42019251938",
-  "videos": [],
-  "slot": "20:30"
- },
- {
   "time": "2026-11-05T11:55:18Z",
   "run": "41936926743",
   "event": "schedule",
@@ -4398,5 +4388,21 @@
    }
   ],
   "slot": "pazartesi 08:00"
+ },
+ {
+  "time": "2026-11-30T14:30:48Z",
+  "run": "46436810411",
+  "event": "workflow_dispatch",
+  "mode": "horoscope2",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46436810411",
+  "videos": [
+   {
+    "title": "Aslan, Başak, Terazi, Akrep Haftalık Burç Yorumu (30 Kasım - 6 Aralık)",
+    "url": "https://youtu.be/dRRCV5K4GrY",
+    "instagram": "https://www.instagram.com/reel/DgXn2OGtEm1/"
+   }
+  ],
+  "slot": "pazartesi 08:30"
  }
 ]

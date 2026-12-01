@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-06T18:07:55Z",
-  "run": "42019219135",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42019219135",
-  "videos": [
-   {
-    "title": "Zeugma Antik Kenti: Sular Altında Kalan Dev Roma Şehri",
-    "url": "https://youtu.be/XQN7PTebhUU",
-    "instagram": "https://www.instagram.com/reel/DfaNpKjilic/"
-   }
-  ],
-  "slot": "12:00"
- },
- {
   "time": "2026-11-06T18:15:01Z",
   "run": "42019233424",
   "event": "workflow_dispatch",
@@ -4390,5 +4374,21 @@
    }
   ],
   "slot": "17:00"
+ },
+ {
+  "time": "2026-12-01T05:26:41Z",
+  "run": "46582633008",
+  "event": "workflow_dispatch",
+  "mode": "borsasabah",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46582633008",
+  "videos": [
+   {
+    "title": "Borsa Açılmadan: III. çeyrek büyüme (GSYH) | Altın, Petrol, ABD Borsaları (1 Aralık)",
+    "url": "https://youtu.be/6mcCCvFawTQ",
+    "instagram": "https://www.instagram.com/reel/DgZOYvaBEA6/"
+   }
+  ],
+  "slot": "09:20"
  }
 ]

@@ -1,22 +1,5 @@
 [
  {
-  "time": "2026-11-05T23:30:30Z",
-  "run": "42127743398",
-  "event": "schedule",
-  "mode": "longform",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42127743398",
-  "videos": [
-   {
-    "title": "Kapalıçarşı: 570 Yıllık Dev Çarşının Bilinmeyen Hikâyesi",
-    "url": "https://youtu.be/GvJGdFlKQUc",
-    "instagram": null
-   }
-  ],
-  "slot": "21:00",
-  "script": "scripts/longform/tr-kapalicarsi.json"
- },
- {
   "time": "2026-11-06T18:07:55Z",
   "run": "42019219135",
   "event": "workflow_dispatch",
@@ -4391,5 +4374,21 @@
    }
   ],
   "slot": "15:00"
+ },
+ {
+  "time": "2026-12-01T04:22:17Z",
+  "run": "46574536785",
+  "event": "schedule",
+  "mode": "culture",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46574536785",
+  "videos": [
+   {
+    "title": "Leonardo DiCaprio Yeni Brad Pitt Filminde Yer Almayı Reddetti",
+    "url": "https://youtu.be/g4rBenVqY-w",
+    "instagram": "https://www.instagram.com/reel/DgZHCfwMVG-/"
+   }
+  ],
+  "slot": "17:00"
  }
 ]

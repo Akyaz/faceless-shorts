@@ -4370,7 +4370,7 @@
   "slot": "21:00"
  },
  {
-  "time": "2026-12-01T16:18:27Z",
+  "time": "2026-12-01T16:24:34Z",
   "run": "46689138540",
   "event": "workflow_dispatch",
   "mode": "borsa",

@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-06T22:43:54Z",
-  "run": "42301888755",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42301888755",
-  "videos": [
-   {
-    "title": "Zeugma Antik Kenti: Sular Altında Kalan Dev Tarih",
-    "url": "https://youtu.be/7HNKzgRuVFY",
-    "instagram": "https://www.instagram.com/reel/DfatNxliZrq/"
-   }
-  ],
-  "slot": "12:00"
- },
- {
   "time": "2026-11-06T22:45:59Z",
   "run": "42301898037",
   "event": "workflow_dispatch",
@@ -4385,5 +4369,21 @@
   ],
   "slot": "20:00",
   "script": "scripts/longform/tr-mimar-sinan.json"
+ },
+ {
+  "time": "2026-12-01T07:51:22Z",
+  "run": "46601292411",
+  "event": "schedule",
+  "mode": "debate",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46601292411",
+  "videos": [
+   {
+    "title": "Emekli zammı için ek alternatifler masada: Beklenti karşılanacak mı?",
+    "url": "https://youtu.be/FG7y-TgSmto",
+    "instagram": "https://www.instagram.com/reel/DgZe9PXu5BP/"
+   }
+  ],
+  "slot": "20:30"
  }
 ]

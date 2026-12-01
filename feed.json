@@ -4364,12 +4364,18 @@
   "slot": "18:45"
  },
  {
-  "time": "2026-12-01T16:36:47Z",
+  "time": "2026-12-01T17:14:42Z",
   "run": "46692845104",
   "event": "workflow_dispatch",
   "mode": "borsa",
-  "status": "failure",
+  "status": "success",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46692845104",
-  "videos": []
+  "videos": [
+   {
+    "title": "Borsa Kapanışı: BIST 100 +%1,8 | En Çok Yükselen ve Düşen Hisseler, ASTOR Teknik Görünüm (1 Aralık)",
+    "url": "https://youtu.be/CfmvwXk_gno",
+    "instagram": "https://www.instagram.com/reel/DgafZalpowg/"
+   }
+  ]
  }
 ]

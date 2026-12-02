@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-08T17:05:15Z",
-  "run": "42500056593",
-  "event": "workflow_dispatch",
-  "mode": "culture",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42500056593",
-  "videos": [
-   {
-    "title": "Mehmet Günsür Muhteşem Yüzyıl Dizisindeki İdam Sahnesini Anlattı",
-    "url": "https://youtu.be/mgiSIAeD4kM",
-    "instagram": "https://www.instagram.com/reel/DffQAm1jtNa/"
-   }
-  ],
-  "slot": "17:00"
- },
- {
   "time": "2026-11-08T19:18:15Z",
   "run": "42514213941",
   "event": "workflow_dispatch",
@@ -4373,5 +4357,15 @@
    }
   ],
   "slot": "18:45"
+ },
+ {
+  "time": "2026-12-02T13:51:01Z",
+  "run": "46895796620",
+  "event": "schedule",
+  "mode": "sportstory",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46895796620",
+  "videos": [],
+  "slot": "19:00"
  }
 ]

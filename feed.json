@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-07T21:09:47Z",
-  "run": "42414127497",
-  "event": "schedule",
-  "mode": "debate",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42414127497",
-  "videos": [
-   {
-    "title": "Üniversite eğitimi 3 yıla düşmeli mi?",
-    "url": "https://youtu.be/w3FEoEwivbA",
-    "instagram": "https://www.instagram.com/reel/DfdHPAkEw4I/"
-   }
-  ],
-  "slot": "20:30"
- },
- {
   "time": "2026-11-08T07:49:31Z",
   "run": "42459676782",
   "event": "workflow_dispatch",
@@ -4379,5 +4363,21 @@
    }
   ],
   "slot": "15:00"
+ },
+ {
+  "time": "2026-12-02T12:11:12Z",
+  "run": "46876735445",
+  "event": "schedule",
+  "mode": "culture",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46876735445",
+  "videos": [
+   {
+    "title": "Haysiyet Dizisi Final Yapıyor: Kanal D'nin İddialı Yapımı Ekrana Veda Ediyor",
+    "url": "https://youtu.be/YnO9fGo0rUg",
+    "instagram": "https://www.instagram.com/reel/DgchenDhbfw/"
+   }
+  ],
+  "slot": "17:00"
  }
 ]

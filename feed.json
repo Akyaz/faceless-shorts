@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-09T09:30:28Z",
-  "run": "42593049180",
-  "event": "workflow_dispatch",
-  "mode": "story",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42593049180",
-  "videos": [
-   {
-    "title": "COP31 İklim Zirvesi Antalya'da Başlıyor: Sıfır Atık Paylaşılacak",
-    "url": "https://youtu.be/BLxA5XFgGD8",
-    "instagram": "https://www.instagram.com/reel/DfhAzCHjurL/"
-   }
-  ],
-  "slot": "10:00"
- },
- {
   "time": "2026-11-09T09:37:11Z",
   "run": "42593104327",
   "event": "workflow_dispatch",
@@ -4354,6 +4338,16 @@
   "mode": "story",
   "status": "failure",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46904984102",
+  "videos": [],
+  "slot": "21:00"
+ },
+ {
+  "time": "2026-12-02T15:10:46Z",
+  "run": "46911201397",
+  "event": "schedule",
+  "mode": "story",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46911201397",
   "videos": [],
   "slot": "21:00"
  }

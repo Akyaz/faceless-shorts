@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-08T19:24:49Z",
-  "run": "42514210357",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42514210357",
-  "videos": [
-   {
-    "title": "Nemrut Dağı: Dev Heykellerin Ve Kayıp Mezarın Sırrı",
-    "url": "https://youtu.be/kSklkO2edJ8",
-    "instagram": "https://www.instagram.com/reel/Dfff-0ZFRjA/"
-   }
-  ],
-  "slot": "15:00"
- },
- {
   "time": "2026-11-08T19:25:35Z",
   "run": "42514217440",
   "event": "workflow_dispatch",
@@ -4361,5 +4345,22 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46903347662",
   "videos": [],
   "slot": "20:30"
+ },
+ {
+  "time": "2026-12-02T14:44:19Z",
+  "run": "46900752870",
+  "event": "schedule",
+  "mode": "longform",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46900752870",
+  "videos": [
+   {
+    "title": "The Library of Alexandria: Did It Really Burn in a Single Day?",
+    "url": "https://youtu.be/Ckq9nYJAXgo",
+    "instagram": null
+   }
+  ],
+  "slot": "20:00",
+  "script": "scripts/longform/en-library-of-alexandria.json"
  }
 ]

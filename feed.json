@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-08T16:35:36Z",
-  "run": "42500053212",
-  "event": "workflow_dispatch",
-  "mode": "sportstory",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42500053212",
-  "videos": [
-   {
-    "title": "Fenerbahçe Çorum Deplasmanında Coştu: Belözoğlu ile Farklı Tarife",
-    "url": "https://youtu.be/MzkVULLDeI8",
-    "instagram": "https://www.instagram.com/reel/DffMqLgjDZt/"
-   }
-  ],
-  "slot": "19:00"
- },
- {
   "time": "2026-11-08T17:05:15Z",
   "run": "42500056593",
   "event": "workflow_dispatch",
@@ -4373,5 +4357,21 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46889853708",
   "videos": [],
   "slot": "19:00"
+ },
+ {
+  "time": "2026-12-02T13:28:31Z",
+  "run": "46889892178",
+  "event": "schedule",
+  "mode": "borsa",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46889892178",
+  "videos": [
+   {
+    "title": "Borsa Kapanışı: BIST 100 −%0,2 | En Çok Yükselen ve Düşen Hisseler, TOASO Teknik Görünüm (2 Aralık)",
+    "url": "https://youtu.be/GN-rTvuALKg",
+    "instagram": "https://www.instagram.com/reel/DgcqTlzNqLt/"
+   }
+  ],
+  "slot": "18:45"
  }
 ]

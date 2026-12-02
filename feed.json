@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-07T00:01:13Z",
-  "run": "42301908724",
-  "event": "workflow_dispatch",
-  "mode": "culture",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42301908724",
-  "videos": [
-   {
-    "title": "Vahşi At Dokuz Vizyonda: Malkovich İçin Oscar İddiası",
-    "url": "https://youtu.be/UH2cjXWtcJA",
-    "instagram": "https://www.instagram.com/reel/Dfa2EEJjiHS/"
-   }
-  ],
-  "slot": "17:00"
- },
- {
   "time": "2026-11-07T00:08:33Z",
   "run": "42302632908",
   "event": "schedule",
@@ -4377,5 +4361,21 @@
     "instagram": "https://www.instagram.com/reel/DgafZalpowg/"
    }
   ]
+ },
+ {
+  "time": "2026-12-02T02:56:17Z",
+  "run": "46798456029",
+  "event": "schedule",
+  "mode": "borsasabah",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46798456029",
+  "videos": [
+   {
+    "title": "Borsa Açılmadan: Küresel Piyasalar | Altın, Petrol, ABD Borsaları (2 Aralık)",
+    "url": "https://youtu.be/ZVQT1QcUHJw",
+    "instagram": "https://www.instagram.com/reel/Dgbh7yLS6xi/"
+   }
+  ],
+  "slot": "09:20"
  }
 ]

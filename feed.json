@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-07T13:39:29Z",
-  "run": "42376761561",
-  "event": "workflow_dispatch",
-  "mode": "story",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42376761561",
-  "videos": [
-   {
-    "title": "Meteorolojiden 5 İl İçin Zirai Don Uyarısı Başlıyor",
-    "url": "https://youtu.be/P3wAkHgHFXM",
-    "instagram": "https://www.instagram.com/reel/DfcTuDsjvCV/"
-   }
-  ]
- },
- {
   "time": "2026-11-07T21:09:47Z",
   "run": "42414127497",
   "event": "schedule",
@@ -4378,5 +4363,21 @@
    }
   ],
   "slot": "12:00"
+ },
+ {
+  "time": "2026-12-02T09:36:26Z",
+  "run": "46851657600",
+  "event": "schedule",
+  "mode": "fact",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46851657600",
+  "videos": [
+   {
+    "title": "Vikingler Hakkında Ezber Bozan Tarihi Gerçekler",
+    "url": "https://youtu.be/qaFND49cHEE",
+    "instagram": "https://www.instagram.com/reel/DgcPw8BTUMk/"
+   }
+  ],
+  "slot": "15:00"
  }
 ]

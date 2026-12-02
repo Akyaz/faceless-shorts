@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-08T19:18:15Z",
-  "run": "42514213941",
-  "event": "workflow_dispatch",
-  "mode": "matchday",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42514213941",
-  "videos": [
-   {
-    "title": "Süper Lig'de Bugün Hangi Maçlar Var? 8 Kasım Maç Programı ve Saatleri",
-    "url": "https://youtu.be/fKREUwSKeqc",
-    "instagram": "https://www.instagram.com/reel/DfffRstHJkB/"
-   }
-  ],
-  "slot": "13:30"
- },
- {
   "time": "2026-11-08T19:24:49Z",
   "run": "42514210357",
   "event": "workflow_dispatch",
@@ -4367,5 +4351,15 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46895796620",
   "videos": [],
   "slot": "19:00"
+ },
+ {
+  "time": "2026-12-02T14:31:14Z",
+  "run": "46903347662",
+  "event": "schedule",
+  "mode": "debate",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46903347662",
+  "videos": [],
+  "slot": "20:30"
  }
 ]

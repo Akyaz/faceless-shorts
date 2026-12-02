@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-08T07:49:31Z",
-  "run": "42459676782",
-  "event": "workflow_dispatch",
-  "mode": "story",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42459676782",
-  "videos": [
-   {
-    "title": "Hava Durumu Alarmı: 18 İl İçin Sarı Kodlu Uyarı Verildi",
-    "url": "https://youtu.be/02YQ93W-BaQ",
-    "instagram": "https://www.instagram.com/reel/DfeQclakV89/"
-   }
-  ],
-  "slot": "10:00"
- },
- {
   "time": "2026-11-08T16:35:36Z",
   "run": "42500053212",
   "event": "workflow_dispatch",
@@ -4379,5 +4363,15 @@
    }
   ],
   "slot": "17:00"
+ },
+ {
+  "time": "2026-12-02T13:21:09Z",
+  "run": "46889853708",
+  "event": "schedule",
+  "mode": "sportstory",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46889853708",
+  "videos": [],
+  "slot": "19:00"
  }
 ]

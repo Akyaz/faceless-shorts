@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-09T09:37:11Z",
-  "run": "42593104327",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42593104327",
-  "videos": [
-   {
-    "title": "Pamukkale'nin 100 Derecelik Sıcak Suları ve Gizemli Tarihi",
-    "url": "https://youtu.be/Lc4zvxgZja8",
-    "instagram": "https://www.instagram.com/reel/DfhBlXfldtr/"
-   }
-  ],
-  "slot": "12:00"
- },
- {
   "time": "2026-11-09T10:17:47Z",
   "run": "42598357248",
   "event": "workflow_dispatch",
@@ -4350,5 +4334,21 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46911201397",
   "videos": [],
   "slot": "21:00"
+ },
+ {
+  "time": "2026-12-03T06:48:04Z",
+  "run": "47052493360",
+  "event": "workflow_dispatch",
+  "mode": "borsasabah",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47052493360",
+  "videos": [
+   {
+    "title": "Borsa Açılmadan: Kasım enflasyonu (TÜFE, ÜFE) | Altın, Petrol, ABD Borsaları (3 Aralık)",
+    "url": "https://youtu.be/D8MAxfHy8H8",
+    "instagram": "https://www.instagram.com/reel/DgehSnthcPt/"
+   }
+  ],
+  "slot": "09:20"
  }
 ]

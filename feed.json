@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-10T00:58:56Z",
-  "run": "42731446212",
-  "event": "schedule",
-  "mode": "debate",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42731446212",
-  "videos": [
-   {
-    "title": "Galatasaray Batrakov ile Sözleşme Yenilemeli mi?",
-    "url": "https://youtu.be/juhHkNj1IlE",
-    "instagram": "https://www.instagram.com/reel/DfirD4HHDbO/"
-   }
-  ],
-  "slot": "20:30"
- },
- {
   "time": "2026-11-10T05:39:26Z",
   "run": "42763095514",
   "event": "workflow_dispatch",
@@ -4333,5 +4317,22 @@
    }
   ],
   "slot": "20:30"
+ },
+ {
+  "time": "2026-12-03T19:03:51Z",
+  "run": "47175654307",
+  "event": "schedule",
+  "mode": "longform",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47175654307",
+  "videos": [
+   {
+    "title": "Preveze 1538: Barbaros Hayreddin Akdeniz'i Nasıl Kazandı?",
+    "url": "https://youtu.be/pmBAb8jJMA4",
+    "instagram": null
+   }
+  ],
+  "slot": "20:00",
+  "script": "scripts/longform/tr-preveze.json"
  }
 ]

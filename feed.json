@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-09T10:17:47Z",
-  "run": "42598357248",
-  "event": "workflow_dispatch",
-  "mode": "culture",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42598357248",
-  "videos": [
-   {
-    "title": "Şafak Sezer Açıkladı: Bülent Ersoy'un 10 Saatlik Makyajı Seti Karıştırdı",
-    "url": "https://youtu.be/IkjSKMEJyTw",
-    "instagram": "https://www.instagram.com/reel/DfhGN81FWCE/"
-   }
-  ],
-  "slot": "17:00"
- },
- {
   "time": "2026-11-09T10:23:07Z",
   "run": "42599279274",
   "event": "workflow_dispatch",
@@ -4350,5 +4334,21 @@
    }
   ],
   "slot": "09:20"
+ },
+ {
+  "time": "2026-12-03T08:38:35Z",
+  "run": "47065379863",
+  "event": "schedule",
+  "mode": "platform",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47065379863",
+  "videos": [
+   {
+    "title": "The One Piece Animesinin Çıkış Tarihi Açıklandı: 4 Şubat'ta Geliyor",
+    "url": "https://youtu.be/fgltTefeW6s",
+    "instagram": "https://www.instagram.com/reel/Dget9lJMqqb/"
+   }
+  ],
+  "slot": "10:00"
  }
 ]

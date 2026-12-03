@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-09T11:29:08Z",
-  "run": "42607175707",
-  "event": "workflow_dispatch",
-  "mode": "horoscope3",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42607175707",
-  "videos": [
-   {
-    "title": "Yay, Oğlak, Kova, Balık Haftalık Burç Yorumu (9-15 Kasım)",
-    "url": "https://youtu.be/h6mVUsohoV0",
-    "instagram": "https://www.instagram.com/reel/DfhOYLQH2Ev/"
-   }
-  ],
-  "slot": "pazartesi 09:00"
- },
- {
   "time": "2026-11-09T19:56:40Z",
   "run": "42687082989",
   "event": "workflow_dispatch",
@@ -4339,5 +4323,21 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47120631502",
   "videos": [],
   "slot": "15:00"
+ },
+ {
+  "time": "2026-12-03T15:44:50Z",
+  "run": "47141207893",
+  "event": "workflow_dispatch",
+  "mode": "borsa",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47141207893",
+  "videos": [
+   {
+    "title": "Borsa Kapanışı: BIST 100 −%2,0 | En Çok Yükselen ve Düşen Hisseler, TUPRS Teknik Görünüm (3 Aralık)",
+    "url": "https://youtu.be/VaBxpBkCB58",
+    "instagram": "https://www.instagram.com/reel/DgfetYyq8rL/"
+   }
+  ],
+  "slot": "18:45"
  }
 ]

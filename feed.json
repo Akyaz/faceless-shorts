@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-09T10:31:12Z",
-  "run": "42599382127",
-  "event": "workflow_dispatch",
-  "mode": "horoscope1",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42599382127",
-  "videos": [
-   {
-    "title": "Koç, Boğa, İkizler, Yengeç Haftalık Burç Yorumu (9-15 Kasım)",
-    "url": "https://youtu.be/EtFQfV1EQtQ",
-    "instagram": "https://www.instagram.com/reel/DfhHte6D1Ow/"
-   }
-  ],
-  "slot": "pazartesi 08:00"
- },
- {
   "time": "2026-11-09T11:19:40Z",
   "run": "42607171235",
   "event": "workflow_dispatch",
@@ -4344,6 +4328,22 @@
   "status": "failure",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47088896990",
   "videos": [],
+  "slot": "12:00"
+ },
+ {
+  "time": "2026-12-03T11:33:11Z",
+  "run": "47096240500",
+  "event": "schedule",
+  "mode": "fact",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47096240500",
+  "videos": [
+   {
+    "title": "Lamborghini Miura: İlk Ortadan Motorlu Süper Otomobil",
+    "url": "https://youtu.be/DhRpxlNsO08",
+    "instagram": "https://www.instagram.com/reel/DgfB7RbPiCm/"
+   }
+  ],
   "slot": "12:00"
  }
 ]

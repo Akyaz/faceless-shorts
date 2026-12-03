@@ -1,15 +1,5 @@
 [
  {
-  "time": "2026-11-10T00:45:29Z",
-  "run": "42730542339",
-  "event": "schedule",
-  "mode": "debate",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42730542339",
-  "videos": [],
-  "slot": "20:30"
- },
- {
   "time": "2026-11-10T00:58:56Z",
   "run": "42731446212",
   "event": "schedule",
@@ -4327,5 +4317,21 @@
    }
   ],
   "slot": "19:00"
+ },
+ {
+  "time": "2026-12-03T18:58:47Z",
+  "run": "47178969319",
+  "event": "schedule",
+  "mode": "debate",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47178969319",
+  "videos": [
+   {
+    "title": "Deplasman yasağı kalktı! Fenerbahçe - Trabzonspor maçında yasak bitti mi?",
+    "url": "https://youtu.be/UMj-UTGMAMA",
+    "instagram": "https://www.instagram.com/reel/Dgf063xOKFl/"
+   }
+  ],
+  "slot": "20:30"
  }
 ]

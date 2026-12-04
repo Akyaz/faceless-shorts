@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-11T23:40:55Z",
-  "run": "43102484583",
-  "event": "schedule",
-  "mode": "culture",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43102484583",
-  "videos": [
-   {
-    "title": "Çağatay Ulusoy Eşref Tek rolü için zayıfladı",
-    "url": "https://youtu.be/b9rP_2EeUcc",
-    "instagram": "https://www.instagram.com/reel/Dfnrt1mk_cv/"
-   }
-  ],
-  "slot": "17:00"
- },
- {
   "time": "2026-11-12T00:34:38Z",
   "run": "43110766162",
   "event": "schedule",
@@ -4326,5 +4310,22 @@
    }
   ],
   "slot": "19:00"
+ },
+ {
+  "time": "2026-12-04T23:54:29Z",
+  "run": "47448324235",
+  "event": "schedule",
+  "mode": "longform",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47448324235",
+  "videos": [
+   {
+    "title": "Hannibal Crosses the Alps: Elephants, Ambushes and a Route Nobody Can Find",
+    "url": "https://youtu.be/GSCIg46x-vM",
+    "instagram": null
+   }
+  ],
+  "slot": "20:00",
+  "script": "scripts/longform/en-hannibal.json"
  }
 ]

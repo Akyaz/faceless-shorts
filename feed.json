@@ -1,22 +1,5 @@
 [
  {
-  "time": "2026-11-10T23:02:24Z",
-  "run": "42917378445",
-  "event": "schedule",
-  "mode": "longform",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42917378445",
-  "videos": [
-   {
-    "title": "The Rosetta Stone: How a Broken Slab Taught Us to Read Ancient Egypt",
-    "url": "https://youtu.be/LYNQQVuGPgQ",
-    "instagram": null
-   }
-  ],
-  "slot": "21:00",
-  "script": "scripts/longform/en-rosetta-stone.json"
- },
- {
   "time": "2026-11-11T07:21:51Z",
   "run": "42977521309",
   "event": "workflow_dispatch",
@@ -4329,5 +4312,20 @@
    }
   ],
   "slot": "17:00"
+ },
+ {
+  "time": "2026-12-04T15:43:05Z",
+  "run": "47363554123",
+  "event": "workflow_dispatch",
+  "mode": "story",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47363554123",
+  "videos": [
+   {
+    "title": "Dacia Striker Türkiye Fiyatı Açıklandı: Bursa'da Üretilen Model Satışta",
+    "url": "https://youtu.be/91yGRIwhH1g",
+    "instagram": "https://www.instagram.com/reel/DgiDT8qypBm/"
+   }
+  ]
  }
 ]

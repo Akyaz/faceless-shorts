@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-10T16:50:55Z",
-  "run": "42857931396",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42857931396",
-  "videos": [
-   {
-    "title": "Yerebatan Sarnıcı Hakkında İnanılmaz Gerçekler",
-    "url": "https://youtu.be/HwbP2spFxsk",
-    "instagram": "https://www.instagram.com/reel/DfkX_xED8kG/"
-   }
-  ],
-  "slot": "12:00"
- },
- {
   "time": "2026-11-10T20:23:41Z",
   "run": "42891144535",
   "event": "workflow_dispatch",
@@ -4335,5 +4319,21 @@
    }
   ],
   "slot": "21:00"
+ },
+ {
+  "time": "2026-12-04T06:54:20Z",
+  "run": "47284529521",
+  "event": "workflow_dispatch",
+  "mode": "borsasabah",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47284529521",
+  "videos": [
+   {
+    "title": "Borsa Açılmadan: Küresel Piyasalar | Altın, Petrol, ABD Borsaları (4 Aralık)",
+    "url": "https://youtu.be/i2b1ODBI79Q",
+    "instagram": "https://www.instagram.com/reel/DghGz9qo9_t/"
+   }
+  ],
+  "slot": "09:20"
  }
 ]

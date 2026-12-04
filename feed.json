@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-10T21:34:34Z",
-  "run": "42905172175",
-  "event": "schedule",
-  "mode": "sportstory",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/42905172175",
-  "videos": [
-   {
-    "title": "Alanyaspor'da Joao Pereira gitti Uğur Uçar geldi",
-    "url": "https://youtu.be/pKqh3ORjNXk",
-    "instagram": "https://www.instagram.com/reel/Dfk4dmUkitz/"
-   }
-  ],
-  "slot": "19:00"
- },
- {
   "time": "2026-11-10T22:22:58Z",
   "run": "42910248832",
   "event": "workflow_dispatch",
@@ -4329,5 +4313,21 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47363470480",
   "videos": [],
   "slot": "18:45"
+ },
+ {
+  "time": "2026-12-04T15:21:13Z",
+  "run": "47363504287",
+  "event": "workflow_dispatch",
+  "mode": "matchday",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47363504287",
+  "videos": [
+   {
+    "title": "Galatasaray - Rizespor Maçı Bugün Saat Kaçta? 4 Aralık Süper Lig Maç Programı",
+    "url": "https://youtu.be/aoeVXgTETqk",
+    "instagram": "https://www.instagram.com/reel/DgiA0HeAQWw/"
+   }
+  ],
+  "slot": "13:30"
  }
 ]

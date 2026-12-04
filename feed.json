@@ -1,22 +1,5 @@
 [
  {
-  "time": "2026-11-11T22:43:47Z",
-  "run": "43112003219",
-  "event": "workflow_dispatch",
-  "mode": "longform",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43112003219",
-  "videos": [
-   {
-    "title": "Kültepe: Anadolu'nun İlk Yazılı Belgeleri 4.000 Yıllık Tüccar Mektupları",
-    "url": "https://youtu.be/AvnzVeKsvsg",
-    "instagram": null
-   }
-  ],
-  "slot": "21:00",
-  "script": "scripts/longform/tr-kultepe.json"
- },
- {
   "time": "2026-11-11T23:40:55Z",
   "run": "43102484583",
   "event": "schedule",
@@ -4327,5 +4310,21 @@
    }
   ],
   "slot": "17:00"
+ },
+ {
+  "time": "2026-12-04T22:58:35Z",
+  "run": "47441069160",
+  "event": "schedule",
+  "mode": "sportstory",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47441069160",
+  "videos": [
+   {
+    "title": "Lucas Torreira Galatasaray Tarihine Geçti: Gheorghe Hagi'yi Geride Bıraktı",
+    "url": "https://youtu.be/HdZboKiOIGo",
+    "instagram": "https://www.instagram.com/reel/Dgi1Jp2gi-9/"
+   }
+  ],
+  "slot": "19:00"
  }
 ]

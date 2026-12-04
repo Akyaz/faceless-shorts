@@ -1,15 +1,5 @@
 [
  {
-  "time": "2026-11-11T15:18:23Z",
-  "run": "43040330598",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "cancelled",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43040330598",
-  "videos": [],
-  "slot": "12:00"
- },
- {
   "time": "2026-11-11T22:43:47Z",
   "run": "43112003219",
   "event": "workflow_dispatch",
@@ -4321,5 +4311,21 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47373114017",
   "videos": [],
   "slot": "18:45"
+ },
+ {
+  "time": "2026-12-04T21:49:30Z",
+  "run": "47431138574",
+  "event": "schedule",
+  "mode": "culture",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47431138574",
+  "videos": [
+   {
+    "title": "Hande Yener Almanya'da Senfonik Sezen Aksu Konseri Verdi",
+    "url": "https://youtu.be/Hfw5L_Z2pWU",
+    "instagram": "https://www.instagram.com/reel/DgitP3nJhXH/"
+   }
+  ],
+  "slot": "17:00"
  }
 ]

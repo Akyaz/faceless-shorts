@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-12T00:34:38Z",
-  "run": "43110766162",
-  "event": "schedule",
-  "mode": "sportstory",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43110766162",
-  "videos": [
-   {
-    "title": "Galatasaray'dan Victor Osimhen Açıklaması: Sakatlığı Kronik mi?",
-    "url": "https://youtu.be/uWbiXYEnSps",
-    "instagram": "https://www.instagram.com/reel/Dfnx36kldA_/"
-   }
-  ],
-  "slot": "19:00"
- },
- {
   "time": "2026-11-12T00:40:46Z",
   "run": "43111990795",
   "event": "workflow_dispatch",
@@ -4327,5 +4311,15 @@
   ],
   "slot": "20:00",
   "script": "scripts/longform/en-hannibal.json"
+ },
+ {
+  "time": "2026-12-05T00:02:14Z",
+  "run": "47450818999",
+  "event": "schedule",
+  "mode": "debate",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47450818999",
+  "videos": [],
+  "slot": "20:30"
  }
 ]

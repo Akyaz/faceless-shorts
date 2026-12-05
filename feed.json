@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-12T22:08:29Z",
-  "run": "43296180815",
-  "event": "workflow_dispatch",
-  "mode": "story",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43296180815",
-  "videos": [
-   {
-    "title": "A Milli Takım, UEFA Uluslar A Ligi'nde Belçika'ya 2-1 kaybetti",
-    "url": null,
-    "instagram": null
-   }
-  ]
- },
- {
   "time": "2026-11-12T23:14:54Z",
   "run": "43307405104",
   "event": "schedule",
@@ -4322,5 +4307,21 @@
     "instagram": "https://www.instagram.com/reel/DgkgdscTcHM/"
    }
   ]
+ },
+ {
+  "time": "2026-12-05T21:41:35Z",
+  "run": "47572038637",
+  "event": "schedule",
+  "mode": "culture",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47572038637",
+  "videos": [
+   {
+    "title": "Melisa Seda 'Sevdan Bir Ateş' Kadrosuna Dahil Oldu",
+    "url": "https://youtu.be/04fbl3E_s3w",
+    "instagram": "https://www.instagram.com/reel/DglRId-hS2r/"
+   }
+  ],
+  "slot": "17:00"
  }
 ]

@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-12T19:56:53Z",
-  "run": "43273183007",
-  "event": "workflow_dispatch",
-  "mode": "story",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43273183007",
-  "videos": [
-   {
-    "title": "GSS borçlarının silinmesine yönelik kanun teklifi TBMM'ye sunuldu",
-    "url": null,
-    "instagram": null
-   }
-  ]
- },
- {
   "time": "2026-11-12T21:43:35Z",
   "run": "43291738268",
   "event": "workflow_dispatch",
@@ -4322,5 +4307,20 @@
    }
   ],
   "slot": "13:30"
+ },
+ {
+  "time": "2026-12-05T14:02:24Z",
+  "run": "47528062809",
+  "event": "workflow_dispatch",
+  "mode": "otomotiv",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47528062809",
+  "videos": [
+   {
+    "title": "Kasımda Sıfır Araç Satışları %29,3 Düştü: En Çok Satan Togg T10X | Kasım 2026",
+    "url": null,
+    "instagram": null
+   }
+  ]
  }
 ]

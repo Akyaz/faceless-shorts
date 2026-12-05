@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-12T00:40:46Z",
-  "run": "43111990795",
-  "event": "workflow_dispatch",
-  "mode": "debate",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43111990795",
-  "videos": [
-   {
-    "title": "Konut krizi için genel grev doğru mu?",
-    "url": "https://youtu.be/VqKlxWWvklM",
-    "instagram": "https://www.instagram.com/reel/DfnykLbgE5-/"
-   }
-  ],
-  "slot": "20:30"
- },
- {
   "time": "2026-11-12T00:41:33Z",
   "run": "43111961636",
   "event": "workflow_dispatch",
@@ -4320,6 +4304,22 @@
   "status": "failure",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47450818999",
   "videos": [],
+  "slot": "20:30"
+ },
+ {
+  "time": "2026-12-05T00:16:39Z",
+  "run": "47452367772",
+  "event": "schedule",
+  "mode": "debate",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47452367772",
+  "videos": [
+   {
+    "title": "Nvidia CEO'suna Nükleer Sırlara Erişim Yetkisi Verilmesi Doğru mu?",
+    "url": "https://youtu.be/mTf5wMVMsGU",
+    "instagram": "https://www.instagram.com/reel/Dgi-EAWg0c-/"
+   }
+  ],
   "slot": "20:30"
  }
 ]

@@ -709,6 +709,11 @@ def draw_closing(data, volume, out):
     img.save(out)
 
 
+def _credit(text):
+    """images.save_direct kaynağı "Görsel: ..." diye veriyor; açıklamada iki kez yazılıyordu (5 Aralık 2026)."""
+    return text if text.startswith("Görsel:") else f"Görsel: {text}"
+
+
 # ---------- fotoğraf ----------
 def company_photo(featured, work):
     """Şirketin serbest lisanslı fotoğrafı (Commons), Gemini'ye gösterilerek seçilir; yoksa None."""
@@ -1036,7 +1041,7 @@ def week_metadata(data, gainers, loser, news_of, music_credit, image_credits):
                        "Yatırım kararları kişisel risk ve getiri tercihlerinize göre, yetkili kuruluşlardan alınacak "
                        "danışmanlıkla verilmelidir.\n\n"
                        "Veri: Yahoo Finance (15 dakika gecikmeli), BIST 100 listesi: İş Yatırım.\n"
-                       + ("".join(f"\nGörsel: {c}" for c in image_credits if c) + "\n" if any(image_credits) else "")
+                       + ("".join(f"\n{_credit(c)}" for c in image_credits if c) + "\n" if any(image_credits) else "")
                        + f"\n{music_credit}\n\n" + " ".join(f"#{t}" for t in tags + ["shorts"]),
         "tags": tags + ["borsa istanbul", "haftalık borsa", "haftanın hisseleri", "hisse haberleri", "shorts"],
         "category": "25",
@@ -1109,7 +1114,7 @@ def metadata(data, gainers, losers, featured, volume, paragraphs, music_credit, 
                        "Yatırım kararları kişisel risk ve getiri tercihlerinize göre, yetkili kuruluşlardan alınacak "
                        "danışmanlıkla verilmelidir.\n\n"
                        "Kaynak: Yahoo Finance (15 dakika gecikmeli), BIST 100 listesi: İş Yatırım.\n"
-                       + (f"\nGörsel: {image_credit}\n" if image_credit else "")
+                       + (f"\n{_credit(image_credit)}\n" if image_credit else "")
                        + f"\n{music_credit}\n\n" + " ".join(f"#{t}" for t in tags + ["shorts"]),
         "tags": tags + ["borsa istanbul", "bist 100", "günün hisseleri", "borsa yorum", "shorts"],
         "category": "25",

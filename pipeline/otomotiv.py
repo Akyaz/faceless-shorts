@@ -17,7 +17,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 from . import borsa, render
-from .borsa import (GREEN, RED, MUTED, GOLD, CYAN, GRID, W, say, say_int, tr_num, _base, _font, _chip)
+from .borsa import (_credit, GREEN, RED, MUTED, GOLD, CYAN, GRID, W, say, say_int, tr_num, _base, _font, _chip)
 
 DATA = Path(__file__).with_name("otomotiv_veri")
 MAX_WORDS = 95
@@ -218,7 +218,7 @@ def metadata(d, music_credit, image_credit):
         "title": title[:100],
         "description": f"{title}\n\n{render.date_line()}\n{render.channel_line()}\n\n" + "\n".join(lines)
                        + f"\n\nVeri: Otomotiv Distribütörleri ve Mobilite Derneği (ODMD) bülteni.\nKaynaklar:\n{sources}\n"
-                       + (f"\nGörsel: {image_credit}\n" if image_credit else "")
+                       + (f"\n{_credit(image_credit)}\n" if image_credit else "")
                        + f"\n{music_credit}\n\n" + " ".join(f"#{x}" for x in tags + ["shorts"]),
         "tags": tags + ["otomobil satışları", "en çok satan otomobil", f"{d['ay_adi'].lower()} {year}", "shorts"],
         "category": "2",

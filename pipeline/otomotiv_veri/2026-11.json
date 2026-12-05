@@ -1,49 +1,280 @@
 {
-  "_not": "Kasım 2026 otomobil ve hafif ticari araç pazarı, ODMD 2 Aralık 2026 bülteni (haberlerden derlendi, 5 Aralık 2026). Her sayı 'kaynaklar'daki sayfalarda geçiyor.",
+  "_not": "Kasım 2026 otomobil ve hafif ticari araç pazarı, ODMD 2 Aralık 2026 bülteni (haberlerden derlendi, 5 Aralık 2026). Her sayı 'kaynaklar'daki sayfalarda geçiyor. İlk 10 model ve marka listeleri yalnızca otomobil satışlarıdır (hafif ticari hariç).",
   "ay": "2026-11",
   "ay_adi": "Kasım",
-  "toplam": {"adet": 94019, "degisim": -0.2930},
-  "otomobil": {"adet": 73905, "degisim": -0.2948},
-  "hafif_ticari": {"adet": 20114, "degisim": -0.2865},
+  "toplam": {
+    "adet": 94019,
+    "degisim": -0.293
+  },
+  "otomobil": {
+    "adet": 73905,
+    "degisim": -0.2948
+  },
+  "hafif_ticari": {
+    "adet": 20114,
+    "degisim": -0.2865
+  },
   "bes_yillik_ort_fark": -0.081,
-  "yilbasindan": {"adet": 977818, "degisim": -0.1691, "onceki_yil": 1176780, "otomobil": 766821, "hafif_ticari": 210997},
+  "yilbasindan": {
+    "adet": 977818,
+    "degisim": -0.1691,
+    "onceki_yil": 1176780,
+    "otomobil": 766821,
+    "hafif_ticari": 210997
+  },
   "son_aylar": [
-    {"ay": "Ağustos", "adet": 81031, "degisim": -0.2028},
-    {"ay": "Eylül", "adet": 83469, "degisim": -0.2433},
-    {"ay": "Ekim", "adet": 80334, "degisim": -0.3084},
-    {"ay": "Kasım", "adet": 94019, "degisim": -0.2930}
-  ],
-  "modeller": [
-    {"ad": "Togg T10X", "soz": "Togg Te on iks", "adet": 4265},
-    {"ad": "Volkswagen Taigo", "soz": "Volkswagen Taigo", "adet": 3131},
-    {"ad": "Renault Megane Sedan", "soz": "Renault Megane Sedan", "adet": 2857},
-    {"ad": "Peugeot 2008", "soz": "Peugeot iki bin sekiz", "adet": 2799},
-    {"ad": "Volkswagen Tiguan", "soz": "Volkswagen Tiguan", "adet": 2736}
-  ],
-  "markalar": [
-    {"ad": "Renault", "adet": 10208},
-    {"ad": "Volkswagen", "adet": 8261},
-    {"ad": "Togg", "adet": 6802}
+    {
+      "ay": "Ağustos",
+      "adet": 81031,
+      "degisim": -0.2028
+    },
+    {
+      "ay": "Eylül",
+      "adet": 83469,
+      "degisim": -0.2433
+    },
+    {
+      "ay": "Ekim",
+      "adet": 80334,
+      "degisim": -0.3084
+    },
+    {
+      "ay": "Kasım",
+      "adet": 94019,
+      "degisim": -0.293
+    }
   ],
   "elektrikli_ay": 16332,
   "motor_yilbasindan": [
-    {"ad": "Benzinli", "pay": 0.404},
-    {"ad": "Hibrit", "pay": 0.335},
-    {"ad": "Elektrikli", "pay": 0.199},
-    {"ad": "Dizel", "pay": 0.047},
-    {"ad": "LPG", "pay": 0.016}
+    {
+      "ad": "Benzinli",
+      "pay": 0.404
+    },
+    {
+      "ad": "Hibrit",
+      "pay": 0.335
+    },
+    {
+      "ad": "Elektrikli",
+      "pay": 0.199
+    },
+    {
+      "ad": "Dizel",
+      "pay": 0.047
+    },
+    {
+      "ad": "LPG",
+      "pay": 0.016
+    }
   ],
   "ithal_pay_yilbasindan": 0.672,
   "suv_pay_yilbasindan": 0.668,
   "foto_konu": "Togg T10X",
   "kaynaklar": [
-    {"ad": "Log: Türkiye otomobil ve hafif ticari araç pazarında daralma devam ediyor", "url": "https://www.log.com.tr/turkiye-otomobil-ve-hafif-ticari-arac-pazarinda-daralma-devam-ediyor"},
-    {"ad": "Türkiye Görüş: Otomobil pazarı kasımda yüzde 29,3 daraldı", "url": "https://turkiyegorus.com/otomobil-pazari-kasim-daralma-odmd/"},
-    {"ad": "Otoaktüel: Otomobil ve HTA pazarı 11 ayda yüzde 16,91 daraldı", "url": "https://www.otoaktuel.com.tr/otomobil-ve-hta-pazari-11-ayda-yuzde-1691-daraldi"},
-    {"ad": "Milli Gazete: Kasımda en çok satan markalar ve modeller", "url": "https://www.milligazete.com.tr/kasimda-en-cok-satan-markalar-ve-modeller-aciklandi-aralik-ayi-en-ucuz-sifir-otomobil-fiyatlari-belli-oldu"},
-    {"ad": "Timeturk: Kasımda elektrikli otomobilde zirve yine Togg T10X", "url": "https://www.timeturk.com/kasimda-elektrikli-otomobilde-zirve-yine-togg-t10x-oldu"},
-    {"ad": "Alo Maliye: Ağustos 2026 pazarı", "url": "https://www.alomaliye.com/?p=190961"},
-    {"ad": "NTV: Sıfır araç satışları eylül ayında fren yaptı", "url": "https://www.ntv.com.tr/otomobil/sifir-arac-satislari-eylul-ayinda-fren-yapti-1748287"},
-    {"ad": "Alo Maliye: Ekim 2026 pazarı", "url": "https://www.alomaliye.com/2026/11/03/otomotiv-pazarinda-ekim-daralmasi-yuzde-30u-asti/"}
+    {
+      "ad": "Log: Türkiye otomobil ve hafif ticari araç pazarında daralma devam ediyor",
+      "url": "https://www.log.com.tr/turkiye-otomobil-ve-hafif-ticari-arac-pazarinda-daralma-devam-ediyor"
+    },
+    {
+      "ad": "Türkiye Görüş: Otomobil pazarı kasımda yüzde 29,3 daraldı",
+      "url": "https://turkiyegorus.com/otomobil-pazari-kasim-daralma-odmd/"
+    },
+    {
+      "ad": "Otoaktüel: Otomobil ve HTA pazarı 11 ayda yüzde 16,91 daraldı",
+      "url": "https://www.otoaktuel.com.tr/otomobil-ve-hta-pazari-11-ayda-yuzde-1691-daraldi"
+    },
+    {
+      "ad": "Timeturk: Kasımda elektrikli otomobilde zirve yine Togg T10X",
+      "url": "https://www.timeturk.com/kasimda-elektrikli-otomobilde-zirve-yine-togg-t10x-oldu"
+    },
+    {
+      "ad": "Alo Maliye: Ağustos 2026 pazarı",
+      "url": "https://www.alomaliye.com/?p=190961"
+    },
+    {
+      "ad": "NTV: Sıfır araç satışları eylül ayında fren yaptı",
+      "url": "https://www.ntv.com.tr/otomobil/sifir-arac-satislari-eylul-ayinda-fren-yapti-1748287"
+    },
+    {
+      "ad": "Alo Maliye: Ekim 2026 pazarı",
+      "url": "https://www.alomaliye.com/2026/11/03/otomotiv-pazarinda-ekim-daralmasi-yuzde-30u-asti/"
+    },
+    {
+      "ad": "İstanbul Ticaret Gazetesi: Kasım 2026'da en çok satılan 10 otomobil ve marka",
+      "url": "https://istanbulticaretgazetesi.com/kasim-2026da-en-cok-satilan-10-otomobil-aciklandi-togg-t10x-ve-t10f-listeye-damga-vurdu"
+    },
+    {
+      "ad": "Foreks: Kasım'da en çok satan otomobil Togg T10X oldu, zirvedeki marka yine Renault",
+      "url": "https://www.foreks.com/haber/detay/6b0fd539481226210e9bdec2/PICNEWS/tr/kasim-da-en-cok-satan-otomobil-togg-t10x-oldu-zirvedeki-marka-yine-renault-02-12-26/"
+    }
+  ],
+  "modeller_ay": [
+    {
+      "ad": "Togg T10X",
+      "adet": 4265,
+      "soz": "Togg Te on iks"
+    },
+    {
+      "ad": "Volkswagen Taigo",
+      "adet": 3131
+    },
+    {
+      "ad": "Renault Megane",
+      "adet": 2857
+    },
+    {
+      "ad": "Peugeot 2008",
+      "adet": 2799
+    },
+    {
+      "ad": "Volkswagen Tiguan",
+      "adet": 2736
+    },
+    {
+      "ad": "Togg T10F",
+      "adet": 2537
+    },
+    {
+      "ad": "Renault Duster",
+      "adet": 2528
+    },
+    {
+      "ad": "Renault Boreal",
+      "adet": 2326
+    },
+    {
+      "ad": "Nissan Qashqai",
+      "adet": 2300
+    },
+    {
+      "ad": "Renault Clio",
+      "adet": 2248
+    }
+  ],
+  "modeller_yil": [
+    {
+      "ad": "Renault Clio",
+      "adet": 38092
+    },
+    {
+      "ad": "Togg T10X",
+      "adet": 30344
+    },
+    {
+      "ad": "Fiat Egea",
+      "adet": 27994
+    },
+    {
+      "ad": "Renault Megane",
+      "adet": 27993
+    },
+    {
+      "ad": "Toyota Corolla",
+      "adet": 27941
+    },
+    {
+      "ad": "Renault Duster",
+      "adet": 24551
+    },
+    {
+      "ad": "Volkswagen Taigo",
+      "adet": 21638
+    },
+    {
+      "ad": "Hyundai i20",
+      "adet": 20948
+    },
+    {
+      "ad": "Togg T10F",
+      "adet": 20645
+    },
+    {
+      "ad": "Toyota C-HR",
+      "adet": 20632
+    }
+  ],
+  "markalar_ay": [
+    {
+      "ad": "Renault",
+      "adet": 10208
+    },
+    {
+      "ad": "Volkswagen",
+      "adet": 8261
+    },
+    {
+      "ad": "Togg",
+      "adet": 6802
+    },
+    {
+      "ad": "Hyundai",
+      "adet": 5798
+    },
+    {
+      "ad": "Skoda",
+      "adet": 4450
+    },
+    {
+      "ad": "Peugeot",
+      "adet": 3929
+    },
+    {
+      "ad": "Toyota",
+      "adet": 3559
+    },
+    {
+      "ad": "Mercedes-Benz",
+      "adet": 2810
+    },
+    {
+      "ad": "BMW",
+      "adet": 2577
+    },
+    {
+      "ad": "Nissan",
+      "adet": 2553
+    }
+  ],
+  "markalar_yil": [
+    {
+      "ad": "Renault",
+      "adet": 115625
+    },
+    {
+      "ad": "Volkswagen",
+      "adet": 67015
+    },
+    {
+      "ad": "Hyundai",
+      "adet": 57984
+    },
+    {
+      "ad": "Toyota",
+      "adet": 55115
+    },
+    {
+      "ad": "Togg",
+      "adet": 50989
+    },
+    {
+      "ad": "Peugeot",
+      "adet": 40326
+    },
+    {
+      "ad": "Skoda",
+      "adet": 37064
+    },
+    {
+      "ad": "Fiat",
+      "adet": 31394
+    },
+    {
+      "ad": "Citroen",
+      "adet": 26611
+    },
+    {
+      "ad": "Mercedes-Benz",
+      "adet": 26523
+    }
   ]
 }

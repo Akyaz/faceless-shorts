@@ -20,7 +20,8 @@ from . import borsa, render
 from .borsa import (_credit, GREEN, RED, MUTED, GOLD, CYAN, GRID, W, say, say_int, tr_num, _base, _font, _chip)
 
 DATA = Path(__file__).with_name("otomotiv_veri")
-MAX_WORDS = 95
+# İlk 10 model ve marka kartları eklenince 115 (kanal sahibinin isteği, 5 Aralık 2026)
+MAX_WORDS = 115
 MOTOR_COLORS = [(255, 160, 40), (0, 200, 230), (0, 200, 110), (170, 185, 205), (200, 120, 255)]
 
 
@@ -41,16 +42,20 @@ def _change_word(x, up="arttı", down="düştü"):
 # ---------- metin ----------
 def script(d):
     ay, t, y = d["ay_adi"], d["toplam"], d["yilbasindan"]
-    m = d["modeller"]
+    m, my, b = d["modeller_ay"], d["modeller_yil"], d["markalar_ay"]
+    months = say_int(int(d["ay"][5:]))
+    name = lambda x: x.get("soz", x["ad"])  # noqa: E731
     p1 = (f"Sıfır araç satışları {ay}da yüzde {say(abs(t['degisim']) * 100)} {_change_word(t['degisim'])}. "
           f"Otomobil ve hafif ticari araçta toplam {say_int(t['adet'])} araç satıldı.")
-    p2 = (f"Yılbaşından bu yana satışlar {say_int(y['adet'])} adet. Bu, geçen yılın aynı dönemine göre yüzde "
+    p2 = (f"Yılbaşından bu yana satışlar {say_int(y['adet'])} adet, geçen yıla göre yüzde "
           f"{say(abs(y['degisim']) * 100)} {'fazla' if y['degisim'] >= 0 else 'eksik'}.")
-    p3 = (f"{ay}ın en çok satan otomobili {say_int(m[0]['adet'])} adetle {m[0]['soz']}. "
-          f"{m[1]['soz']} ve {m[2]['soz']} onu izledi.")
-    p4 = (f"{ay}da {say_int(d['elektrikli_ay'])} elektrikli otomobil satıldı. "
-          f"Yılın ilk {say_int(int(d['ay'][5:]))} ayında satılan her üç araçtan ikisi ithal.")
-    return [p1, p2, p3, p4]
+    p3 = (f"{ay}ın en çok satan otomobili {say_int(m[0]['adet'])} adetle {name(m[0])}. "
+          f"Yılın ilk {months} ayında ise zirvede {say_int(my[0]['adet'])} adetle {name(my[0])} var.")
+    p4 = (f"Markalarda {ay} lideri {say_int(b[0]['adet'])} adetle {b[0]['ad']}. "
+          f"{b[1]['ad']} ve {b[2]['ad']} onu izledi.")
+    p5 = (f"{ay}da {say_int(d['elektrikli_ay'])} elektrikli otomobil satıldı. "
+          f"Yılın ilk {months} ayında satılan her üç araçtan ikisi ithal.")
+    return [p1, p2, p3, p4, p5]
 
 
 # ---------- kartlar ----------
@@ -113,32 +118,51 @@ def draw_trend(d, out):
     img.save(out)
 
 
+def _top10(dr, rows, x0, x1, top, step, title):
+    """Bir ilk 10 sütunu: başlık, sıra, ad, adet; birinci altın renkte."""
+    dr.text(((x0 + x1) / 2, top - 40), title, font=_font(34), fill=GOLD, anchor="mm")
+    for i, r in enumerate(rows[:10]):
+        y = top + 20 + i * step
+        if i % 2 == 0:
+            dr.rounded_rectangle([x0, y - step / 2 + 4, x1, y + step / 2 - 4], radius=12, fill=(20, 38, 68))
+        color = GOLD if i == 0 else "white"
+        dr.text((x0 + 12, y), str(i + 1), font=_font(26, False), fill=MUTED, anchor="lm")
+        num = tr_num(r["adet"], 0)
+        # Ad, sayıya çarpmayacak kadar küçülür: "Volkswagen Taigo21.638" çakışması (5 Aralık 2026)
+        room = (x1 - 12 - dr.textlength(num, font=_font(30))) - (x0 + 62) - 16
+        name, f = r["ad"], _font(30)
+        while dr.textlength(name, font=f) > room and f.size > 20:
+            f = _font(f.size - 1)
+        dr.text((x0 + 62, y), name, font=f, fill=color, anchor="lm")
+        dr.text((x1 - 12, y), num, font=_font(30), fill=color, anchor="rm")
+
+
 def draw_models(d, out, photo=None):
-    img, dr = _base("OTOMOTİV PAZARI", "En Çok Satanlar", _sub(d).split(" · ")[0])
-    top = 540
+    """İlk 10 model: ay ve yılbaşından bu yana yan yana; üstte ayın birincisinin fotoğrafı (varsa)."""
+    year = d["ay"][:4]
+    img, dr = _base("OTOMOTİV PAZARI", "İlk 10 Model", f"{d['ay_adi']} {year} · otomobil")
+    top = 530
     if photo:
-        band = render._photo(photo, size=(W - 160, 360), dim=0.05)
+        band = render._photo(photo, size=(W - 160, 300), dim=0.05)
         mask = Image.new("L", band.size, 0)
         ImageDraw.Draw(mask).rounded_rectangle([0, 0, *band.size], radius=36, fill=255)
         img.paste(band, (80, top), mask)
         dr = ImageDraw.Draw(img)
-        top += 400
-    else:
-        top += 20
-    step = 104 if photo else 130
-    for i, mdl in enumerate(d["modeller"][:5]):
-        y = top + i * step
-        first = i == 0
-        dr.rounded_rectangle([80, y - step / 2 + 8, W - 80, y + step / 2 - 8], radius=22,
-                             fill=(30, 52, 92) if first else (20, 38, 68), outline=GOLD if first else None,
-                             width=3 if first else 0)
-        dr.text((120, y), str(i + 1), font=_font(44), fill=GOLD if first else MUTED, anchor="lm")
-        dr.text((190, y), mdl["ad"], font=_font(44 if first else 40), fill="white", anchor="lm")
-        dr.text((W - 120, y), f"{tr_num(mdl['adet'], 0)}", font=_font(42), fill=GOLD if first else "white", anchor="rm")
-    y = top + 5 * step + 20
-    brands = "  ·  ".join(f"{b['ad']} {tr_num(b['adet'], 0)}" for b in d["markalar"])
-    dr.text((W / 2, y), "Markalar (otomobil)", font=_font(32, False), fill=MUTED, anchor="mm")
-    dr.text((W / 2, y + 50), brands, font=_font(36), fill="white", anchor="mm")
+        dr.text((110, top + 260), d["modeller_ay"][0]["ad"], font=_font(40), fill="white", anchor="lm",
+                stroke_width=4, stroke_fill="black")
+        top += 360
+    step = 62 if photo else 80
+    _top10(dr, d["modeller_ay"], 60, W / 2 - 10, top + 40, step, d["ay_adi"])
+    _top10(dr, d["modeller_yil"], W / 2 + 10, W - 60, top + 40, step, f"Ocak–{d['ay_adi']}")
+    img.save(out)
+
+
+def draw_brands(d, out):
+    year = d["ay"][:4]
+    img, dr = _base("OTOMOTİV PAZARI", "İlk 10 Marka", f"{d['ay_adi']} {year} · otomobil")
+    _top10(dr, d["markalar_ay"], 60, W / 2 - 10, 600, 84, d["ay_adi"])
+    _top10(dr, d["markalar_yil"], W / 2 + 10, W - 60, 600, 84, f"Ocak–{d['ay_adi']}")
+    dr.text((W / 2, 1520), "Kaynak: ODMD", font=_font(30, False), fill=MUTED, anchor="mm")
     img.save(out)
 
 
@@ -195,7 +219,7 @@ def model_photo(d, work):
 
 
 def metadata(d, music_credit, image_credit):
-    t, y, m = d["toplam"], d["yilbasindan"], d["modeller"]
+    t, y, m = d["toplam"], d["yilbasindan"], d["modeller_ay"]
     year = d["ay"][:4]
     move = f"%{tr_num(abs(t['degisim']) * 100, 1)} {'Arttı' if t['degisim'] >= 0 else 'Düştü'}"
     title = f"{d['ay_adi']}da Sıfır Araç Satışları {move}: En Çok Satan {m[0]['ad']} | {d['ay_adi']} {year}"
@@ -205,8 +229,17 @@ def metadata(d, music_credit, image_credit):
         f"Hafif ticari: {tr_num(d['hafif_ticari']['adet'], 0)} ({pct1(d['hafif_ticari']['degisim'])})",
         f"Ocak–{d['ay_adi']}: {tr_num(y['adet'], 0)} adet ({pct1(y['degisim'])})",
         "",
-        f"{d['ay_adi']}ın en çok satan otomobilleri:",
+        f"{d['ay_adi']}ın en çok satan 10 otomobili:",
         *[f"{i + 1}. {x['ad']}: {tr_num(x['adet'], 0)}" for i, x in enumerate(m)],
+        "",
+        f"Ocak–{d['ay_adi']} en çok satan 10 otomobil:",
+        *[f"{i + 1}. {x['ad']}: {tr_num(x['adet'], 0)}" for i, x in enumerate(d["modeller_yil"])],
+        "",
+        f"{d['ay_adi']}da en çok otomobil satan 10 marka:",
+        *[f"{i + 1}. {x['ad']}: {tr_num(x['adet'], 0)}" for i, x in enumerate(d["markalar_ay"])],
+        "",
+        f"Ocak–{d['ay_adi']} en çok otomobil satan 10 marka:",
+        *[f"{i + 1}. {x['ad']}: {tr_num(x['adet'], 0)}" for i, x in enumerate(d["markalar_yil"])],
         "",
         "Motor türü (Ocak–" + d["ay_adi"] + ", otomobil): "
         + ", ".join(f"{p['ad']} %{tr_num(p['pay'] * 100, 1)}" for p in d["motor_yilbasindan"]),
@@ -247,11 +280,12 @@ def main():
     print(f"Kelime: {len(' '.join(paragraphs).split())}")
     photo, credit = (None, None) if args.offline else model_photo(d, work)
     print(f"Model fotoğrafı: {credit or 'yok, yalnızca kart'}")
-    cards = [work / f"card{i}.png" for i in range(4)]
+    cards = [work / f"card{i}.png" for i in range(5)]
     draw_total(d, cards[0])
     draw_trend(d, cards[1])
     draw_models(d, cards[2], photo)
-    draw_mix(d, cards[3])
+    draw_brands(d, cards[3])
+    draw_mix(d, cards[4])
     music_credit = borsa._assemble(args, cards, paragraphs, work, out,
                                    "umutlu" if d["toplam"]["degisim"] >= 0 else "notr")
     meta = metadata(d, music_credit, credit)

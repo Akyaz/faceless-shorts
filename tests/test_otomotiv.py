@@ -12,11 +12,15 @@ class Data(unittest.TestCase):
         self.assertEqual(d["son_aylar"][-1]["adet"], d["toplam"]["adet"])
         self.assertAlmostEqual(sum(p["pay"] for p in d["motor_yilbasindan"]), 1.0, places=2)
         self.assertTrue(d["kaynaklar"])
+        for key in ("modeller_ay", "modeller_yil", "markalar_ay", "markalar_yil"):
+            adet = [x["adet"] for x in d[key]]
+            self.assertEqual(len(adet), 10)
+            self.assertEqual(adet, sorted(adet, reverse=True), key)
 
     def test_script_rules(self):
         d = otomotiv.load()
         ps = otomotiv.script(d)
-        self.assertEqual(len(ps), 4)
+        self.assertEqual(len(ps), 5)
         self.assertEqual(borsa.text_problems(ps, limit=otomotiv.MAX_WORDS), [])
         self.assertTrue(ps[0].startswith("Sıfır araç satışları Kasımda yüzde yirmi dokuz virgül üç düştü."))
 

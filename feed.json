@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-12T21:43:35Z",
-  "run": "43291738268",
-  "event": "workflow_dispatch",
-  "mode": "sports",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43291738268",
-  "videos": [
-   {
-    "title": "Milli Takım'dan Mağlubiyet ve Melissa Vargas'ın Kararı",
-    "url": "https://youtu.be/b0jVOO0ZqYw",
-    "instagram": "https://www.instagram.com/reel/DfqDFKfFMhF/"
-   }
-  ]
- },
- {
   "time": "2026-11-12T22:08:29Z",
   "run": "43296180815",
   "event": "workflow_dispatch",
@@ -4315,6 +4300,21 @@
   "mode": "otomotiv",
   "status": "success",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47528062809",
+  "videos": [
+   {
+    "title": "Kasımda Sıfır Araç Satışları %29,3 Düştü: En Çok Satan Togg T10X | Kasım 2026",
+    "url": null,
+    "instagram": null
+   }
+  ]
+ },
+ {
+  "time": "2026-12-05T14:15:19Z",
+  "run": "47529320620",
+  "event": "workflow_dispatch",
+  "mode": "otomotiv",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47529320620",
   "videos": [
    {
     "title": "Kasımda Sıfır Araç Satışları %29,3 Düştü: En Çok Satan Togg T10X | Kasım 2026",

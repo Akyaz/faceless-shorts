@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-12T12:57:51Z",
-  "run": "43203421394",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43203421394",
-  "videos": [
-   {
-    "title": "Hezârfen Ahmed Çelebi Uçtu mu? | Galata Kulesi Efsanesi",
-    "url": "https://youtu.be/qgEUgib6M_A",
-    "instagram": "https://www.instagram.com/reel/DfpG3j6iBM4/"
-   }
-  ],
-  "slot": "12:00"
- },
- {
   "time": "2026-11-12T13:00:12Z",
   "run": "43203445874",
   "event": "workflow_dispatch",
@@ -4322,5 +4306,21 @@
    }
   ],
   "slot": "12:00"
+ },
+ {
+  "time": "2026-12-05T08:48:04Z",
+  "run": "47498669012",
+  "event": "workflow_dispatch",
+  "mode": "platform",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47498669012",
+  "videos": [
+   {
+    "title": "Sonra Gözler Görür'ün Fragmanı Yayınlandı: 17 Aralık'ta Netflix'te",
+    "url": "https://youtu.be/KFjc-8Nmvus",
+    "instagram": "https://www.instagram.com/reel/Dgj4nu8BN-K/"
+   }
+  ],
+  "slot": "10:00"
  }
 ]

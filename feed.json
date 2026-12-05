@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-12T23:14:54Z",
-  "run": "43307405104",
-  "event": "schedule",
-  "mode": "culture",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43307405104",
-  "videos": [
-   {
-    "title": "Deniz Seki Doyamadım Şarkısının Hikayesini Açıkladı",
-    "url": "https://youtu.be/FCspq5O2RGY",
-    "instagram": "https://www.instagram.com/reel/DfqNjDfjQGF/"
-   }
-  ],
-  "slot": "17:00"
- },
- {
   "time": "2026-11-12T23:28:49Z",
   "run": "43326157571",
   "event": "schedule",
@@ -4323,5 +4307,21 @@
    }
   ],
   "slot": "17:00"
+ },
+ {
+  "time": "2026-12-05T22:32:32Z",
+  "run": "47577143445",
+  "event": "schedule",
+  "mode": "sportstory",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47577143445",
+  "videos": [
+   {
+    "title": "Emre Belözoğlu Cezalı: Trabzonspor Maçında Fenerbahçe'nin Başında Yok",
+    "url": "https://youtu.be/cTOIH3BoACY",
+    "instagram": "https://www.instagram.com/reel/DglW99HMe1x/"
+   }
+  ],
+  "slot": "19:00"
  }
 ]

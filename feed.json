@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-13T00:05:59Z",
-  "run": "43315048423",
-  "event": "schedule",
-  "mode": "sportstory",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43315048423",
-  "videos": [
-   {
-    "title": "Fernando Muslera'dan yeşil sahalara veda kararı",
-    "url": "https://youtu.be/HGeHCdUVw0U",
-    "instagram": "https://www.instagram.com/reel/DfqTYDTDtM4/"
-   }
-  ],
-  "slot": "19:00"
- },
- {
   "time": "2026-11-13T00:55:42Z",
   "run": "43323023109",
   "event": "schedule",
@@ -4323,5 +4307,21 @@
   ],
   "slot": "20:00",
   "script": "scripts/longform/tr-kapalicarsi.json"
+ },
+ {
+  "time": "2026-12-05T23:26:01Z",
+  "run": "47581693539",
+  "event": "schedule",
+  "mode": "debate",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47581693539",
+  "videos": [
+   {
+    "title": "Mert Müldür Fenerbahçe'den Galatasaray'a Gitmeli mi?",
+    "url": "https://youtu.be/Rf7pg6QIoQw",
+    "instagram": "https://www.instagram.com/reel/DgldF3XBIiL/"
+   }
+  ],
+  "slot": "20:30"
  }
 ]

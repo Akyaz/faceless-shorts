@@ -77,6 +77,10 @@ class Speech(unittest.TestCase):
         mk = {"USDTRY=X": {"value": 42.51, "change": 0.001, "day": day, "source": "TCMB"}}
         self.assertIn("Merkez Bankası'nın dolar kuru kırk iki virgül elli bir lira", " ".join(bs.script(day, [], [], mk)))
 
+    def test_flat_move(self):
+        self.assertEqual(bs._move("Nasdaq", 0.0004), "Nasdaq yatay")
+        self.assertEqual(bs._move("Nasdaq", -0.004), "Nasdaq yüzde sıfır virgül dört geriledi")
+
     def test_slot(self):
         self.assertEqual(slots.SLOTS["20 6 * * 1-5"], ("09:20", "borsasabah"))
 

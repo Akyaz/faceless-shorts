@@ -164,6 +164,17 @@ def last_session(q, day):
             "bars": {"c": b["c"][:i + 1], "t": b["t"][:i + 1]}}
 
 
+def _flat(change):
+    """Tek ondalığa yuvarlanınca sıfır: 3 Aralık videosu "yüzde sıfır geriledi" dedi (5 Aralık 2026)."""
+    return round(abs(change) * 100, 1) == 0
+
+
+def _move(name, change):
+    if _flat(change):
+        return f"{name} yatay"
+    return f"{name} yüzde {say(abs(change) * 100)} {'yükseldi' if change >= 0 else 'geriledi'}"
+
+
 def _dir(change, up="yükselişle", down="düşüşle"):
     return up if change >= 0 else down
 
@@ -194,11 +205,12 @@ def script(day, today, ahead, mk):
 
     us = [(name, mk[s]) for s, _, name, _ in US if s in mk]
     if us:
-        p = "ABD'de " + ", ".join(f"{n} yüzde {say(abs(q['change']) * 100)} {_dir(q['change'], 'yükseldi', 'geriledi')}"
+        p = "ABD'de " + ", ".join(_move(n, q["change"])
                                   for n, q in us) + "."
         if FUTURES[0] in mk:
             q = mk[FUTURES[0]]
-            p += f" Vadeli kontratlar şu an yüzde {say(abs(q['change']) * 100)} {'artıda' if q['change'] >= 0 else 'ekside'}."
+            p += (" Vadeli kontratlar şu an yatay." if _flat(q["change"]) else
+                  f" Vadeli kontratlar şu an yüzde {say(abs(q['change']) * 100)} {'artıda' if q['change'] >= 0 else 'ekside'}.")
         paragraphs.append(p)
 
     parts = []

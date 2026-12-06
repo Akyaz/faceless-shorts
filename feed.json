@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-13T15:15:24Z",
-  "run": "43273211544",
-  "event": "workflow_dispatch",
-  "mode": "culture",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43450721719",
-  "videos": [
-   {
-    "title": "11 Kasım Reyting Sonuçları: Sevdan Bir Ateş Üç Kategoride Zirvede",
-    "url": "https://youtu.be/gWbdm6tQb-c",
-    "instagram": null
-   }
-  ]
- },
- {
   "time": "2026-11-13T18:52:01Z",
   "run": "43465853368",
   "event": "workflow_dispatch",
@@ -4325,5 +4310,21 @@
    }
   ],
   "slot": "pazar 09:00"
+ },
+ {
+  "time": "2026-12-06T21:40:31Z",
+  "run": "47704437102",
+  "event": "schedule",
+  "mode": "culture",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47704437102",
+  "videos": [
+   {
+    "title": "TRT'nin Yeni Dizisi Güneşli Günler'den İlk Fragman Yayınlandı",
+    "url": "https://youtu.be/ELfvqpIi18Q",
+    "instagram": "https://www.instagram.com/reel/Dgn1zodhDeJ/"
+   }
+  ],
+  "slot": "17:00"
  }
 ]

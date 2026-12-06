@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-13T21:55:56Z",
-  "run": "43512750454",
-  "event": "schedule",
-  "mode": "sportstory",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43512750454",
-  "videos": [
-   {
-    "title": "Exxen Avrupa Kupalarının Yayın Haklarını 328 Milyon Euroya Aldı",
-    "url": "https://youtu.be/3pFqaO-MFpI",
-    "instagram": "https://www.instagram.com/reel/DfspSwMCh-T/"
-   }
-  ],
-  "slot": "19:00"
- },
- {
   "time": "2026-11-13T22:48:37Z",
   "run": "43521497155",
   "event": "schedule",
@@ -4335,5 +4319,21 @@
   ],
   "slot": "20:00",
   "script": "scripts/longform/en-fall-of-constantinople.json"
+ },
+ {
+  "time": "2026-12-06T23:39:34Z",
+  "run": "47716260995",
+  "event": "schedule",
+  "mode": "debate",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47716260995",
+  "videos": [
+   {
+    "title": "Yapay Zeka Şifreleme Araştırmalarına Kısıtlama Geliyor mu?",
+    "url": "https://youtu.be/MCRihHA7rDs",
+    "instagram": "https://www.instagram.com/reel/DgoDbreuGJl/"
+   }
+  ],
+  "slot": "20:30"
  }
 ]

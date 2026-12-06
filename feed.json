@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-13T18:52:01Z",
-  "run": "43465853368",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43465853368",
-  "videos": [
-   {
-    "title": "Devrim Otomobili: 130 Günde Üretilen İlk Türk Arabası",
-    "url": "https://youtu.be/wGBL8amgWxc",
-    "instagram": "https://www.instagram.com/reel/DfsUOGIFJUc/"
-   }
-  ],
-  "slot": "15:00"
- },
- {
   "time": "2026-11-13T18:58:14Z",
   "run": "43467081997",
   "event": "workflow_dispatch",
@@ -4326,5 +4310,21 @@
    }
   ],
   "slot": "17:00"
+ },
+ {
+  "time": "2026-12-06T21:43:16Z",
+  "run": "47705164306",
+  "event": "workflow_dispatch",
+  "mode": "borsasabah",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47705164306",
+  "videos": [
+   {
+    "title": "Borsa Açılmadan: Küresel Piyasalar | Altın, Petrol, ABD Borsaları (7 Aralık)",
+    "url": "https://youtu.be/WXvkWk0BvAU",
+    "instagram": "https://www.instagram.com/reel/Dgn2HsxPjhc/"
+   }
+  ],
+  "slot": "09:20"
  }
 ]

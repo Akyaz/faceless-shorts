@@ -66,6 +66,25 @@ ADVICE = re.compile(r"\b(al|alın|alınır|alım fırsatı|sat|satın|satılır|
                     r"tavsiye ederiz|toplanmalı|yükselecek|düşecek|uçacak|patlayacak|kesin)\b", re.I)
 
 
+# ---------- Türkçe ekler ----------
+# Ay adlarının bulunma ve tamlayan ekleri: "Ekimda", "Aralıkın" gibi yanlışlar (6 Aralık 2026)
+MONTH_LOC = {"Ocak": "Ocakta", "Şubat": "Şubatta", "Mart": "Martta", "Nisan": "Nisanda", "Mayıs": "Mayısta",
+             "Haziran": "Haziranda", "Temmuz": "Temmuzda", "Ağustos": "Ağustosta", "Eylül": "Eylülde",
+             "Ekim": "Ekimde", "Kasım": "Kasımda", "Aralık": "Aralıkta"}
+MONTH_GEN = {"Ocak": "Ocağın", "Şubat": "Şubatın", "Mart": "Martın", "Nisan": "Nisanın", "Mayıs": "Mayısın",
+             "Haziran": "Haziranın", "Temmuz": "Temmuzun", "Ağustos": "Ağustosun", "Eylül": "Eylülün",
+             "Ekim": "Ekimin", "Kasım": "Kasımın", "Aralık": "Aralığın"}
+HARD = set("fstkçşhp")
+
+
+def locative(name):
+    """Özel isme bulunma eki: İstanbul'da, İzmir'de, Antalya'da, Hatay'da, Bitlis'te."""
+    vowels = [c for c in name.lower() if c in "aıoueiöü"]
+    back = not vowels or vowels[-1] in "aıou"
+    d = "t" if name[-1].lower() in HARD else "d"
+    return f"{name}'{d}{'a' if back else 'e'}"
+
+
 # ---------- sayılar ----------
 ONES = ["", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"]
 TENS = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"]

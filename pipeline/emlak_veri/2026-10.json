@@ -1,0 +1,37 @@
+{
+  "_not": "Ekim 2026 konut satış istatistikleri (TÜİK, Kasım 2026) ve TCMB konut fiyat endeksi; haberlerden derlendi (6 Aralık 2026). Her sayı 'kaynaklar'daki sayfalarda geçiyor. İl bazında satış sayıları tek kaynakta bulunduğu için alınmadı.",
+  "ay": "2026-10",
+  "ay_adi": "Ekim",
+  "toplam": {"adet": 131072, "degisim": -0.233, "onceki_yil": 170955},
+  "ilk_el": {"adet": 50105, "degisim": -0.131},
+  "ikinci_el": {"adet": 80967, "degisim": -0.285},
+  "ipotekli": {"adet": 23286, "degisim": -0.057, "pay": 0.178},
+  "yilbasindan": {"adet": 1223991, "degisim": -0.092, "onceki_yil": 1348080},
+  "fiyat": {"yillik": 0.211, "reel": -0.066, "aylik": 0.007, "kaynak": "TCMB Konut Fiyat Endeksi"},
+  "sehir_fiyat": [
+    {"ad": "İstanbul", "yillik": 0.248},
+    {"ad": "Ankara", "yillik": 0.227},
+    {"ad": "İzmir", "yillik": 0.179}
+  ],
+  "kira": {"yillik": 0.245, "reel": -0.041, "kaynak": "TCMB Yeni Kiracı Kira Endeksi"},
+  "yabanci": {"adet": 2259, "degisim": 0.009, "pay": 0.017, "yilbasindan": 17567, "yilbasindan_degisim": -0.036},
+  "yabanci_iller": [
+    {"ad": "İstanbul", "adet": 898},
+    {"ad": "Antalya", "adet": 752},
+    {"ad": "Mersin", "adet": 153},
+    {"ad": "Ankara", "adet": 95},
+    {"ad": "Yalova", "adet": 55}
+  ],
+  "uyruklar": [
+    {"ad": "Rusya", "soz": "Ruslar", "adet": 477},
+    {"ad": "İran", "soz": "İranlılar", "adet": 193},
+    {"ad": "Irak", "soz": "Iraklılar", "adet": 159}
+  ],
+  "kaynaklar": [
+    {"ad": "Yeni Bakış: Ev satışlarında büyük fren, ikinci el piyasası daraldı", "url": "https://www.yenibakishaber.com/ev-satislarinda-buyuk-fren-ikinci-el-piyasasi-daraldi"},
+    {"ad": "Politikam: Ekim ayında Türkiye genelinde 131 bin 72 konut satıldı", "url": "https://www.politikam.com/ev-alacaklarin-gundemindeki-konut-satis-rakamlari-aciklandi-ekim-ayinda-turkiye-genelinde-131-bin-72-konut-satildi"},
+    {"ad": "Politikam: TÜİK Ekim 2026 konut satışları yüzde 23,3 düştü", "url": "https://www.politikam.com/tuik-ekim-2026-konut-satislari-yuzde-23-3-dustu"},
+    {"ad": "Emlak Haber Ajansı: Yabancıya konut satışı ekimde arttı", "url": "https://www.emlakhaberajansi.com/yabanciya-konut-satisi-ekimde-artti-ruslar-yine-zirvede.html"},
+    {"ad": "Haberler.com (DHA): Yabancılara ekimde satılan konutların 4'te 3'ü İstanbul ve Antalya'da", "url": "https://www.haberler.com/ekonomi/yabancilara-ekimde-satilan-2-bin-259-konutun-4-te-20434743-haberi/"}
+  ]
+}

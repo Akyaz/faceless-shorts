@@ -17,7 +17,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 from . import borsa, render
-from .borsa import (_credit, GREEN, RED, MUTED, GOLD, CYAN, GRID, W, say, say_int, tr_num, _base, _font, _chip)
+from .borsa import (MONTH_LOC, MONTH_GEN, _credit, GREEN, RED, MUTED, GOLD, CYAN, GRID, W, say, say_int, tr_num, _base, _font, _chip)
 
 DATA = Path(__file__).with_name("otomotiv_veri")
 # İlk 10 model ve marka kartları eklenince 115 (kanal sahibinin isteği, 5 Aralık 2026)
@@ -45,15 +45,15 @@ def script(d):
     m, my, b = d["modeller_ay"], d["modeller_yil"], d["markalar_ay"]
     months = say_int(int(d["ay"][5:]))
     name = lambda x: x.get("soz", x["ad"])  # noqa: E731
-    p1 = (f"Sıfır araç satışları {ay}da yüzde {say(abs(t['degisim']) * 100)} {_change_word(t['degisim'])}. "
+    p1 = (f"Sıfır araç satışları {MONTH_LOC[ay]} yüzde {say(abs(t['degisim']) * 100)} {_change_word(t['degisim'])}. "
           f"Otomobil ve hafif ticari araçta toplam {say_int(t['adet'])} araç satıldı.")
     p2 = (f"Yılbaşından bu yana satışlar {say_int(y['adet'])} adet, geçen yıla göre yüzde "
           f"{say(abs(y['degisim']) * 100)} {'fazla' if y['degisim'] >= 0 else 'eksik'}.")
-    p3 = (f"{ay}ın en çok satan otomobili {say_int(m[0]['adet'])} adetle {name(m[0])}. "
+    p3 = (f"{MONTH_GEN[ay]} en çok satan otomobili {say_int(m[0]['adet'])} adetle {name(m[0])}. "
           f"Yılın ilk {months} ayında ise zirvede {say_int(my[0]['adet'])} adetle {name(my[0])} var.")
     p4 = (f"Markalarda {ay} lideri {say_int(b[0]['adet'])} adetle {b[0]['ad']}. "
           f"{b[1]['ad']} ve {b[2]['ad']} onu izledi.")
-    p5 = (f"{ay}da {say_int(d['elektrikli_ay'])} elektrikli otomobil satıldı. "
+    p5 = (f"{MONTH_LOC[ay]} {say_int(d['elektrikli_ay'])} elektrikli otomobil satıldı. "
           f"Yılın ilk {months} ayında satılan her üç araçtan ikisi ithal.")
     return [p1, p2, p3, p4, p5]
 
@@ -192,7 +192,7 @@ def draw_mix(d, out):
         dr.rounded_rectangle([90, y + 40, W - 90, y + 90], radius=14, fill=(20, 38, 68))
         dr.rounded_rectangle([90, y + 40, 90 + (W - 180) * share, y + 90], radius=14, fill=color)
         y += 170
-    dr.text((W / 2, y + 30), f"{d['ay_adi']}da {tr_num(d['elektrikli_ay'], 0)} elektrikli otomobil satıldı",
+    dr.text((W / 2, y + 30), f"{MONTH_LOC[d['ay_adi']]} {tr_num(d['elektrikli_ay'], 0)} elektrikli otomobil satıldı",
             font=_font(38), fill="white", anchor="mm")
     dr.text((W / 2, y + 100), "Kaynak: ODMD", font=_font(30, False), fill=MUTED, anchor="mm")
     img.save(out)
@@ -222,20 +222,20 @@ def metadata(d, music_credit, image_credit):
     t, y, m = d["toplam"], d["yilbasindan"], d["modeller_ay"]
     year = d["ay"][:4]
     move = f"%{tr_num(abs(t['degisim']) * 100, 1)} {'Arttı' if t['degisim'] >= 0 else 'Düştü'}"
-    title = f"{d['ay_adi']}da Sıfır Araç Satışları {move}: En Çok Satan {m[0]['ad']} | {d['ay_adi']} {year}"
+    title = f"{MONTH_LOC[d['ay_adi']]} Sıfır Araç Satışları {move}: En Çok Satan {m[0]['ad']} | {d['ay_adi']} {year}"
     lines = [
         f"Toplam: {tr_num(t['adet'], 0)} adet ({pct1(t['degisim'])})",
         f"Otomobil: {tr_num(d['otomobil']['adet'], 0)} ({pct1(d['otomobil']['degisim'])})",
         f"Hafif ticari: {tr_num(d['hafif_ticari']['adet'], 0)} ({pct1(d['hafif_ticari']['degisim'])})",
         f"Ocak–{d['ay_adi']}: {tr_num(y['adet'], 0)} adet ({pct1(y['degisim'])})",
         "",
-        f"{d['ay_adi']}ın en çok satan 10 otomobili:",
+        f"{MONTH_GEN[d['ay_adi']]} en çok satan 10 otomobili:",
         *[f"{i + 1}. {x['ad']}: {tr_num(x['adet'], 0)}" for i, x in enumerate(m)],
         "",
         f"Ocak–{d['ay_adi']} en çok satan 10 otomobil:",
         *[f"{i + 1}. {x['ad']}: {tr_num(x['adet'], 0)}" for i, x in enumerate(d["modeller_yil"])],
         "",
-        f"{d['ay_adi']}da en çok otomobil satan 10 marka:",
+        f"{MONTH_LOC[d['ay_adi']]} en çok otomobil satan 10 marka:",
         *[f"{i + 1}. {x['ad']}: {tr_num(x['adet'], 0)}" for i, x in enumerate(d["markalar_ay"])],
         "",
         f"Ocak–{d['ay_adi']} en çok otomobil satan 10 marka:",

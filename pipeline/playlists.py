@@ -17,6 +17,8 @@ PLAYLISTS = {
     "Spor Haberleri": "Süper Lig, derbiler, transferler ve Avrupa'daki Türk takımları: günün spor haberi.",
     "Maç Programı": "Günün maçları ve sonuçları: Süper Lig ve Türk takımlarının Avrupa maçları, Türkiye saatiyle.",
     "Sen Ne Dersin?": "Gündemin tartışılan kararları: iki seçenek, senin tercihin.",
+    "Konut Piyasası": "Her ay Türkiye konut satışları, ev fiyatları, kira artışı ve yabancıya konut satışı. Veri: TÜİK, "
+                      "TCMB.",
     "Otomotiv Pazarı": "Her ay Türkiye sıfır otomobil ve hafif ticari araç satışları: en çok satan modeller, elektrikli "
                        "ve hibrit payları. Veri: ODMD.",
     "Borsa Özeti": "Hafta içi her gün Borsa İstanbul kapanışı: BIST 100, en çok yükselen ve düşen hisseler, teknik "

@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-13T15:15:16Z",
-  "run": "43273195890",
-  "event": "workflow_dispatch",
-  "mode": "sportstory",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43450698660",
-  "videos": [
-   {
-    "title": "Arda Güler 30 metreden harika gol attı, Sergen Yalçın hayran kaldı",
-    "url": "https://youtu.be/v8gDQOxXBFc",
-    "instagram": null
-   }
-  ]
- },
- {
   "time": "2026-11-13T15:15:18Z",
   "run": "43296165560",
   "event": "workflow_dispatch",
@@ -4323,5 +4308,21 @@
    }
   ],
   "slot": "pazar 08:00"
+ },
+ {
+  "time": "2026-12-06T13:11:45Z",
+  "run": "47652289013",
+  "event": "workflow_dispatch",
+  "mode": "horoscope2",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47652289013",
+  "videos": [
+   {
+    "title": "Aslan, Başak, Terazi, Akrep Haftalık Burç Yorumu (7-13 Aralık)",
+    "url": "https://youtu.be/y159KGZcvw0",
+    "instagram": "https://www.instagram.com/reel/Dgm7jCFB6z4/"
+   }
+  ],
+  "slot": "pazar 08:30"
  }
 ]

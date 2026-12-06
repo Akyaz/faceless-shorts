@@ -4309,16 +4309,16 @@
   "slot": "21:00"
  },
  {
-  "time": "2026-12-06T11:27:16Z",
+  "time": "2026-12-06T11:34:21Z",
   "run": "47643758447",
   "event": "workflow_dispatch",
   "mode": "emlak",
   "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47643758447",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47644499864",
   "videos": [
    {
     "title": "Ekimde Konut Satışları %23,3 Düştü: Fiyatlar, Kira, Yabancıya Satış | Ekim 2026",
-    "url": null,
+    "url": "https://youtu.be/oZadB0ue4nQ",
     "instagram": null
    }
   ]

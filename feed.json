@@ -1,14 +1,5 @@
 [
  {
-  "time": "2026-11-13T18:58:14Z",
-  "run": "43467081997",
-  "event": "workflow_dispatch",
-  "mode": "culture",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43467081997",
-  "videos": []
- },
- {
   "time": "2026-11-13T19:03:08Z",
   "run": "43467089733",
   "event": "workflow_dispatch",
@@ -4326,5 +4317,21 @@
    }
   ],
   "slot": "09:20"
+ },
+ {
+  "time": "2026-12-06T22:41:31Z",
+  "run": "47710374669",
+  "event": "schedule",
+  "mode": "sportstory",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47710374669",
+  "videos": [
+   {
+    "title": "Beşiktaş Samsunspor'u 6-2 Mağlup Etti: Fabio Miretti'den Hat-Trick",
+    "url": "https://youtu.be/pwz3F-2db38",
+    "instagram": "https://www.instagram.com/reel/Dgn8ySRJ40u/"
+   }
+  ],
+  "slot": "19:00"
  }
 ]

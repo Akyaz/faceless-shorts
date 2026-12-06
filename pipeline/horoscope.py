@@ -1,4 +1,4 @@
-"""Haftalık burç yorumu: pazartesi üç Shorts, her birinde dört burç (Koç-Yengeç, Aslan-Akrep, Yay-Balık).
+"""Haftalık burç yorumu: pazar sabahı gelecek hafta için üç Shorts, her birinde dört burç (Koç-Yengeç, Aslan-Akrep, Yay-Balık).
 
 Yorum yalnızca "Koç için yorum yaz" diye istenince her hafta aynı genel cümleler çıkıyor. Bu yüzden haftanın
 gökyüzü olayları (gezegenlerin burç değiştirdiği günler, dolunay ve yeniay, geri hareket, Ay'ın hangi gün hangi
@@ -45,8 +45,11 @@ PHASES = [("Yeniay", ephem.next_new_moon), ("İlk dördün", ephem.next_first_qu
 
 
 def week_start(now=None):
-    """Bu haftanın pazartesisi (Türkiye saatiyle)."""
+    """Yorumlanacak haftanın pazartesisi (Türkiye saatiyle). Pazar günü ertesi gün başlayan hafta: videolar
+    pazartesiden pazara alındı ve gelecek haftayı anlatıyor (6 Aralık 2026)."""
     today = (now or datetime.datetime.now(TURKEY)).astimezone(TURKEY).date()
+    if today.weekday() == 6:
+        return today + datetime.timedelta(days=1)
     return today - datetime.timedelta(days=today.weekday())
 
 
@@ -182,8 +185,8 @@ def plan(part, now=None):
             "label": "HAFTALIK BURÇ", "lang": "tr", "segments": segments, "sources": [source],
             "kind": "horoscope", "mood": "umutlu", "category": "24",
             "hashtags": ["burçyorumu", "haftalıkburç", "astroloji"], "pronounce": script._pronounce(out),
-            "texts": {"subscribe": "Her pazartesi haftalık burç yorumları bu kanalda. Kaçırmamak için abone ol. "
+            "texts": {"subscribe": "Her pazar haftalık burç yorumları bu kanalda. Kaçırmamak için abone ol. "
                                    "Burç yorumları eğlence amaçlıdır.",
                       "tags": ["burç yorumu", "haftalık burç yorumları", "astroloji", "shorts"]
                       + [s[0].lower() + " burcu" for s in signs]},
-            "promise": "Her pazartesi haftalık burç yorumu", "dated": False}
+            "promise": "Her pazar haftalık burç yorumu", "dated": False}

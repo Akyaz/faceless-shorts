@@ -65,7 +65,13 @@ class Schedule(unittest.TestCase):
         self.assertEqual(crons, set(slots.SLOTS))
 
     def test_horoscope_slot_time(self):
-        self.assertEqual(slots.slot_time("pazartesi 08:30", datetime.date(2026, 11, 9)).minute, 30)
+        self.assertEqual(slots.slot_time("pazar 08:30", datetime.date(2026, 11, 8)).minute, 30)
+        self.assertEqual(slots.SLOTS["50 4 * * 0"], ("pazar 08:00", "horoscope1"))
+
+    def test_sunday_gives_next_week(self):
+        # Pazar sabahı üretilen video ertesi pazartesi başlayan haftayı anlatır
+        sunday = MONDAY - datetime.timedelta(days=1)
+        self.assertEqual(horoscope.week_start(sunday), datetime.date(2026, 11, 9))
 
 
 if __name__ == "__main__":

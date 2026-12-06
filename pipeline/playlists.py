@@ -26,7 +26,7 @@ PLAYLISTS = {
     "Gündem": "Türkiye gündeminden günün haberi, kısa ve net.",
     "Günün Özeti": "Günün öne çıkan haberleri tek videoda.",
     "Bilim ve Teknoloji": "Bilim ve teknolojiden merak uyandıran gelişmeler.",
-    "Haftalık Burç Yorumları": "Her pazartesi haftanın gökyüzü olaylarıyla 12 burcun haftalık yorumu.",
+    "Haftalık Burç Yorumları": "Her pazar gelecek haftanın gökyüzü olaylarıyla 12 burcun haftalık yorumu.",
     "Haftanın Özeti": "Her pazar haftanın en önemli 10 haberi.",
     "Tarih Belgeselleri": "Tarihin dönüm noktaları, sohbet havasında anlatılan uzun belgeseller.",
     "World News": "One story from world news, explained in English.",

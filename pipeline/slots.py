@@ -44,12 +44,13 @@ SLOTS = {
     "20 6 * * 1-5": ("09:20", "borsasabah"), "45 6 * * 1-5": ("09:20", "borsasabah"),
     "50 8 * * *": ("12:00", "fact"), "15 9 * * *": ("12:00", "fact"),
     # 13:30: maç programı; Süper Lig maçı yoksa Türk takımlarının Avrupa maçları, o da yoksa video çıkmaz
-    # Maç programı pazartesi yok: o gün sabah üç burç videosu çıkıyor (günlük yükleme sınırı)
+    # Maç programı pazartesi yok (günlük yükleme sınırı; burç videoları 6 Aralık 2026'dan beri pazar günü)
     "20 10 * * 0,2-6": ("13:30", "matchday"), "45 10 * * 0,2-6": ("13:30", "matchday"),
-    # Haftalık burç: pazartesi 08:00 Koç-Yengeç, 08:30 Aslan-Akrep, 09:00 Yay-Balık
-    "50 4 * * 1": ("pazartesi 08:00", "horoscope1"), "15 5 * * 1": ("pazartesi 08:00", "horoscope1"),
-    "20 5 * * 1": ("pazartesi 08:30", "horoscope2"), "45 5 * * 1": ("pazartesi 08:30", "horoscope2"),
-    "50 5 * * 1": ("pazartesi 09:00", "horoscope3"), "15 6 * * 1": ("pazartesi 09:00", "horoscope3"),
+    # Haftalık burç: pazar 08:00 Koç-Yengeç, 08:30 Aslan-Akrep, 09:00 Yay-Balık; gelecek haftanın yorumu.
+    # Pazartesiden pazara alındı (kanal sahibinin isteği, 6 Aralık 2026)
+    "50 4 * * 0": ("pazar 08:00", "horoscope1"), "15 5 * * 0": ("pazar 08:00", "horoscope1"),
+    "20 5 * * 0": ("pazar 08:30", "horoscope2"), "45 5 * * 0": ("pazar 08:30", "horoscope2"),
+    "50 5 * * 0": ("pazar 09:00", "horoscope3"), "15 6 * * 0": ("pazar 09:00", "horoscope3"),
     "50 11 * * *": ("15:00", "fact"), "15 12 * * *": ("15:00", "fact"),
     # 17:00: magazin ve kültür-sanat (film, dizi, konser, tiyatro, ödül)
     "50 13 * * *": ("17:00", "culture"), "15 14 * * *": ("17:00", "culture"),

@@ -31,12 +31,12 @@ on:
     - cron: "20 10 * * 0,2-6"
     - cron: "45 10 * * 0,2-6"
     # Pazartesi 08:00, 08:30, 09:00: haftalık burç yorumu (Koç-Yengeç, Aslan-Akrep, Yay-Balık)
-    - cron: "50 4 * * 1"
-    - cron: "15 5 * * 1"
-    - cron: "20 5 * * 1"
-    - cron: "45 5 * * 1"
-    - cron: "50 5 * * 1"
-    - cron: "15 6 * * 1"
+    - cron: "50 4 * * 0"
+    - cron: "15 5 * * 0"
+    - cron: "20 5 * * 0"
+    - cron: "45 5 * * 0"
+    - cron: "50 5 * * 0"
+    - cron: "15 6 * * 0"
     # 13:00: yalnızca scripts/scheduled/ altında o güne video varsa (bayram tebriği gibi)
     - cron: "0 10 * * *"
     - cron: "25 10 * * *"

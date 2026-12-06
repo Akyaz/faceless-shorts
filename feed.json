@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-13T15:14:59Z",
-  "run": "43302541154",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43450648578",
-  "videos": [
-   {
-    "title": "Devrim: 130 Günde Üretilen İlk Türk Otomobilinin Hikayesi",
-    "url": "https://youtu.be/vCaiPWNBdLI",
-    "instagram": null
-   }
-  ]
- },
- {
   "time": "2026-11-13T15:15:16Z",
   "run": "43273195890",
   "event": "workflow_dispatch",
@@ -4322,5 +4307,21 @@
     "instagram": "https://www.instagram.com/reel/DgmxbohhVkf/"
    }
   ]
+ },
+ {
+  "time": "2026-12-06T13:05:23Z",
+  "run": "47652286391",
+  "event": "workflow_dispatch",
+  "mode": "horoscope1",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47652286391",
+  "videos": [
+   {
+    "title": "Koç, Boğa, İkizler, Yengeç Haftalık Burç Yorumu (7-13 Aralık)",
+    "url": "https://youtu.be/hEgjHd0wsTU",
+    "instagram": "https://www.instagram.com/reel/Dgm61P2to82/"
+   }
+  ],
+  "slot": "pazar 08:00"
  }
 ]

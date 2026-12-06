@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-13T15:15:18Z",
-  "run": "43296165560",
-  "event": "workflow_dispatch",
-  "mode": "sportstory",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43450675895",
-  "videos": [
-   {
-    "title": "Türkiye 1-2 Belçika: Sergen Yalçın Yenilgiyle Başladı",
-    "url": "https://youtu.be/ujRFYlDx2MQ",
-    "instagram": null
-   }
-  ]
- },
- {
   "time": "2026-11-13T15:15:24Z",
   "run": "43273211544",
   "event": "workflow_dispatch",
@@ -4324,5 +4309,21 @@
    }
   ],
   "slot": "pazar 08:30"
+ },
+ {
+  "time": "2026-12-06T13:17:16Z",
+  "run": "47652290995",
+  "event": "workflow_dispatch",
+  "mode": "horoscope3",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47652290995",
+  "videos": [
+   {
+    "title": "Yay, Oğlak, Kova, Balık Haftalık Burç Yorumu (7-13 Aralık)",
+    "url": "https://youtu.be/wWlith5kQxY",
+    "instagram": "https://www.instagram.com/reel/Dgm8MwDhoyj/"
+   }
+  ],
+  "slot": "pazar 09:00"
  }
 ]

@@ -1,21 +1,6 @@
 [
  {
   "time": "2026-11-13T15:14:59Z",
-  "run": "43302527014",
-  "event": "workflow_dispatch",
-  "mode": "platform",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43450637210",
-  "videos": [
-   {
-    "title": "Organize İşler: Karun Hazinesi Netflix Türkiye Top 10'da birinci sırada",
-    "url": "https://youtu.be/C_L6q_i3rF8",
-    "instagram": null
-   }
-  ]
- },
- {
-  "time": "2026-11-13T15:14:59Z",
   "run": "43302541154",
   "event": "workflow_dispatch",
   "mode": "fact",
@@ -4320,6 +4305,21 @@
     "title": "Ekimde Konut Satışları %23,3 Düştü: Fiyatlar, Kira, Yabancıya Satış | Ekim 2026",
     "url": "https://youtu.be/oZadB0ue4nQ",
     "instagram": "https://www.instagram.com/reel/DgmwncXIJkq/"
+   }
+  ]
+ },
+ {
+  "time": "2026-12-06T11:38:38Z",
+  "run": "47644509691",
+  "event": "workflow_dispatch",
+  "mode": "horoscope1",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47644509691",
+  "videos": [
+   {
+    "title": "Koç, Boğa, İkizler, Yengeç Haftalık Burç Yorumu (7-13 Aralık)",
+    "url": null,
+    "instagram": null
    }
   ]
  }

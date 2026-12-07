@@ -83,8 +83,10 @@ def caption(meta):
         text = text.replace(" " + extra, "")
     if len(text) > CAPTION_LIMIT:
         body, _, hashtags = text.rpartition("\n")
-        text = body[:CAPTION_LIMIT - len(hashtags) - 2].rstrip() + "…\n" + hashtags
-    return text[:CAPTION_LIMIT]
+        text = body[:CAPTION_LIMIT - len(hashtags) - 4].rstrip() + "…\n" + hashtags
+    # Etiketler kaynaklardan önce (7 Aralık 2026); kırpma etiket satırını korusun diye sıra en son düzelir
+    from .upload import tags_before_sources
+    return tags_before_sources(text)[:CAPTION_LIMIT]
 
 
 # Instagram ile giriş anahtarında Instagram videoyu kendisi indirir: dosya, herkese açık panel deposunda geçici

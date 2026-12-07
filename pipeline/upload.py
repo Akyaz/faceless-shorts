@@ -7,6 +7,7 @@ Kullanım: python -m pipeline.upload out/short.mp4 out/metadata.json
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -14,6 +15,30 @@ import urllib.parse
 import urllib.request
 
 UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status"
+
+# Kaynak bölümünün ilk satırı: "Kaynaklar:", "Haber kaynakları:", "Veri: ...", "Sources:" ya da satır içinde "Kaynak: ESPN."
+SOURCE_LINE = re.compile(r"^(Kaynak(lar)?|Haber kaynakları|Veri|Sources)\b|\bKaynak: ")
+
+
+def tags_before_sources(description):
+    """Açıklamanın sonundaki etiket satırını kaynak bölümünün önüne taşır.
+
+    Kanal sahibi etiketleri kaynaklardan önce istedi (7 Aralık 2026): uzun kaynak listesinin altında kalmasınlar.
+    Bütün türler etiketi sona yazıyor; sıra yüklemede tek yerde düzelir, panelden sonradan yüklenen önizlemeler de
+    yeni sırayla çıkar. Etiket satırı sonda değilse ya da kaynak bölümü yoksa açıklama değişmez."""
+    lines = description.rstrip().split("\n")
+    if len(lines) < 2 or not lines[-1].startswith("#"):
+        return description
+    tags = lines.pop()
+    while lines and not lines[-1].strip():
+        lines.pop()
+    start = next((i for i, line in enumerate(lines) if i and SOURCE_LINE.search(line)), None)
+    if start is None:
+        return description
+    head = lines[:start]
+    while head and not head[-1].strip():
+        head.pop()
+    return "\n".join(head + ["", tags, ""] + lines[start:])
 
 
 def access_token():
@@ -32,7 +57,7 @@ def upload(video_path, meta):
     resource = {
         "snippet": {
             "title": meta["title"][:100],
-            "description": meta["description"][:5000],
+            "description": tags_before_sources(meta["description"])[:5000],
             "tags": meta.get("tags", []),
             "categoryId": meta.get("category", "25"),  # 25: Haber ve Politika, 17: Spor
             "defaultLanguage": meta.get("language", "tr"),

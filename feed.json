@@ -1,22 +1,5 @@
 [
  {
-  "time": "2026-11-13T23:29:10Z",
-  "run": "43525080274",
-  "event": "schedule",
-  "mode": "longform",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43525080274",
-  "videos": [
-   {
-    "title": "Hattuşa: Kil Tabletlerle Geri Dönen Kayıp Hitit Başkenti",
-    "url": "https://youtu.be/OmAGcPxW9SI",
-    "instagram": null
-   }
-  ],
-  "slot": "21:00",
-  "script": "scripts/longform/tr-hattusa.json"
- },
- {
   "time": "2026-11-14T09:52:50Z",
   "run": "43582099673",
   "event": "workflow_dispatch",
@@ -4335,5 +4318,15 @@
    }
   ],
   "slot": "21:00"
+ },
+ {
+  "time": "2026-12-07T22:16:35Z",
+  "run": "47931033911",
+  "event": "schedule",
+  "mode": "fact",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47931033911",
+  "videos": [],
+  "slot": "12:00"
  }
 ]

@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-14T20:15:07Z",
-  "run": "43635817829",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43635817829",
-  "videos": [
-   {
-    "title": "Uluburun Batığı: Akdeniz'in Dibindeki 3.300 Yıllık Hazine",
-    "url": null,
-    "instagram": null
-   }
-  ]
- },
- {
   "time": "2026-11-14T20:22:04Z",
   "run": "43636862557",
   "event": "workflow_dispatch",
@@ -4331,6 +4316,21 @@
     "title": "Şampiyonlar Ligi'nde Bugün Hangi Maçlar Var? 8 Aralık Maç Programı ve Saatleri",
     "url": "https://youtu.be/agaYVy8yrBA",
     "instagram": "https://www.instagram.com/reel/DgsCbFKt0R6/"
+   }
+  ]
+ },
+ {
+  "time": "2026-12-08T12:55:13Z",
+  "run": "48064273413",
+  "event": "workflow_dispatch",
+  "mode": "ucl",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48064273413",
+  "videos": [
+   {
+    "title": "Şampiyonlar Ligi'nde Bugün Hangi Maçlar Var? 8 Aralık Maç Programı ve Saatleri",
+    "url": "https://youtu.be/OWh_yOKGP1k",
+    "instagram": "https://www.instagram.com/reel/DgsDSUIB3jC/"
    }
   ]
  }

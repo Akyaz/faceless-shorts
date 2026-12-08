@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-14T20:13:02Z",
-  "run": "43635814505",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43635814505",
-  "videos": [
-   {
-    "title": "Sakıp Sabancı: Stajyerlikten Milyarderliğe Uzanan Hayatı",
-    "url": null,
-    "instagram": null
-   }
-  ]
- },
- {
   "time": "2026-11-14T20:15:07Z",
   "run": "43635817829",
   "event": "workflow_dispatch",
@@ -4333,5 +4318,20 @@
    }
   ],
   "slot": "13:30"
+ },
+ {
+  "time": "2026-12-08T12:47:42Z",
+  "run": "48063008803",
+  "event": "workflow_dispatch",
+  "mode": "ucl",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48063008803",
+  "videos": [
+   {
+    "title": "Şampiyonlar Ligi'nde Bugün Hangi Maçlar Var? 8 Aralık Maç Programı ve Saatleri",
+    "url": "https://youtu.be/agaYVy8yrBA",
+    "instagram": "https://www.instagram.com/reel/DgsCbFKt0R6/"
+   }
+  ]
  }
 ]

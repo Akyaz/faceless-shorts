@@ -56,6 +56,10 @@ TURKISH_CLUBS = {
 }
 TURKISH = set(TURKISH_CLUBS.values())
 BIG = {"Galatasaray", "Fenerbahçe", "Beşiktaş", "Trabzonspor"}  # Süper Lig tablosunda sarı yazılır
+# Rozetteki kısaltma: Türkiye'de bilinen kısaltmalar; listede olmayan takımda ESPN'in kısaltması (8 Aralık 2026)
+SHORT = {"Galatasaray": "GS", "Fenerbahçe": "FB", "Beşiktaş": "BJK", "Trabzonspor": "TS", "Başakşehir": "İBFK",
+         "Gaziantep FK": "GFK", "Karagümrük": "FKG", "Gençlerbirliği": "GB", "Ankaragücü": "MKE"}
+GREY = (90, 100, 120)  # ESPN renk vermezse
 
 
 def _fold(text):
@@ -76,9 +80,43 @@ def team_name(espn):
 MIN_SECONDS = 12  # tablo okunabilsin diye seslendirme bitse de görüntü ekranda kalır
 
 
-def fetch(day, finished=False, league="ucl"):
+def _color(value):
+    try:
+        return render._hex(value) if value and len(value.lstrip("#")) == 6 else None
+    except ValueError:
+        return None
+
+
+def badge(name, team):
+    """ESPN takım kaydından rozet: (kısaltma, renk, ikinci renk, logo adresi)."""
+    short = SHORT.get(name) or (team.get("abbreviation") or "").upper()[:4] or _fold(name)[:3].upper()
+    return short, _color(team.get("color")) or GREY, _color(team.get("alternateColor")), team.get("logo") or None
+
+
+def fetch_logos(badges, folder):
+    """Resmi kulüp logolarını ESPN'den indirir; adres yerine dosya yolunu yazar (kanal sahibinin kararı, 8 Aralık
+    2026). İnemeyen logo None olur ve o takımda renkli kısaltma rozeti çizilir: video logo yüzünden düşmez."""
+    folder.mkdir(parents=True, exist_ok=True)
+    for i, (name, (short, color, ring, url)) in enumerate(sorted(badges.items())):
+        path = None
+        if url and url.startswith("https://"):
+            path = folder / f"{i}.png"
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    path.write_bytes(resp.read())
+                render.Image.open(path).verify()
+            except Exception as e:  # noqa: BLE001
+                print(f"Logo alınamadı ({name}): {e}")
+                path = None
+        badges[name] = (short, color, ring, path)
+    return badges
+
+
+def fetch(day, finished=False, league="ucl", badges=None):
     """O günün maçları: [(Türkiye saatiyle başlama zamanı, ev sahibi, deplasman)], saat sırasıyla.
-    finished=True: yalnızca bitmiş maçlar, sonlarına skor eklenir ("1 - 4")."""
+    finished=True: yalnızca bitmiş maçlar, sonlarına skor eklenir ("1 - 4").
+    badges verilirse takımların rozet bilgisi ({ad: (kısaltma, renk, ikinci renk)}) buna eklenir."""
     matches = []
     # Gece yarısından sonra başlayan maç ESPN'de bir önceki günün listesinde olabilir; iki gün de sorulur
     for query in (day - datetime.timedelta(days=1), day):
@@ -95,6 +133,9 @@ def fetch(day, finished=False, league="ucl"):
                 continue
             sides = {c["homeAway"]: c for c in event["competitions"][0]["competitors"]}
             home, away = (team_name(sides[k]["team"]["displayName"]) for k in ("home", "away"))
+            if badges is not None:
+                for name, key in ((home, "home"), (away, "away")):
+                    badges[name] = badge(name, sides[key]["team"])
             score = (f"{sides['home'].get('score', '?')} - {sides['away'].get('score', '?')}",) if finished else ()
             matches.append((start, home, away, *score))
     return sorted(set(matches))
@@ -135,20 +176,21 @@ def main():
     day = (datetime.datetime.strptime(args.date, "%Y%m%d").date() if args.date
            else datetime.datetime.now(TR).date())
     emphasize = {t.strip() for t in args.emphasize.split(",") if t.strip()}
-    league, turks_abroad = args.league, False
+    league, turks_abroad, badges = args.league, False, {}
     if args.auto:
-        matches = fetch(day, league="superlig")
+        matches = fetch(day, league="superlig", badges=badges)
         league = "superlig"
         if not matches:  # Avrupa gecesi: yalnızca Türk takımlarının maçları
             turks_abroad = True
-            matches = sorted({m for lg in EUROPE for m in fetch(day, league=lg) if {m[1], m[2]} & TURKISH})
+            matches = sorted({m for lg in EUROPE for m in fetch(day, league=lg, badges=badges)
+                              if {m[1], m[2]} & TURKISH})
     else:
-        matches = fetch(day, league=league)
+        matches = fetch(day, league=league, badges=badges)
     _, label, name, league_tag = LEAGUES[league]
     if turks_abroad:
         label, name, league_tag = "AVRUPA'DA TÜRKLER", "Avrupa kupaları", "avrupakupaları"
     highlight = BIG if league == "superlig" and not turks_abroad else TURKISH
-    results = (fetch(day - datetime.timedelta(days=1), finished=True, league=league)
+    results = (fetch(day - datetime.timedelta(days=1), finished=True, league=league, badges=badges)
                if args.results and not args.auto else [])
     if not matches and not results:
         print(f"{day}: {name} için maç yok, video üretilmedi.")
@@ -157,6 +199,7 @@ def main():
     out = Path(args.out)
     work = out / "work"
     work.mkdir(parents=True, exist_ok=True)
+    fetch_logos(badges, work / "logos")
     groups = {}
     for start, home, away in matches:
         groups.setdefault(start.strftime("%H:%M"), []).append((home, away))
@@ -174,7 +217,7 @@ def main():
         print("Sonuçlar |", "; ".join(f"{h} {sc} {a}" for h, a, sc in rows))
         draw = lambda n, path: render.draw_fixture_card(  # noqa: E731
             "Sürprizlerle Dolu Gece", f"{yesterday.day} {MONTHS[yesterday.month - 1]} Sonuçları", [(None, rows)],
-            path, label, highlight=highlight, emphasize=emphasize, visible=n)
+            path, label, highlight=highlight, emphasize=emphasize, visible=n, badges=badges)
         synthesize(f"{_in(name)} dün gece neler oldu? İşte sonuçlar.", intro)
         # Boş tablo yalnızca bir an görünür; seslendirme skorlar gelirken üstüne eklenir
         draw(0, work / "results0.png")
@@ -189,7 +232,7 @@ def main():
     if matches:
         card, voice = work / "card.png", work / "voice.mp3"
         render.draw_fixture_card("Günün Maçları", _label(day), list(groups.items()), card, label,
-                                 highlight=highlight, note="Saatler Türkiye saatiyle")
+                                 highlight=highlight, note="Saatler Türkiye saatiyle", badges=badges)
         if results:
             spoken = "Ve bugünün programı."
         elif single:
@@ -240,7 +283,8 @@ def main():
         + ["".join(t.lower().split()) for t in locals_][:4] + ["maçprogramı"]
     meta = {
         "title": title[:100],
-        "description": f"{title}\n\n{render.date_line()}\n{render.channel_line()}\n\n{body}Saatler Türkiye saatiyledir. Kaynak: ESPN.\n\n"
+        "description": f"{title}\n\n{render.date_line()}\n{render.channel_line()}\n\n{body}Saatler Türkiye saatiyledir. Kaynak: ESPN.\n"
+                       "Kulüp logoları ilgili kulüplerin tescilli markalarıdır.\n\n"
                        "Günün haberleri her gün kısa ve net. Kaçırmamak için kanala abone ol.\n\n"
                        f"{music_credit}\n\n" + " ".join(f"#{t}" for t in tags + ["shorts"]),
         "tags": tags + [name.lower(), "maç sonuçları", "maç programı", "bugün hangi maçlar var", "shorts"],

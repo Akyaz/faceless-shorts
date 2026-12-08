@@ -52,6 +52,8 @@ Yeni kural ancak eskisi kaldırılarak ya da birleştirilerek eklenir. Tür silm
 - **Telif:** Dizi ve film haberinde yapımın resmi kareleri, afişi ve set fotoğrafı (12 Kasım 2026); serbest lisanslı
   fotoğrafı olmayan kişide kurumun resmi arşiv ya da basın fotoğrafı (`scripts/evergreen/images.json`, 14 Kasım
   2026). Hak sahibi açıklamaya yazılır. Ajans ve haber sitesi fotoğrafı, aile ve çocuk fotoğrafı kullanılmaz.
+  Maç programında resmi kulüp logoları (ESPN'den; inmezse renkli kısaltma rozeti), açıklamada tescilli marka notu
+  (8 Aralık 2026).
 - **Ücretsiz:** Ücretli servis yok (TMDB, X API, Runway). Google Trends ücretsiz RSS'tir.
 - **Kullanılmayan görseller:** kanal ve medya binaları, televizyon stüdyosu, büst ve heykel, "temsili" stok, eski ya
   da başka olaya ait görüntü. 29 Ekim'de Anıtkabir yok (10 Kasım içindir); Atatürk anılarında yalnızca belgeli olanlar.

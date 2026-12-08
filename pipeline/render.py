@@ -424,7 +424,8 @@ def _compact_card(segment, idx, out_path, base, accent, hook_title, label, lang,
 
 
 # Maç kartları: o maçın bilgileriyle çizilir (ajans fotoğrafı ve yayın görüntüsü telifli; başka tarihlerin
-# fotoğrafı da o günü anlatmaz). Kulüp armaları tescilli olduğu için yalnızca takım adı ve renkleri kullanılır.
+# fotoğrafı da o günü anlatmaz). Maç kartında takım adı ve renkleri kullanılır. Maç programında takımın resmi logosu
+# çizilir; logo inemezse kulüp renginde kısaltmalı rozet (draw_badge; kanal sahibinin kararı, 8 Aralık 2026).
 # Altyazı ekranın ortasında çıktığı için 880-1100 arası boş bırakılır.
 def _hex(color):
     color = color.lstrip("#")
@@ -599,10 +600,47 @@ def draw_wide_card(segment, idx, out_path, background=None, subscribe=False, lan
 PITCH = (9, 24, 58)  # maç programı kartının koyu lacivert zemini
 
 
-def draw_fixture_card(title, date_label, groups, out_path, label, highlight=(), note="", emphasize=(), visible=None):
+def _near(a, b):
+    return sum(abs(x - y) for x, y in zip(a, b)) < 90
+
+
+def draw_badge(img, center, diameter, initials, color, ring=None, logo=None):
+    """Kulüp rozeti. logo verilirse resmi logo beyaz daire içinde (koyu renkli logolar lacivert zeminde
+    kaybolmasın diye); yoksa kulüp renginde daire ve kısaltma. Halka ikinci renkte; zeminle ya da asıl renkle
+    karışıyorsa beyaz."""
+    d = ImageDraw.Draw(img)
+    if logo:
+        try:
+            mark = Image.open(logo).convert("RGBA")
+        except Exception:  # noqa: BLE001
+            mark = None
+        if mark is not None:
+            x, y, r = center[0], center[1], diameter / 2
+            d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255))
+            mark = mark.crop(mark.getbbox() or (0, 0, *mark.size))
+            mark.thumbnail((round(diameter * 0.74), round(diameter * 0.74)), Image.LANCZOS)
+            img.paste(mark, (round(x - mark.width / 2), round(y - mark.height / 2)), mark)
+            return
+    ring = ring if ring and not _near(ring, color) and not _near(ring, PITCH) else (255, 255, 255)
+    x, y, r = center[0], center[1], diameter / 2
+    width = max(3, round(diameter * 0.08))
+    d.ellipse([x - r, y - r, x + r, y + r], fill=color, outline=ring, width=width)
+    size = round(diameter * (0.42 if len(initials) <= 2 else 0.34))
+    font = ImageFont.truetype(_font_path(True), size)
+    while d.textlength(initials, font=font) > diameter - 2 * width - 8 and size > 12:
+        size -= 1
+        font = ImageFont.truetype(_font_path(True), size)
+    d.text((x, y), initials, font=font, fill=_ink(color), anchor="mm")
+
+
+def draw_fixture_card(title, date_label, groups, out_path, label, highlight=(), note="", emphasize=(), visible=None,
+                      badges=None):
     """Maç tablosu. groups: [(saat ya da None, [(ev sahibi, deplasman[, skor])])].
     highlight'taki takımların maçı sarı yazılır, emphasize'dakilerin maçı kırmızı çerçeveye alınır.
-    visible verilirse yalnızca ilk o kadar maç çizilir (skorların tek tek gelmesi için); yerleşim değişmez."""
+    visible verilirse yalnızca ilk o kadar maç çizilir (skorların tek tek gelmesi için); yerleşim değişmez.
+    badges: {takım: (kısaltma, renk, ikinci renk[, logo dosyası])}; verilirse ev sahibinin solunda, deplasmanın
+    sağında logo ya da rozet."""
+    badges = badges or {}
     img = Image.new("RGB", (W, H))
     px = img.load()
     for y in range(H):  # üstten alta koyulaşan lacivert
@@ -648,13 +686,21 @@ def draw_fixture_card(title, date_label, groups, out_path, label, highlight=(), 
                 y += step
                 continue
             text = f"{home}   {score[0]}   {away}" if score else f"{home}  –  {away}"
+            # Rozet satıra sığacak kadar; çok maçlı günde satır daralınca rozet de küçülür
+            badge = min(80, step - 12) if home in badges and away in badges and step - 12 >= 28 else 0
+            room = W - 170 - (2 * (badge + 18) if badge else 0)
             size = 50
             font = ImageFont.truetype(_font_path(True), size)
-            while d.textlength(text, font=font) > W - 170 and size > 30:
+            while d.textlength(text, font=font) > room and size > 30:
                 size -= 2
                 font = ImageFont.truetype(_font_path(True), size)
+            half = d.textlength(text, font=font) / 2 + (badge + 18 if badge else 0)
+            if badge:
+                for team, x in ((home, W / 2 - half + badge / 2), (away, W / 2 + half - badge / 2)):
+                    initials, color, ring, *logo = badges[team]
+                    draw_badge(img, (x, y), badge, initials, color, ring, logo[0] if logo else None)
             if home in emphasize or away in emphasize:
-                half = d.textlength(text, font=font) / 2 + 28
+                half += 28
                 d.rounded_rectangle([W / 2 - half, y - step / 2 + 6, W / 2 + half, y + step / 2 - 6], radius=16,
                                     outline=SUBSCRIBE_RED, width=6)
             color = (255, 214, 0) if home in highlight or away in highlight else "white"

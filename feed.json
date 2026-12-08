@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-14T20:22:06Z",
-  "run": "43636859365",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43636859365",
-  "videos": [
-   {
-    "title": "Sakıp Sabancı: Liseyi Yarıda Bırakıp Milyarder Olan İş İnsanı",
-    "url": null,
-    "instagram": null
-   }
-  ]
- },
- {
   "time": "2026-11-14T20:34:03Z",
   "run": "43637273110",
   "event": "workflow_dispatch",
@@ -4333,5 +4318,21 @@
     "instagram": "https://www.instagram.com/reel/DgsEEWShZwa/"
    }
   ]
+ },
+ {
+  "time": "2026-12-08T21:24:28Z",
+  "run": "48163875945",
+  "event": "schedule",
+  "mode": "fact",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48163875945",
+  "videos": [
+   {
+    "title": "Manş Tüneli: Denizin Altındaki 50 Kilometrelik Mühendislik Mucizesi",
+    "url": "https://youtu.be/QtNkTOKXIlU",
+    "instagram": "https://www.instagram.com/reel/Dgs9kpCB2dI/"
+   }
+  ],
+  "slot": "12:00"
  }
 ]

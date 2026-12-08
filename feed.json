@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-14T13:26:21Z",
-  "run": "43598531114",
-  "event": "workflow_dispatch",
-  "mode": "culture",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43598531114",
-  "videos": [
-   {
-    "title": "Aleyna Solaker Güller ve Günahlar Dizisindeki Azra Rolünü Anlattı",
-    "url": "https://youtu.be/Lyqc8GBYku4",
-    "instagram": "https://www.instagram.com/reel/DfuTxFiGbte/"
-   }
-  ],
-  "slot": "17:00"
- },
- {
   "time": "2026-11-14T14:35:18Z",
   "run": "43598314060",
   "event": "workflow_dispatch",
@@ -4328,5 +4312,21 @@
    }
   ],
   "slot": "15:00"
+ },
+ {
+  "time": "2026-12-08T03:18:41Z",
+  "run": "47977061354",
+  "event": "schedule",
+  "mode": "culture",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47977061354",
+  "videos": [
+   {
+    "title": "The Odyssey Altın Küre Adaylıklarında Dokuz Kategoriyle Zirvede",
+    "url": "https://youtu.be/ExYwhxf04GE",
+    "instagram": "https://www.instagram.com/reel/DgrBTi7M6bD/"
+   }
+  ],
+  "slot": "17:00"
  }
 ]

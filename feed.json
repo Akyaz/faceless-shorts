@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-14T20:34:07Z",
-  "run": "43637269495",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43638153685",
-  "videos": [
-   {
-    "title": "Sakıp Sabancı: Akbank Stajyerliğinden 3,2 Milyar Dolarlık Servete",
-    "url": "https://youtu.be/qsklol6Z1hs",
-    "instagram": "https://www.instagram.com/reel/DfvE4PygOPH/"
-   }
-  ]
- },
- {
   "time": "2026-11-14T20:41:01Z",
   "run": "43638490930",
   "event": "workflow_dispatch",
@@ -4335,5 +4320,21 @@
    }
   ],
   "slot": "13:30"
+ },
+ {
+  "time": "2026-12-08T22:43:53Z",
+  "run": "48178623212",
+  "event": "schedule",
+  "mode": "fact",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48178623212",
+  "videos": [
+   {
+    "title": "Ağrı Dağı Hakkında Bilinmeyen Şaşırtıcı Gerçekler",
+    "url": "https://youtu.be/QL-09Mhmy5Y",
+    "instagram": "https://www.instagram.com/reel/DgtGpb5Mk_o/"
+   }
+  ],
+  "slot": "15:00"
  }
 ]

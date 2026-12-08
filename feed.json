@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-14T14:35:18Z",
-  "run": "43598314060",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43605620458",
-  "videos": [
-   {
-    "title": "1915 Çanakkale Köprüsü: Dünyanın En Uzun Asma Köprüsü",
-    "url": "https://youtu.be/uEAM62DFHhY",
-    "instagram": "https://www.instagram.com/reel/Dfub1MXIQzL/"
-   }
-  ]
- },
- {
   "time": "2026-11-14T16:49:20Z",
   "run": "43617116998",
   "event": "workflow_dispatch",
@@ -4328,5 +4313,21 @@
    }
   ],
   "slot": "17:00"
+ },
+ {
+  "time": "2026-12-08T04:46:38Z",
+  "run": "47988198278",
+  "event": "schedule",
+  "mode": "sportstory",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/47988198278",
+  "videos": [
+   {
+    "title": "Turkcell Süper Kupa Yarı Final Kurası Çekildi: Tarihler Belli Oldu",
+    "url": "https://youtu.be/qN7HprM-yyQ",
+    "instagram": "https://www.instagram.com/reel/DgrLX0wqPsj/"
+   }
+  ],
+  "slot": "19:00"
  }
 ]

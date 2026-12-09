@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-14T21:39:24Z",
-  "run": "43643543747",
-  "event": "schedule",
-  "mode": "debate",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43643543747",
-  "videos": [
-   {
-    "title": "Ronaldinho sahalara geri dönmeli mi?",
-    "url": "https://youtu.be/nwuVNsqbWm4",
-    "instagram": "https://www.instagram.com/reel/DfvMMkGimS3/"
-   }
-  ],
-  "slot": "20:30"
- },
- {
   "time": "2026-11-14T21:45:45Z",
   "run": "43644214421",
   "event": "workflow_dispatch",
@@ -4341,5 +4325,21 @@
    }
   ],
   "slot": "18:45"
+ },
+ {
+  "time": "2026-12-09T21:18:48Z",
+  "run": "48407135075",
+  "event": "schedule",
+  "mode": "borsasabah",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48407135075",
+  "videos": [
+   {
+    "title": "Borsa Açılmadan: Sanayi üretimi (Ekim) | Altın, Petrol, ABD Borsaları (10 Aralık)",
+    "url": "https://youtu.be/d44EPiKTos8",
+    "instagram": "https://www.instagram.com/reel/DgvhuSMBWzO/"
+   }
+  ],
+  "slot": "09:20"
  }
 ]

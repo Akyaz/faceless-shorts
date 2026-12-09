@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-14T20:41:09Z",
-  "run": "43635525668",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43638773127",
-  "videos": [
-   {
-    "title": "Marmaray: Boğazın Altındaki 8.500 Yıllık Keşif",
-    "url": "https://youtu.be/rSab9NzIhJY",
-    "instagram": "https://www.instagram.com/reel/DfvFsNglFkU/"
-   }
-  ]
- },
- {
   "time": "2026-11-14T20:48:15Z",
   "run": "43639203673",
   "event": "workflow_dispatch",
@@ -4337,5 +4322,21 @@
    }
   ],
   "slot": "17:00"
+ },
+ {
+  "time": "2026-12-09T01:33:48Z",
+  "run": "48205138064",
+  "event": "schedule",
+  "mode": "sportstory",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48205138064",
+  "videos": [
+   {
+    "title": "Fedorovtseva'dan 14 Ace: Sultanlar Ligi'nde 17 Yıllık Rekor Kırıldı",
+    "url": "https://youtu.be/lvy7-PgP31Y",
+    "instagram": "https://www.instagram.com/reel/DgtaGodiWnW/"
+   }
+  ],
+  "slot": "19:00"
  }
 ]

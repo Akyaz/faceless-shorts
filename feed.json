@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-14T21:45:45Z",
-  "run": "43644214421",
-  "event": "workflow_dispatch",
-  "mode": "platform",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43644214421",
-  "videos": [
-   {
-    "title": "Ray Gunn Fragmanı Yayınlandı: Netflix'in Yeni Animasyonu Geliyor",
-    "url": null,
-    "instagram": null
-   }
-  ]
- },
- {
   "time": "2026-11-14T21:49:30Z",
   "run": "43644681885",
   "event": "workflow_dispatch",
@@ -4341,5 +4326,21 @@
    }
   ],
   "slot": "09:20"
+ },
+ {
+  "time": "2026-12-09T22:10:29Z",
+  "run": "48412550936",
+  "event": "schedule",
+  "mode": "platform",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48412550936",
+  "videos": [
+   {
+    "title": "Yabik: Az Demli Ekip Netflix'te Yayınlandı",
+    "url": "https://youtu.be/m_7AOAN98Jo",
+    "instagram": "https://www.instagram.com/reel/DgvnnzThoTD/"
+   }
+  ],
+  "slot": "10:00"
  }
 ]

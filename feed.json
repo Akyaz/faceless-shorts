@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-14T20:41:01Z",
-  "run": "43638490930",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43638752446",
-  "videos": [
-   {
-    "title": "Sakıp Sabancı: Stajyerlikten Forbes Milyarderler Listesine",
-    "url": "https://youtu.be/fd2kA_-vaMI",
-    "instagram": "https://www.instagram.com/reel/DfvFtLeEYnw/"
-   }
-  ]
- },
- {
   "time": "2026-11-14T20:41:09Z",
   "run": "43635525668",
   "event": "workflow_dispatch",
@@ -4336,5 +4321,21 @@
    }
   ],
   "slot": "15:00"
+ },
+ {
+  "time": "2026-12-09T00:29:22Z",
+  "run": "48195432332",
+  "event": "schedule",
+  "mode": "culture",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48195432332",
+  "videos": [
+   {
+    "title": "RTÜK'ten Susuz Yaz Dizisine İnceleme Kararı Çıktı",
+    "url": "https://youtu.be/Q1fYeUlK78I",
+    "instagram": "https://www.instagram.com/reel/DgtSucLqT_T/"
+   }
+  ],
+  "slot": "17:00"
  }
 ]

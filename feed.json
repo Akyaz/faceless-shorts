@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-14T20:48:15Z",
-  "run": "43639203673",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43639203673",
-  "videos": [
-   {
-    "title": "Sakıp Sabancı: Stajyerlikten Forbes Milyarderler Listesine",
-    "url": null,
-    "instagram": null
-   }
-  ]
- },
- {
   "time": "2026-11-14T21:08:23Z",
   "run": "43639585055",
   "event": "workflow_dispatch",
@@ -4338,5 +4323,22 @@
    }
   ],
   "slot": "19:00"
+ },
+ {
+  "time": "2026-12-09T02:32:18Z",
+  "run": "48211516708",
+  "event": "schedule",
+  "mode": "longform",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48211516708",
+  "videos": [
+   {
+    "title": "The Rosetta Stone: How a Broken Slab Taught Us to Read Ancient Egypt",
+    "url": "https://youtu.be/-diNCToXbwE",
+    "instagram": null
+   }
+  ],
+  "slot": "20:00",
+  "script": "scripts/longform/en-rosetta-stone.json"
  }
 ]

@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-14T21:08:23Z",
-  "run": "43639585055",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43641181713",
-  "videos": [
-   {
-    "title": "Sakıp Sabancı: Akbank Stajyerliğinden 3,2 Milyar Dolarlık Servete",
-    "url": "https://youtu.be/ovXsQzMAyJE",
-    "instagram": "https://www.instagram.com/reel/DfvI1PAkhdM/"
-   }
-  ]
- },
- {
   "time": "2026-11-14T21:14:20Z",
   "run": "43641452027",
   "event": "workflow_dispatch",
@@ -4340,5 +4325,21 @@
   ],
   "slot": "20:00",
   "script": "scripts/longform/en-rosetta-stone.json"
+ },
+ {
+  "time": "2026-12-09T02:58:31Z",
+  "run": "48215584108",
+  "event": "schedule",
+  "mode": "debate",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48215584108",
+  "videos": [
+   {
+    "title": "AEK - Galatasaray Maçında Olaylar: Okan Buruk Yere Düşürüldü",
+    "url": "https://youtu.be/coOrE_bwF60",
+    "instagram": "https://www.instagram.com/reel/DgtjyXmCviE/"
+   }
+  ],
+  "slot": "20:30"
  }
 ]

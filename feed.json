@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-14T21:22:57Z",
-  "run": "43641442314",
-  "event": "workflow_dispatch",
-  "mode": "weekly",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43641442314",
-  "videos": [
-   {
-    "title": "GSS Borçları ve YÖK Kararı: Bu Hafta Öne Çıkan Gelişmeler",
-    "url": "https://youtu.be/S_ajI9MUV9I",
-    "instagram": null
-   }
-  ],
-  "slot": "pazar 11:00"
- },
- {
   "time": "2026-11-14T21:39:24Z",
   "run": "43643543747",
   "event": "schedule",
@@ -4341,5 +4325,21 @@
    }
   ],
   "slot": "21:00"
+ },
+ {
+  "time": "2026-12-09T17:57:38Z",
+  "run": "48366880455",
+  "event": "workflow_dispatch",
+  "mode": "borsa",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48366880455",
+  "videos": [
+   {
+    "title": "Borsa Kapanışı: BIST 100 +%1,4 | En Çok Yükselen ve Düşen Hisseler, ASELS Teknik Görünüm (9 Aralık)",
+    "url": "https://youtu.be/xwpR2imaY7c",
+    "instagram": "https://www.instagram.com/reel/DgvKq57sgy9/"
+   }
+  ],
+  "slot": "18:45"
  }
 ]

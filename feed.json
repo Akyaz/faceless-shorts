@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-14T23:01:53Z",
-  "run": "43650680602",
-  "event": "workflow_dispatch",
-  "mode": "story",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43651112613",
-  "videos": [
-   {
-    "title": "VGM Burs Sonuçları Açıklandı mı? 2026-2027 Sonuç Tarihi",
-    "url": "https://youtu.be/p7ItiE-np7o",
-    "instagram": "https://www.instagram.com/reel/DfvV33igGDm/"
-   }
-  ]
- },
- {
   "time": "2026-11-14T23:08:55Z",
   "run": "43650807093",
   "event": "workflow_dispatch",
@@ -4351,5 +4336,15 @@
    }
   ],
   "slot": "21:00"
+ },
+ {
+  "time": "2026-12-10T18:37:47Z",
+  "run": "48618249283",
+  "event": "workflow_dispatch",
+  "mode": "borsa",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48618249283",
+  "videos": [],
+  "slot": "18:45"
  }
 ]

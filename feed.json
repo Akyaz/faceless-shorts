@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-14T22:53:08Z",
-  "run": "43649992446",
-  "event": "workflow_dispatch",
-  "mode": "story",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43650383824",
-  "videos": [
-   {
-    "title": "Avustralya Eski Başbakanı Malcolm Turnbull Edirne Belediyesi'ni Ziyaret Etti",
-    "url": "https://youtu.be/JlzjZFNnRV8",
-    "instagram": "https://www.instagram.com/reel/DfvU1jggl9k/"
-   }
-  ]
- },
- {
   "time": "2026-11-14T22:53:14Z",
   "run": "43650001814",
   "event": "workflow_dispatch",
@@ -4348,5 +4333,21 @@
   ],
   "slot": "20:00",
   "script": "scripts/longform/tr-kultepe.json"
+ },
+ {
+  "time": "2026-12-10T07:02:22Z",
+  "run": "48491594556",
+  "event": "schedule",
+  "mode": "debate",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48491594556",
+  "videos": [
+   {
+    "title": "Archie Brown Barcelona'ya Transfer Olmalı mı?",
+    "url": "https://youtu.be/u2eLvK5xLWc",
+    "instagram": "https://www.instagram.com/reel/DgwkgCzvep3/"
+   }
+  ],
+  "slot": "20:30"
  }
 ]

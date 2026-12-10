@@ -1,16 +1,5 @@
 [
  {
-  "time": "2026-11-14T22:15:23Z",
-  "run": "43645279730",
-  "event": "schedule",
-  "mode": "longform",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43645279730",
-  "videos": [],
-  "slot": "21:00",
-  "script": "scripts/longform/tr-gobeklitepe.json"
- },
- {
   "time": "2026-11-14T22:39:34Z",
   "run": "43643257936",
   "event": "workflow_dispatch",
@@ -4339,5 +4328,21 @@
    }
   ],
   "slot": "15:00"
+ },
+ {
+  "time": "2026-12-10T04:48:54Z",
+  "run": "48474072862",
+  "event": "schedule",
+  "mode": "culture",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48474072862",
+  "videos": [
+   {
+    "title": "Yeraltı Dizisine Yeni Oyuncu: Ömer Turan Kadroya Katıldı",
+    "url": "https://youtu.be/Xy2pukqqPyA",
+    "instagram": "https://www.instagram.com/reel/DgwVNdtJpGA/"
+   }
+  ],
+  "slot": "17:00"
  }
 ]

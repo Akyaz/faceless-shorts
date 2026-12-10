@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-14T22:14:31Z",
-  "run": "43646760019",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43646760019",
-  "videos": [
-   {
-    "title": "Babil İmparatorluğu'nun Gizli Tarihi ve Yükselişi",
-    "url": "https://youtu.be/iThtd0kDlbc",
-    "instagram": "https://www.instagram.com/reel/DfvQNYQiEHg/"
-   }
-  ],
-  "slot": "12:00"
- },
- {
   "time": "2026-11-14T22:15:23Z",
   "run": "43645279730",
   "event": "schedule",
@@ -4339,5 +4323,21 @@
    }
   ],
   "slot": "13:30"
+ },
+ {
+  "time": "2026-12-10T01:50:17Z",
+  "run": "48451148812",
+  "event": "schedule",
+  "mode": "fact",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48451148812",
+  "videos": [
+   {
+    "title": "Bugatti Veyron: 1184 Beygirlik Hız Canavarı",
+    "url": "https://youtu.be/l2mwMIwmZzE",
+    "instagram": "https://www.instagram.com/reel/DgwAzJwBVid/"
+   }
+  ],
+  "slot": "15:00"
  }
 ]

@@ -4338,13 +4338,19 @@
   "slot": "21:00"
  },
  {
-  "time": "2026-12-10T18:37:47Z",
+  "time": "2026-12-10T18:46:28Z",
   "run": "48618249283",
   "event": "workflow_dispatch",
   "mode": "borsa",
-  "status": "failure",
+  "status": "success",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48618249283",
-  "videos": [],
+  "videos": [
+   {
+    "title": "Borsa Kapanışı: BIST 100 +%0,3 | En Çok Yükselen ve Düşen Hisseler, TCELL Teknik Görünüm (10 Aralık)",
+    "url": "https://youtu.be/IhONDu1F53M",
+    "instagram": "https://www.instagram.com/reel/Dgx1E9ps6Bu/"
+   }
+  ],
   "slot": "18:45"
  }
 ]

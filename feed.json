@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-14T22:40:17Z",
-  "run": "43648543838",
-  "event": "workflow_dispatch",
-  "mode": "story",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43648543838",
-  "videos": [
-   {
-    "title": "Gönül Dağı 231. Bölüm 14 Kasım'da TRT 1 Ekranında",
-    "url": null,
-    "instagram": null
-   }
-  ]
- },
- {
   "time": "2026-11-14T22:43:57Z",
   "run": "43649447602",
   "event": "workflow_dispatch",
@@ -4338,6 +4323,22 @@
   "status": "failure",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48483627791",
   "videos": [],
+  "slot": "19:00"
+ },
+ {
+  "time": "2026-12-10T06:19:59Z",
+  "run": "48485742496",
+  "event": "schedule",
+  "mode": "sportstory",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48485742496",
+  "videos": [
+   {
+    "title": "Porto Liverpool'u 89'da Yıktı: Eski Giresunsporlu Chiquinho Sahnede",
+    "url": "https://youtu.be/wnMdk1nJEVc",
+    "instagram": "https://www.instagram.com/reel/DgwfpY2tyUV/"
+   }
+  ],
   "slot": "19:00"
  }
 ]

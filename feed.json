@@ -1,14 +1,5 @@
 [
  {
-  "time": "2026-11-14T22:53:35Z",
-  "run": "43650011139",
-  "event": "workflow_dispatch",
-  "mode": "sportstory",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43650011139",
-  "videos": []
- },
- {
   "time": "2026-11-14T23:01:53Z",
   "run": "43650680602",
   "event": "workflow_dispatch",
@@ -4343,6 +4334,22 @@
   "status": "failure",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48493109969",
   "videos": [],
+  "slot": "21:00"
+ },
+ {
+  "time": "2026-12-10T07:44:09Z",
+  "run": "48497639017",
+  "event": "schedule",
+  "mode": "story",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48497639017",
+  "videos": [
+   {
+    "title": "Türk Pilot Eurofighter ile İlk Yalnız Uçuşunu Tamamladı",
+    "url": "https://youtu.be/hOy6i0fp9hU",
+    "instagram": "https://www.instagram.com/reel/DgwpR3zhm1q/"
+   }
+  ],
   "slot": "21:00"
  }
 ]

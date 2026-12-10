@@ -1,14 +1,5 @@
 [
  {
-  "time": "2026-11-14T22:43:57Z",
-  "run": "43649447602",
-  "event": "workflow_dispatch",
-  "mode": "story",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43649447602",
-  "videos": []
- },
- {
   "time": "2026-11-14T22:53:08Z",
   "run": "43649992446",
   "event": "workflow_dispatch",
@@ -4340,5 +4331,22 @@
    }
   ],
   "slot": "19:00"
+ },
+ {
+  "time": "2026-12-10T06:43:01Z",
+  "run": "48488123830",
+  "event": "schedule",
+  "mode": "longform",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48488123830",
+  "videos": [
+   {
+    "title": "Kültepe: Anadolu'nun İlk Yazılı Belgeleri 4.000 Yıllık Tüccar Mektupları",
+    "url": "https://youtu.be/HBcLUyqNz14",
+    "instagram": null
+   }
+  ],
+  "slot": "20:00",
+  "script": "scripts/longform/tr-kultepe.json"
  }
 ]

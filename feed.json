@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-14T23:08:55Z",
-  "run": "43650807093",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43650807093",
-  "videos": [
-   {
-    "title": "Togg: Türkiye'nin Yerli Otomobilinin Gemlik'ten Yollara Hikayesi",
-    "url": "https://youtu.be/yHhkUfJfO7w",
-    "instagram": "https://www.instagram.com/reel/DfvWcZ9FCnk/"
-   }
-  ],
-  "slot": "15:00"
- },
- {
   "time": "2026-11-15T07:31:30Z",
   "run": "43684436971",
   "event": "workflow_dispatch",
@@ -4352,5 +4336,21 @@
    }
   ],
   "slot": "18:45"
+ },
+ {
+  "time": "2026-12-10T23:01:21Z",
+  "run": "48667842179",
+  "event": "schedule",
+  "mode": "borsasabah",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48667842179",
+  "videos": [
+   {
+    "title": "Borsa Açılmadan: Küresel Piyasalar | Altın, Petrol, ABD Borsaları (11 Aralık)",
+    "url": "https://youtu.be/3F07fJNLIvk",
+    "instagram": "https://www.instagram.com/reel/DgySPShvw7G/"
+   }
+  ],
+  "slot": "09:20"
  }
 ]

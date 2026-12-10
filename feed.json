@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-14T22:53:14Z",
-  "run": "43650001814",
-  "event": "workflow_dispatch",
-  "mode": "culture",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43650388299",
-  "videos": [
-   {
-    "title": "Kızılcık Şerbeti dizisinde Lider'in gerçek yüzü ortaya çıktı",
-    "url": "https://youtu.be/ijme1VIM90E",
-    "instagram": "https://www.instagram.com/reel/DfvU4vXHAiV/"
-   }
-  ]
- },
- {
   "time": "2026-11-14T22:53:35Z",
   "run": "43650011139",
   "event": "workflow_dispatch",
@@ -4349,5 +4334,15 @@
    }
   ],
   "slot": "20:30"
+ },
+ {
+  "time": "2026-12-10T07:11:46Z",
+  "run": "48493109969",
+  "event": "schedule",
+  "mode": "story",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48493109969",
+  "videos": [],
+  "slot": "21:00"
  }
 ]

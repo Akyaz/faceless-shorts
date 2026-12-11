@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-15T07:32:26Z",
-  "run": "43682556105",
-  "event": "workflow_dispatch",
-  "mode": "onthisday",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43690381862",
-  "videos": [
-   {
-    "title": "Buran: The Soviet Space Shuttle That Flew Only Once in 1988",
-    "url": "https://youtu.be/PvPMReUfwos",
-    "instagram": "https://www.instagram.com/reel/DfwQSx5gY5Q/"
-   }
-  ]
- },
- {
   "time": "2026-11-15T07:33:31Z",
   "run": "43682553606",
   "event": "workflow_dispatch",
@@ -4353,5 +4338,21 @@
    }
   ],
   "slot": "10:00"
+ },
+ {
+  "time": "2026-12-11T02:06:52Z",
+  "run": "48695053566",
+  "event": "schedule",
+  "mode": "fact",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48695053566",
+  "videos": [
+   {
+    "title": "Üç Boğaz Barajı: Dünyanın En Büyük Hidroelektrik Devi",
+    "url": "https://youtu.be/bm3eDi-Svik",
+    "instagram": "https://www.instagram.com/reel/DgynektqqlQ/"
+   }
+  ],
+  "slot": "12:00"
  }
 ]

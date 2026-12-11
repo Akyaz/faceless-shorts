@@ -1,14 +1,5 @@
 [
  {
-  "time": "2026-11-15T07:40:05Z",
-  "run": "43651886880",
-  "event": "workflow_dispatch",
-  "mode": "story",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43651886880",
-  "videos": []
- },
- {
   "time": "2026-11-15T11:46:34Z",
   "run": "43710059781",
   "event": "workflow_dispatch",
@@ -4364,5 +4355,15 @@
    }
   ],
   "slot": "18:45"
+ },
+ {
+  "time": "2026-12-11T07:54:04Z",
+  "run": "48739526298",
+  "event": "schedule",
+  "mode": "sportstory",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48739526298",
+  "videos": [],
+  "slot": "19:00"
  }
 ]

@@ -1,14 +1,5 @@
 [
  {
-  "time": "2026-11-15T07:39:47Z",
-  "run": "43682558611",
-  "event": "workflow_dispatch",
-  "mode": "morning",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43682558611",
-  "videos": []
- },
- {
   "time": "2026-11-15T07:40:05Z",
   "run": "43651886880",
   "event": "workflow_dispatch",
@@ -4357,5 +4348,21 @@
    }
   ],
   "slot": "17:00"
+ },
+ {
+  "time": "2026-12-11T07:52:18Z",
+  "run": "48739508185",
+  "event": "schedule",
+  "mode": "borsa",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48739508185",
+  "videos": [
+   {
+    "title": "Borsa Kapanışı: BIST 100 −%1,0 | En Çok Yükselen ve Düşen Hisseler, CWENE Teknik Görünüm (11 Aralık)",
+    "url": "https://youtu.be/Y71skoRZ8wM",
+    "instagram": "https://www.instagram.com/reel/DgzPAfviDF3/"
+   }
+  ],
+  "slot": "18:45"
  }
 ]

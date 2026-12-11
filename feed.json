@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-15T07:34:29Z",
-  "run": "43651895562",
-  "event": "workflow_dispatch",
-  "mode": "sportstory",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43690532288",
-  "videos": [
-   {
-    "title": "Portekiz, Ronaldo'suz Maçta Danimarka'ya 4-1 Mağlup Oldu",
-    "url": "https://youtu.be/fO3r7FK_mCY",
-    "instagram": "https://www.instagram.com/reel/DfwQdMGEWSF/"
-   }
-  ]
- },
- {
   "time": "2026-11-15T07:39:16Z",
   "run": "43650688476",
   "event": "workflow_dispatch",
@@ -4355,5 +4340,21 @@
    }
   ],
   "slot": "13:30"
+ },
+ {
+  "time": "2026-12-11T04:51:37Z",
+  "run": "48715950086",
+  "event": "schedule",
+  "mode": "fact",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48715950086",
+  "videos": [
+   {
+    "title": "Kuyruklu Yıldızlar: Asfalttan Daha Karanlık Dev Göksel Buzullar",
+    "url": "https://youtu.be/eCfzn6IQLWw",
+    "instagram": "https://www.instagram.com/reel/Dgy6U_mu6Vv/"
+   }
+  ],
+  "slot": "15:00"
  }
 ]

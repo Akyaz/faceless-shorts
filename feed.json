@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-15T07:39:16Z",
-  "run": "43650688476",
-  "event": "workflow_dispatch",
-  "mode": "sportstory",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43690883536",
-  "videos": [
-   {
-    "title": "Galatasaray MCT Technic, Körfez Basket'e son saniyede mağlup oldu",
-    "url": "https://youtu.be/RiMeWzE_Z-U",
-    "instagram": "https://www.instagram.com/reel/DfwRAFsglZ1/"
-   }
-  ]
- },
- {
   "time": "2026-11-15T07:39:47Z",
   "run": "43682558611",
   "event": "workflow_dispatch",
@@ -4356,5 +4341,21 @@
    }
   ],
   "slot": "15:00"
+ },
+ {
+  "time": "2026-12-11T06:55:08Z",
+  "run": "48731510327",
+  "event": "schedule",
+  "mode": "culture",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48731510327",
+  "videos": [
+   {
+    "title": "Haysiyet Ekranlara Veda Etti: 13. Bölümde Mutlu Son",
+    "url": "https://youtu.be/b5axfNR8n6E",
+    "instagram": "https://www.instagram.com/reel/DgzIdkZBeOI/"
+   }
+  ],
+  "slot": "17:00"
  }
 ]

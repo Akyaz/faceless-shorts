@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-15T21:05:31Z",
-  "run": "43761165792",
-  "event": "schedule",
-  "mode": "sportstory",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43761165792",
-  "videos": [
-   {
-    "title": "Fenerbahçe Tarfin Anadolu Efes'i 77-75 Mağlup Etti",
-    "url": "https://youtu.be/tWKxFc11JaM",
-    "instagram": "https://www.instagram.com/reel/DfxtHjmjbOE/"
-   }
-  ],
-  "slot": "19:00"
- },
- {
   "time": "2026-11-15T21:40:49Z",
   "run": "43764154964",
   "event": "workflow_dispatch",
@@ -4362,5 +4346,15 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48746895370",
   "videos": [],
   "slot": "20:30"
+ },
+ {
+  "time": "2026-12-11T08:48:17Z",
+  "run": "48747029428",
+  "event": "schedule",
+  "mode": "story",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48747029428",
+  "videos": [],
+  "slot": "21:00"
  }
 ]

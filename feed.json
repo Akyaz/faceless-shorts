@@ -1,14 +1,5 @@
 [
  {
-  "time": "2026-11-15T11:46:34Z",
-  "run": "43710059781",
-  "event": "workflow_dispatch",
-  "mode": "morning",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43710059781",
-  "videos": []
- },
- {
   "time": "2026-11-15T13:42:40Z",
   "run": "43711649039",
   "event": "workflow_dispatch",
@@ -4364,6 +4355,22 @@
   "status": "failure",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48739526298",
   "videos": [],
+  "slot": "19:00"
+ },
+ {
+  "time": "2026-12-11T08:06:03Z",
+  "run": "48741264176",
+  "event": "schedule",
+  "mode": "sportstory",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48741264176",
+  "videos": [
+   {
+    "title": "Fenerbahçe Anadolu Efes'i 86-79 Yendi: EuroLeague'de Zafer",
+    "url": "https://youtu.be/RlxX7FSLyF4",
+    "instagram": "https://www.instagram.com/reel/DgzQk2zJoZk/"
+   }
+  ],
   "slot": "19:00"
  }
 ]

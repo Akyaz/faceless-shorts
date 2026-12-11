@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-15T21:47:07Z",
-  "run": "43764159300",
-  "event": "workflow_dispatch",
-  "mode": "horoscope2",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43764159300",
-  "videos": [
-   {
-    "title": "Aslan, Başak, Terazi, Akrep Haftalık Burç Yorumu (16-22 Kasım)",
-    "url": "https://youtu.be/BYqwScKYuWI",
-    "instagram": "https://www.instagram.com/reel/Dfxx0-pj6Aq/"
-   }
-  ],
-  "slot": "pazartesi 08:30"
- },
- {
   "time": "2026-11-15T21:52:01Z",
   "run": "43764163534",
   "event": "workflow_dispatch",
@@ -4357,5 +4341,15 @@
   ],
   "slot": "20:00",
   "script": "scripts/longform/en-tutankhamun.json"
+ },
+ {
+  "time": "2026-12-11T09:23:33Z",
+  "run": "48752493720",
+  "event": "schedule",
+  "mode": "story",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48752493720",
+  "videos": [],
+  "slot": "21:00"
  }
 ]

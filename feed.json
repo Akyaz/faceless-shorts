@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-16T21:21:01Z",
-  "run": "43958406074",
-  "event": "schedule",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43958406074",
-  "videos": [
-   {
-    "title": "John D. Rockefeller: Petrolün Yüzde 90'ını Yöneten Adam",
-    "url": "https://youtu.be/cUZqkXx7fIY",
-    "instagram": "https://www.instagram.com/reel/Df0TsSeE9Cf/"
-   }
-  ],
-  "slot": "15:00"
- },
- {
   "time": "2026-11-16T21:52:12Z",
   "run": "43962368228",
   "event": "workflow_dispatch",
@@ -4364,5 +4348,15 @@
    }
   ],
   "slot": "21:00"
+ },
+ {
+  "time": "2026-12-12T22:48:31Z",
+  "run": "49036095148",
+  "event": "schedule",
+  "mode": "platform",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49036095148",
+  "videos": [],
+  "slot": "10:00"
  }
 ]

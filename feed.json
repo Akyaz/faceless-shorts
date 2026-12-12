@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-15T21:52:01Z",
-  "run": "43764163534",
-  "event": "workflow_dispatch",
-  "mode": "horoscope3",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43764163534",
-  "videos": [
-   {
-    "title": "Yay, Oğlak, Kova, Balık Haftalık Burç Yorumu (16-22 Kasım)",
-    "url": "https://youtu.be/KXpvoD_Q_Xs",
-    "instagram": "https://www.instagram.com/reel/DfxyaJWjJrT/"
-   }
-  ],
-  "slot": "pazartesi 09:00"
- },
- {
   "time": "2026-11-15T22:08:49Z",
   "run": "43767139759",
   "event": "schedule",
@@ -4351,5 +4335,21 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48752493720",
   "videos": [],
   "slot": "21:00"
+ },
+ {
+  "time": "2026-12-12T00:12:29Z",
+  "run": "48901932045",
+  "event": "schedule",
+  "mode": "platform",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48901932045",
+  "videos": [
+   {
+    "title": "Netflix 300 Spartalı Dizisi İçin Onay Verdi: Zack Snyder İş Başında",
+    "url": "https://youtu.be/j-U25k-rOQo",
+    "instagram": "https://www.instagram.com/reel/Dg0_M14xjxq/"
+   }
+  ],
+  "slot": "10:00"
  }
 ]

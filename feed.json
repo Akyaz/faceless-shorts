@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-15T22:08:49Z",
-  "run": "43767139759",
-  "event": "schedule",
-  "mode": "debate",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43767139759",
-  "videos": [
-   {
-    "title": "Gaziantep FK Volkan Demirel Kararı Doğru Mu?",
-    "url": "https://youtu.be/v5W0gI6GGWQ",
-    "instagram": "https://www.instagram.com/reel/Dfx0UNRAV_1/"
-   }
-  ],
-  "slot": "20:30"
- },
- {
   "time": "2026-11-15T22:13:20Z",
   "run": "43767480130",
   "event": "schedule",
@@ -4351,5 +4335,21 @@
    }
   ],
   "slot": "10:00"
+ },
+ {
+  "time": "2026-12-12T02:00:45Z",
+  "run": "48916004194",
+  "event": "schedule",
+  "mode": "fact",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48916004194",
+  "videos": [
+   {
+    "title": "Peak Games: Türkiye'nin İlk Unicorn Girişimi Nasıl Doğdu?",
+    "url": "https://youtu.be/_yKbl2ix_fw",
+    "instagram": "https://www.instagram.com/reel/Dg1LjJKoUIF/"
+   }
+  ],
+  "slot": "12:00"
  }
 ]

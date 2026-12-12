@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-16T05:45:23Z",
-  "run": "43766148828",
-  "event": "schedule",
-  "mode": "debate",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43766148828",
-  "videos": [
-   {
-    "title": "Emekli Maaşlarına Enflasyon Üstü Zam Tartışması",
-    "url": "https://youtu.be/UXhaM5lQOPs",
-    "instagram": "https://www.instagram.com/reel/DfyonAJANy1/"
-   }
-  ],
-  "slot": "20:30"
- },
- {
   "time": "2026-11-16T05:46:43Z",
   "run": "43771756245",
   "event": "schedule",
@@ -4357,5 +4341,21 @@
    }
   ],
   "slot": "15:00"
+ },
+ {
+  "time": "2026-12-12T06:51:40Z",
+  "run": "48943488389",
+  "event": "schedule",
+  "mode": "culture",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48943488389",
+  "videos": [
+   {
+    "title": "Kızılcık Şerbeti 150. Bölüme Ulaştı: Sette Pasta Kesildi",
+    "url": "https://youtu.be/baa2ZihlwEM",
+    "instagram": "https://www.instagram.com/reel/Dg1s3I3B-Ma/"
+   }
+  ],
+  "slot": "17:00"
  }
 ]

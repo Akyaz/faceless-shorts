@@ -1,15 +1,5 @@
 [
  {
-  "time": "2026-11-16T21:52:12Z",
-  "run": "43962368228",
-  "event": "workflow_dispatch",
-  "mode": "platform",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43962368228",
-  "videos": [],
-  "slot": "10:00"
- },
- {
   "time": "2026-11-16T22:11:24Z",
   "run": "43963391545",
   "event": "workflow_dispatch",
@@ -4357,6 +4347,22 @@
   "status": "failure",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49036095148",
   "videos": [],
+  "slot": "10:00"
+ },
+ {
+  "time": "2026-12-12T23:06:30Z",
+  "run": "49037732957",
+  "event": "schedule",
+  "mode": "platform",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49037732957",
+  "videos": [
+   {
+    "title": "Netflix Yeni Gerilim Dizisi Poser'ın Yayın Tarihini Duyurdu",
+    "url": "https://youtu.be/_w9iRWkZRKo",
+    "instagram": "https://www.instagram.com/reel/Dg3cbCLhOHW/"
+   }
+  ],
   "slot": "10:00"
  }
 ]

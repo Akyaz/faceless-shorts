@@ -1,15 +1,5 @@
 [
  {
-  "time": "2026-11-16T05:46:43Z",
-  "run": "43771756245",
-  "event": "schedule",
-  "mode": "story",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43771756245",
-  "videos": [],
-  "slot": "21:00"
- },
- {
   "time": "2026-11-16T10:04:02Z",
   "run": "43844502102",
   "event": "workflow_dispatch",
@@ -4357,5 +4347,21 @@
    }
   ],
   "slot": "17:00"
+ },
+ {
+  "time": "2026-12-12T08:02:42Z",
+  "run": "48949287659",
+  "event": "schedule",
+  "mode": "sportstory",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48949287659",
+  "videos": [
+   {
+    "title": "Amedspor Çorum FK'yi 4-0 Mağlup Etti: Hasi'den Oyuncusuna Tepki",
+    "url": "https://youtu.be/WeONICYj1c0",
+    "instagram": "https://www.instagram.com/reel/Dg10_TjtlS1/"
+   }
+  ],
+  "slot": "19:00"
  }
 ]

@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-16T05:43:16Z",
-  "run": "43811528440",
-  "event": "workflow_dispatch",
-  "mode": "platform",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43811528440",
-  "videos": [
-   {
-    "title": "Bir Başkadır 2. Sezon Netflix'te Yayınlandı: 4 Bölümle Geldi",
-    "url": "https://youtu.be/YLGohVzk-Yg",
-    "instagram": "https://www.instagram.com/reel/DfyoXGugf4P/"
-   }
-  ],
-  "slot": "10:00"
- },
- {
   "time": "2026-11-16T05:45:23Z",
   "run": "43766148828",
   "event": "schedule",
@@ -4357,5 +4341,21 @@
    }
   ],
   "slot": "13:30"
+ },
+ {
+  "time": "2026-12-12T04:35:33Z",
+  "run": "48931322165",
+  "event": "schedule",
+  "mode": "fact",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/48931322165",
+  "videos": [
+   {
+    "title": "Dolmabahçe Sarayı: 5 Milyon Altınlık Dev Sarayın İlginç Tarihi",
+    "url": "https://youtu.be/2iAqVIKcyH4",
+    "instagram": "https://www.instagram.com/reel/Dg1dSJDzmdI/"
+   }
+  ],
+  "slot": "15:00"
  }
 ]

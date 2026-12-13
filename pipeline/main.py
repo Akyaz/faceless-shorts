@@ -16,7 +16,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from . import captions, evergreen, horoscope, images, music, onthisday, platforms, playlists, render, review, scenes, script, trends
+from . import captions, evergreen, horoscope, images, music, onthisday, platforms, playlists, render, review, scenes, script, trends, zodiac_card
 
 
 def _offline_audio(text, out_path):
@@ -166,7 +166,10 @@ def _item_images(seg, plan, out_dir):
     """Özet maddesinin görseli, tek konulu haberle aynı karar (subject_kind): olayda yer alan kişinin fotoğrafı; yoksa
     olayın şehrinin fotoğrafı; o da yoksa görsel yok, madde bilgi kartıyla anlatılır. Ülke düzeyinde genel arama yok:
     sabah özetinde Karadeniz'deki yağış uyarısına güneşli Boğaz, Çin'deki zirveye 2023'teki başka bir zirvenin
-    salonu geldi (15 Kasım 2026). Burç kartı gibi elle verilen görsel olduğu gibi kullanılır."""
+    salonu geldi (15 Kasım 2026). Elle verilen görsel olduğu gibi kullanılır; burç maddesinin görseli kanalın
+    kendi çizdiği takımyıldızı kartıdır (13 Aralık 2026)."""
+    if seg.get("zodiac"):
+        return [(zodiac_card.draw(*seg["zodiac"], out_dir / "burc.png"), zodiac_card.CREDIT)]
     item = {"title": seg.get("heading") or seg["text"], "sources": [seg.get("headline") or plan["sources"][0]],
             **{k: seg.get(k) for k in ("image_queries", "object_query", "place", "image_files")}}
     if seg.get("image_files"):

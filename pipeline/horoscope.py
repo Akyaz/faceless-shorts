@@ -3,7 +3,8 @@
 Yorum yalnızca "Koç için yorum yaz" diye istenince her hafta aynı genel cümleler çıkıyor. Bu yüzden haftanın
 gökyüzü olayları (gezegenlerin burç değiştirdiği günler, dolunay ve yeniay, geri hareket, Ay'ın hangi gün hangi
 burçta olduğu) PyEphem ile hesaplanır ve Gemini yorumu bu tarihlere dayandırır. Burçlar tropikal zodyağa göre
-(günün ekinoksuna göre ekliptik boylam). Görsel, her burcun 1824 tarihli Urania's Mirror kartı (Commons, kamu malı).
+(günün ekinoksuna göre ekliptik boylam). Görsel, her burcun gece gökyüzündeki takımyıldızı kartı (zodiac_card; 13 Aralık
+2026'ya kadar 1824 tarihli Urania's Mirror gravürüydü).
 """
 import datetime
 import json
@@ -18,22 +19,20 @@ MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağ
           "Aralık"]
 DAYS = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 
-CARD = "File:Sidney Hall - Urania's Mirror - {}"
-# (ad, tarih aralığı, yönetici gezegen, element, Commons kartı); sıra zodyak sırası, boylam 0° Koç
+# (ad, tarih aralığı, yönetici gezegen, element); sıra zodyak sırası, boylam 0° Koç
 SIGNS = [
-    ("Koç", "21 Mart - 19 Nisan", "Mars", "ateş", CARD.format("Aries and Musca Borealis.jpg")),
-    ("Boğa", "20 Nisan - 20 Mayıs", "Venüs", "toprak", CARD.format("Taurus.jpg")),
-    ("İkizler", "21 Mayıs - 20 Haziran", "Merkür", "hava", CARD.format("Gemini.jpg")),
-    ("Yengeç", "21 Haziran - 22 Temmuz", "Ay", "su", CARD.format("Cancer.jpg")),
-    ("Aslan", "23 Temmuz - 22 Ağustos", "Güneş", "ateş", CARD.format("Leo Major and Leo Minor.jpg")),
-    ("Başak", "23 Ağustos - 22 Eylül", "Merkür", "toprak", CARD.format("Virgo.jpg")),
-    ("Terazi", "23 Eylül - 22 Ekim", "Venüs", "hava", CARD.format("Libra.jpg")),
-    ("Akrep", "23 Ekim - 21 Kasım", "Mars", "su", CARD.format("Scorpio.jpg")),
-    ("Yay", "22 Kasım - 21 Aralık", "Jüpiter", "ateş",
-     CARD.format("Sagittarius and Corona Australis, Microscopium, and Telescopium.png")),
-    ("Oğlak", "22 Aralık - 19 Ocak", "Satürn", "toprak", CARD.format("Capricornus.jpg")),
-    ("Kova", "20 Ocak - 18 Şubat", "Satürn", "hava", CARD.format("Aquarius, Piscis Australis & Ballon Aerostatique.jpg")),
-    ("Balık", "19 Şubat - 20 Mart", "Jüpiter", "su", CARD.format("Pisces.jpg")),
+    ("Koç", "21 Mart - 19 Nisan", "Mars", "ateş"),
+    ("Boğa", "20 Nisan - 20 Mayıs", "Venüs", "toprak"),
+    ("İkizler", "21 Mayıs - 20 Haziran", "Merkür", "hava"),
+    ("Yengeç", "21 Haziran - 22 Temmuz", "Ay", "su"),
+    ("Aslan", "23 Temmuz - 22 Ağustos", "Güneş", "ateş"),
+    ("Başak", "23 Ağustos - 22 Eylül", "Merkür", "toprak"),
+    ("Terazi", "23 Eylül - 22 Ekim", "Venüs", "hava"),
+    ("Akrep", "23 Ekim - 21 Kasım", "Mars", "su"),
+    ("Yay", "22 Kasım - 21 Aralık", "Jüpiter", "ateş"),
+    ("Oğlak", "22 Aralık - 19 Ocak", "Satürn", "toprak"),
+    ("Kova", "20 Ocak - 18 Şubat", "Satürn", "hava"),
+    ("Balık", "19 Şubat - 20 Mart", "Jüpiter", "su"),
 ]
 PARTS = {1: SIGNS[0:4], 2: SIGNS[4:8], 3: SIGNS[8:12]}
 
@@ -158,7 +157,7 @@ def plan(part, now=None):
         events="\n".join(f"- {e}" for e in heavens["events"]) or "- (bu hafta burç değişimi yok)",
         moon="\n".join(f"- {m}" for m in heavens["moon"]),
         signs="\n".join(f"- {n} ({dates}): yönetici gezegen {ruler}, {element} elementi"
-                        for n, dates, ruler, element, _ in signs))
+                        for n, dates, ruler, element in signs))
     out = json.loads(script._generate(prompt, os.environ["GEMINI_API_KEY"]))
     texts = {str(s.get("name", "")).strip(): str(s.get("text", "")).strip() for s in out.get("signs") or []}
     missing = [s[0] for s in signs if not texts.get(s[0])]
@@ -170,20 +169,21 @@ def plan(part, now=None):
 
     source = {"title": f"Haftanın gökyüzü ({week}): gezegen konumları PyEphem ile hesaplandı",
               "source": "PyEphem", "link": "https://rhodesmill.org/pyephem/"}
-    segments = [{"kind": "intro", "text": script._sentence(out["intro"]), "image_files": [signs[0][4]]}]
-    for i, (name, dates, *_rest, card) in enumerate(signs, 1):
+    # Giriş ilk burcun, kapanış son burcun kartını kullanır (main._item_images)
+    segments = [{"kind": "intro", "text": script._sentence(out["intro"])}]
+    for i, (name, dates, ruler, element) in enumerate(signs, 1):
         # Tarih aralığı başlıkta iki satıra bölünüyordu; üstteki etikete taşındı
         segments.append({"kind": "item", "label": f"{i}/4 · {dates.replace('i', 'İ').upper()}", "heading": name,
-                         "text": script._sentence(texts[name]), "source": "", "image_files": [card],
+                         "text": script._sentence(texts[name]), "source": "", "zodiac": [name, element, ruler],
                          "headline": source})
     outro = str(out.get("outro") or "").strip()
     if outro and not (script.sentence_problems([outro]) or script.weak_ending([outro]) or outro.endswith("?")):
-        segments.append({"kind": "outro", "text": script._sentence(outro), "image_files": [signs[-1][4]]})
+        segments.append({"kind": "outro", "text": script._sentence(outro)})
     else:  # kapanış ilkesine uymayan kapanış yerine video son burçla biter
         print(f"Kapanış çıkarıldı: {outro}")
     return {"title": f"{', '.join(s[0] for s in signs)} Haftalık Burç Yorumu ({week})", "hook_title": f"{week} Burç Yorumu",
             "label": "HAFTALIK BURÇ", "lang": "tr", "segments": segments, "sources": [source],
-            "kind": "horoscope", "mood": "umutlu", "category": "24",
+            "kind": "horoscope", "own_images": True, "mood": "umutlu", "category": "24",
             "hashtags": ["burçyorumu", "haftalıkburç", "astroloji"], "pronounce": script._pronounce(out),
             "texts": {"subscribe": "Her pazar haftalık burç yorumları bu kanalda. Kaçırmamak için abone ol. "
                                    "Burç yorumları eğlence amaçlıdır.",

@@ -45,7 +45,7 @@ class Plan(unittest.TestCase):
         items = [s for s in plan["segments"] if s["kind"] == "item"]
         self.assertEqual(items[0]["heading"], "Aslan")
         self.assertEqual(items[3]["label"], "4/4 · 23 EKİM - 21 KASIM")
-        self.assertTrue(all(s["image_files"] for s in plan["segments"]))
+        self.assertEqual(items[3]["zodiac"], ["Akrep", "su", "Mars"])  # kanalın çizdiği takımyıldızı kartı
         self.assertIn("Yeniay Akrep burcunda", gen.call_args[0][0])  # gökyüzü olayları isteme giriyor
 
     def test_missing_sign_fails(self):
@@ -53,6 +53,23 @@ class Plan(unittest.TestCase):
                 mock.patch("pipeline.script._generate", return_value=self.reply(["Koç", "Boğa"])):
             with self.assertRaises(RuntimeError):
                 horoscope.plan(1, MONDAY)
+
+
+class ZodiacCard(unittest.TestCase):
+    def test_every_sign_draws(self):
+        # 13 Aralık 2026: Urania's Mirror gravürü yerine takımyıldızı kartı; veri dosyasında 12 burcun hepsi var
+        import tempfile
+        from pathlib import Path
+        from PIL import Image
+        from pipeline import main, zodiac_card
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, _, ruler, element in horoscope.SIGNS:
+                path = zodiac_card.draw(name, element, ruler, Path(tmp) / f"{name}.png")
+                self.assertEqual(Image.open(path).size, (1080, 1920))
+            seg = {"kind": "item", "text": "x", "zodiac": ["Koç", "ateş", "Mars"]}
+            (path, credit), = main._item_images(seg, {"sources": [{}]}, Path(tmp) / "item")
+            self.assertTrue(path.exists())
+            self.assertIn("d3-celestial", credit)
 
 
 class Schedule(unittest.TestCase):

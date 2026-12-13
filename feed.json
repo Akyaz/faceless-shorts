@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-16T23:29:51Z",
-  "run": "43978662882",
-  "event": "schedule",
-  "mode": "culture",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43978662882",
-  "videos": [
-   {
-    "title": "Şarkıcı Çelik Veresiye Borçlarını Ödedi: Haluk Levent Benzetmesine Tepki Gösterdi",
-    "url": "https://youtu.be/dC8i8cJlNi0",
-    "instagram": "https://www.instagram.com/reel/Df0iYe9D9t9/"
-   }
-  ],
-  "slot": "17:00"
- },
- {
   "time": "2026-11-16T23:53:05Z",
   "run": "43982917714",
   "event": "schedule",
@@ -4370,5 +4354,21 @@
    }
   ],
   "slot": "13:30"
+ },
+ {
+  "time": "2026-12-13T03:26:21Z",
+  "run": "49061038677",
+  "event": "schedule",
+  "mode": "fact",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49061038677",
+  "videos": [
+   {
+    "title": "Golden Gate Köprüsü: 887 Bin Tonluk Mühendislik Efsanesi",
+    "url": "https://youtu.be/6KEPO9EN-cc",
+    "instagram": "https://www.instagram.com/reel/Dg36KkbiT7T/"
+   }
+  ],
+  "slot": "15:00"
  }
 ]

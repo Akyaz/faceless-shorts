@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-17T17:42:51Z",
-  "run": "44138019027",
-  "event": "workflow_dispatch",
-  "mode": "debate",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44138019027",
-  "videos": [
-   {
-    "title": "Carlos Cuesta Galatasaray'a Dönüyor: Kadroda Yer Almalı mı?",
-    "url": "https://youtu.be/fJl6zRTJiBs",
-    "instagram": "https://www.instagram.com/reel/Df2fgk9D1g9/"
-   }
-  ],
-  "slot": "20:30"
- },
- {
   "time": "2026-11-17T18:00:35Z",
   "run": "44142148594",
   "event": "workflow_dispatch",
@@ -4382,5 +4366,21 @@
     "instagram": null
    }
   ]
+ },
+ {
+  "time": "2026-12-13T21:39:53Z",
+  "run": "49166976364",
+  "event": "schedule",
+  "mode": "horoscope3",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49166976364",
+  "videos": [
+   {
+    "title": "Yay, Oğlak, Kova, Balık Haftalık Burç Yorumu (14-20 Aralık)",
+    "url": "https://youtu.be/iO2wl1JiVJ0",
+    "instagram": "https://www.instagram.com/reel/Dg53QtBuVYL/"
+   }
+  ],
+  "slot": "pazar 09:00"
  }
 ]

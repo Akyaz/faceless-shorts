@@ -1,15 +1,5 @@
 [
  {
-  "time": "2026-11-16T23:53:05Z",
-  "run": "43982917714",
-  "event": "schedule",
-  "mode": "sportstory",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43982917714",
-  "videos": [],
-  "slot": "19:00"
- },
- {
   "time": "2026-11-17T00:18:35Z",
   "run": "43985742972",
   "event": "schedule",
@@ -4370,5 +4360,21 @@
    }
   ],
   "slot": "15:00"
+ },
+ {
+  "time": "2026-12-13T05:28:31Z",
+  "run": "49071456861",
+  "event": "schedule",
+  "mode": "culture",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49071456861",
+  "videos": [
+   {
+    "title": "Karakuyu'nun Yayın Tarihi Belli Oldu: Onur Tuna ve Özge Törer Başrolde",
+    "url": "https://youtu.be/upw9Vd47uwk",
+    "instagram": "https://www.instagram.com/reel/Dg4IIlWzdTW/"
+   }
+  ],
+  "slot": "17:00"
  }
 ]

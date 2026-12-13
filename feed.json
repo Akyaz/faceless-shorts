@@ -1,15 +1,5 @@
 [
  {
-  "time": "2026-11-17T00:52:49Z",
-  "run": "43991073626",
-  "event": "schedule",
-  "mode": "debate",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43991073626",
-  "videos": [],
-  "slot": "20:30"
- },
- {
   "time": "2026-11-17T01:05:18Z",
   "run": "43992621382",
   "event": "schedule",
@@ -4376,5 +4366,22 @@
    }
   ],
   "slot": "19:00"
+ },
+ {
+  "time": "2026-12-13T06:58:09Z",
+  "run": "49078045262",
+  "event": "schedule",
+  "mode": "longform",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49078045262",
+  "videos": [
+   {
+    "title": "Apollo 13: How Three Astronauts Came Home in a Lifeboat Built for Two",
+    "url": "https://youtu.be/K1PlvLVl7a0",
+    "instagram": null
+   }
+  ],
+  "slot": "20:00",
+  "script": "scripts/longform/en-apollo-13.json"
  }
 ]

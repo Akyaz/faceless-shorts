@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-17T01:10:23Z",
-  "run": "43992944355",
-  "event": "schedule",
-  "mode": "story",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/43992944355",
-  "videos": [
-   {
-    "title": "Fed ve ECB'den Yapay Zeka Uyarısı: Finansal İstikrar Riski",
-    "url": "https://youtu.be/TjJDoPN0z6g",
-    "instagram": "https://www.instagram.com/reel/Df0t7NxDZo2/"
-   }
-  ],
-  "slot": "21:00"
- },
- {
   "time": "2026-11-17T08:43:24Z",
   "run": "44048623731",
   "event": "workflow_dispatch",
@@ -4381,6 +4365,16 @@
   "mode": "debate",
   "status": "failure",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49079010320",
+  "videos": [],
+  "slot": "20:30"
+ },
+ {
+  "time": "2026-12-13T07:05:42Z",
+  "run": "49079836300",
+  "event": "schedule",
+  "mode": "debate",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49079836300",
   "videos": [],
   "slot": "20:30"
  }

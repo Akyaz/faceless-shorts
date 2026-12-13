@@ -1,15 +1,5 @@
 [
  {
-  "time": "2026-11-17T10:49:49Z",
-  "run": "44065272561",
-  "event": "workflow_dispatch",
-  "mode": "debate",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44065272561",
-  "videos": [],
-  "slot": "20:30"
- },
- {
   "time": "2026-11-17T17:42:51Z",
   "run": "44138019027",
   "event": "workflow_dispatch",
@@ -4377,5 +4367,20 @@
    }
   ],
   "slot": "pazar 09:00"
+ },
+ {
+  "time": "2026-12-13T12:48:03Z",
+  "run": "49111258890",
+  "event": "workflow_dispatch",
+  "mode": "horoscope2",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49111258890",
+  "videos": [
+   {
+    "title": "Aslan, Başak, Terazi, Akrep Haftalık Burç Yorumu (14-20 Aralık)",
+    "url": null,
+    "instagram": null
+   }
+  ]
  }
 ]

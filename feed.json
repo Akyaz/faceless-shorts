@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-17T08:45:34Z",
-  "run": "44048620110",
-  "event": "workflow_dispatch",
-  "mode": "platform",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44048620110",
-  "videos": [
-   {
-    "title": "Çarpışma Anı Netflix Türkiye'de 2 Haftadır Zirvede",
-    "url": "https://youtu.be/_NL6N2zPb7Y",
-    "instagram": "https://www.instagram.com/reel/Df1iA32EyxV/"
-   }
-  ],
-  "slot": "10:00"
- },
- {
   "time": "2026-11-17T09:07:00Z",
   "run": "44048638149",
   "event": "workflow_dispatch",
@@ -4377,5 +4361,21 @@
    }
   ],
   "slot": "21:00"
+ },
+ {
+  "time": "2026-12-13T12:05:23Z",
+  "run": "49107009884",
+  "event": "workflow_dispatch",
+  "mode": "horoscope1",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49107009884",
+  "videos": [
+   {
+    "title": "Koç, Boğa, İkizler, Yengeç Haftalık Burç Yorumu (14-20 Aralık)",
+    "url": "https://youtu.be/4ZU6gM0fRxg",
+    "instagram": "https://www.instagram.com/reel/Dg41iZ6Bx2e/"
+   }
+  ],
+  "slot": "pazar 08:00"
  }
 ]

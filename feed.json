@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-17T09:37:18Z",
-  "run": "44055625038",
-  "event": "workflow_dispatch",
-  "mode": "platform",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44055625038",
-  "videos": [
-   {
-    "title": "Bir Başkadır 2. Sezonuyla Netflix Türkiye Listesinde Zirvede",
-    "url": null,
-    "instagram": null
-   }
-  ]
- },
- {
   "time": "2026-11-17T10:49:49Z",
   "run": "44065272561",
   "event": "workflow_dispatch",
@@ -4376,5 +4361,21 @@
    }
   ],
   "slot": "pazar 08:30"
+ },
+ {
+  "time": "2026-12-13T12:24:23Z",
+  "run": "49107015083",
+  "event": "workflow_dispatch",
+  "mode": "horoscope3",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49107015083",
+  "videos": [
+   {
+    "title": "Yay, Oğlak, Kova, Balık Haftalık Burç Yorumu (14-20 Aralık)",
+    "url": "https://youtu.be/Y1Qr43iU11c",
+    "instagram": "https://www.instagram.com/reel/Dg43sPpi89G/"
+   }
+  ],
+  "slot": "pazar 09:00"
  }
 ]

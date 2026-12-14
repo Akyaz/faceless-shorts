@@ -1,15 +1,5 @@
 [
  {
-  "time": "2026-11-17T23:13:06Z",
-  "run": "44197158615",
-  "event": "schedule",
-  "mode": "sportstory",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44197158615",
-  "videos": [],
-  "slot": "19:00"
- },
- {
   "time": "2026-11-17T23:31:42Z",
   "run": "44199679117",
   "event": "schedule",
@@ -4390,5 +4380,21 @@
    }
   ],
   "slot": "13:30"
+ },
+ {
+  "time": "2026-12-14T02:45:32Z",
+  "run": "49200028067",
+  "event": "schedule",
+  "mode": "fact",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49200028067",
+  "videos": [
+   {
+    "title": "Nuri Demirağ: Sigara Kâğıdından Uçak Fabrikasına Uzanan Yol",
+    "url": "https://youtu.be/RnAZO3Ixftk",
+    "instagram": "https://www.instagram.com/reel/Dg6aSbMhkxU/"
+   }
+  ],
+  "slot": "15:00"
  }
 ]

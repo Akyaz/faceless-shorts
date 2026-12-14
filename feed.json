@@ -1,14 +1,5 @@
 [
  {
-  "time": "2026-11-17T18:01:32Z",
-  "run": "44142394319",
-  "event": "workflow_dispatch",
-  "mode": "debate",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44142394319",
-  "videos": []
- },
- {
   "time": "2026-11-17T22:05:51Z",
   "run": "44184820098",
   "event": "schedule",
@@ -4383,5 +4374,21 @@
    }
   ],
   "slot": "10:00"
+ },
+ {
+  "time": "2026-12-14T00:15:52Z",
+  "run": "49183395418",
+  "event": "schedule",
+  "mode": "fact",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49183395418",
+  "videos": [
+   {
+    "title": "El-Cezeri: 800 Yıl Önce Robot Yapan Mühendis",
+    "url": "https://youtu.be/q_Vf-8GeB8w",
+    "instagram": "https://www.instagram.com/reel/Dg6JKexo7-o/"
+   }
+  ],
+  "slot": "12:00"
  }
 ]

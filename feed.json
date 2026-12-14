@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-18T01:07:06Z",
-  "run": "44212271325",
-  "event": "schedule",
-  "mode": "story",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44212271325",
-  "videos": [
-   {
-    "title": "Erling Haaland Norveç'i Çeyrek Finale Taşıdı: Danimarka 2-3 Norveç",
-    "url": "https://youtu.be/gp-1k7FFddw",
-    "instagram": "https://www.instagram.com/reel/Df3SV3nGSzL/"
-   }
-  ],
-  "slot": "21:00"
- },
- {
   "time": "2026-11-18T21:59:39Z",
   "run": "44403462482",
   "event": "schedule",
@@ -4402,5 +4386,15 @@
   ],
   "slot": "20:00",
   "script": "scripts/longform/tr-gobeklitepe.json"
+ },
+ {
+  "time": "2026-12-14T07:28:49Z",
+  "run": "49233366246",
+  "event": "schedule",
+  "mode": "story",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49233366246",
+  "videos": [],
+  "slot": "21:00"
  }
 ]

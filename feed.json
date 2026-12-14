@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-17T22:05:51Z",
-  "run": "44184820098",
-  "event": "schedule",
-  "mode": "culture",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44184820098",
-  "videos": [
-   {
-    "title": "Yeni James Bond Robert Pattinson Oldu",
-    "url": "https://youtu.be/yrNic1zp72E",
-    "instagram": "https://www.instagram.com/reel/Df29oCIE1_S/"
-   }
-  ],
-  "slot": "17:00"
- },
- {
   "time": "2026-11-17T23:13:06Z",
   "run": "44197158615",
   "event": "schedule",
@@ -4390,5 +4374,21 @@
    }
   ],
   "slot": "12:00"
+ },
+ {
+  "time": "2026-12-14T02:04:09Z",
+  "run": "49195603138",
+  "event": "schedule",
+  "mode": "matchday",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49195603138",
+  "videos": [
+   {
+    "title": "Gaziantep FK - Beşiktaş Maçı Bugün Saat Kaçta? 14 Aralık Süper Lig Maç Programı",
+    "url": "https://youtu.be/o5ShqandlJA",
+    "instagram": "https://www.instagram.com/reel/Dg6VjRaBj1P/"
+   }
+  ],
+  "slot": "13:30"
  }
 ]

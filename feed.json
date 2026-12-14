@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-17T23:31:42Z",
-  "run": "44199679117",
-  "event": "schedule",
-  "mode": "sportstory",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44199679117",
-  "videos": [
-   {
-    "title": "Fenerbahçe Tarfin 115-81 LDLC Asvel Maç Sonucu",
-    "url": "https://youtu.be/XtzdYZjAjFo",
-    "instagram": "https://www.instagram.com/reel/Df3Hbd6kjgP/"
-   }
-  ],
-  "slot": "19:00"
- },
- {
   "time": "2026-11-17T23:58:06Z",
   "run": "44203111077",
   "event": "schedule",
@@ -4396,5 +4380,21 @@
    }
   ],
   "slot": "15:00"
+ },
+ {
+  "time": "2026-12-14T04:49:44Z",
+  "run": "49213903665",
+  "event": "schedule",
+  "mode": "culture",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49213903665",
+  "videos": [
+   {
+    "title": "TRT 'Kabakçığın Hayatı' Filmini Yayınlamaktan Vazgeçti",
+    "url": "https://youtu.be/zF9yc4jh1Pg",
+    "instagram": null
+   }
+  ],
+  "slot": "17:00"
  }
 ]

@@ -1,15 +1,5 @@
 [
  {
-  "time": "2026-11-18T00:29:14Z",
-  "run": "44203951309",
-  "event": "schedule",
-  "mode": "story",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44203951309",
-  "videos": [],
-  "slot": "21:00"
- },
- {
   "time": "2026-11-18T01:07:06Z",
   "run": "44212271325",
   "event": "schedule",
@@ -4395,5 +4385,22 @@
    }
   ],
   "slot": "20:30"
+ },
+ {
+  "time": "2026-12-14T07:23:36Z",
+  "run": "49230792564",
+  "event": "schedule",
+  "mode": "longform",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49230792564",
+  "videos": [
+   {
+    "title": "Göbeklitepe: Piramitlerden 7.000 Yıl Önce Bu Taşları Kim Dikti?",
+    "url": "https://youtu.be/l2a1oFkzJwY",
+    "instagram": null
+   }
+  ],
+  "slot": "20:00",
+  "script": "scripts/longform/tr-gobeklitepe.json"
  }
 ]

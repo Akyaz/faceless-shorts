@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-18T00:08:22Z",
-  "run": "44203715886",
-  "event": "schedule",
-  "mode": "debate",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44203715886",
-  "videos": [
-   {
-    "title": "Fenerbahçe Tarfin ASVEL'i 34 sayı farkla yendi, bu skor normal mi?",
-    "url": "https://youtu.be/f-cW1MZSryg",
-    "instagram": "https://www.instagram.com/reel/Df3LoGjGR0X/"
-   }
-  ],
-  "slot": "20:30"
- },
- {
   "time": "2026-11-18T00:10:24Z",
   "run": "44201774346",
   "event": "schedule",
@@ -4402,5 +4386,15 @@
    }
   ],
   "slot": "19:00"
+ },
+ {
+  "time": "2026-12-14T07:16:19Z",
+  "run": "49232237408",
+  "event": "schedule",
+  "mode": "debate",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49232237408",
+  "videos": [],
+  "slot": "20:30"
  }
 ]

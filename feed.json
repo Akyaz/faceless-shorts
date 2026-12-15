@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-19T19:57:02Z",
-  "run": "44601169157",
-  "event": "workflow_dispatch",
-  "mode": "weekly",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44601169157",
-  "videos": [
-   {
-    "title": "Emekli Maaşlarına Zam Tartışması ve GSS Borçlarının Silinmesi Teklifi",
-    "url": "https://youtu.be/YMPP2bjG3FI",
-    "instagram": null
-   }
-  ]
- },
- {
   "time": "2026-11-19T20:21:47Z",
   "run": "44606283751",
   "event": "workflow_dispatch",
@@ -4399,5 +4384,21 @@
   ],
   "slot": "20:00",
   "script": "scripts/longform/en-krakatoa.json"
+ },
+ {
+  "time": "2026-12-15T13:36:09Z",
+  "run": "49551419286",
+  "event": "schedule",
+  "mode": "story",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49551419286",
+  "videos": [
+   {
+    "title": "İstanbul Fırtına Uyarısı: Valilik Saat Vererek Uyardı",
+    "url": "https://youtu.be/6GdUbGyShJo",
+    "instagram": "https://www.instagram.com/reel/Dg-JiLMB5gA/"
+   }
+  ],
+  "slot": "21:00"
  }
 ]

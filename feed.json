@@ -1,14 +1,5 @@
 [
  {
-  "time": "2026-11-19T19:50:48Z",
-  "run": "44601126200",
-  "event": "workflow_dispatch",
-  "mode": "trend",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44601126200",
-  "videos": []
- },
- {
   "time": "2026-11-19T19:57:02Z",
   "run": "44601169157",
   "event": "workflow_dispatch",
@@ -4391,5 +4382,22 @@
    }
   ],
   "slot": "20:30"
+ },
+ {
+  "time": "2026-12-15T13:31:06Z",
+  "run": "49547355707",
+  "event": "schedule",
+  "mode": "longform",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49547355707",
+  "videos": [
+   {
+    "title": "Krakatoa 1883: The Loudest Sound in Recorded History",
+    "url": "https://youtu.be/Z-iquAx7OjI",
+    "instagram": null
+   }
+  ],
+  "slot": "20:00",
+  "script": "scripts/longform/en-krakatoa.json"
  }
 ]

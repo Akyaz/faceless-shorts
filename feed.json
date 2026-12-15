@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-19T10:06:09Z",
-  "run": "44479899280",
-  "event": "workflow_dispatch",
-  "mode": "debate",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44502446153",
-  "videos": [
-   {
-    "title": "Yeni Parti İzleme Komisyonu'na üye vermeli mi?",
-    "url": "https://youtu.be/QuuIIsgyByM",
-    "instagram": "https://www.instagram.com/reel/Df61N88j5PP/"
-   }
-  ]
- },
- {
   "time": "2026-11-19T10:12:35Z",
   "run": "44501258785",
   "event": "workflow_dispatch",
@@ -4389,5 +4374,21 @@
     "instagram": null
    }
   ]
+ },
+ {
+  "time": "2026-12-15T11:19:10Z",
+  "run": "49524575342",
+  "event": "schedule",
+  "mode": "culture",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49524575342",
+  "videos": [
+   {
+    "title": "2 Aile Arasında Gişede 1,9 Milyon İzleyiciye Ulaştı",
+    "url": "https://youtu.be/VS50eqIX1jk",
+    "instagram": "https://www.instagram.com/reel/Dg952NEJBva/"
+   }
+  ],
+  "slot": "17:00"
  }
 ]

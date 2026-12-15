@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-19T07:33:11Z",
-  "run": "44476896503",
-  "event": "workflow_dispatch",
-  "mode": "culture",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44480465493",
-  "videos": [
-   {
-    "title": "Cevher Dizisinin İlk Fragmanı Yayınlandı: Elçin Sangu Ekranlara Dönüyor",
-    "url": "https://youtu.be/cFrjhge8dV8",
-    "instagram": "https://www.instagram.com/reel/Df6j2gsD6Yg/"
-   }
-  ]
- },
- {
   "time": "2026-11-19T10:06:09Z",
   "run": "44479899280",
   "event": "workflow_dispatch",
@@ -4389,5 +4374,20 @@
   "status": "failure",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49502859561",
   "videos": []
+ },
+ {
+  "time": "2026-12-15T09:16:01Z",
+  "run": "49504649219",
+  "event": "workflow_dispatch",
+  "mode": "hisse",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49504649219",
+  "videos": [
+   {
+    "title": "THYAO Hisse Dosyası: Türk Hava Yolları bilanço, F/K, teknik görünüm (14 Aralık)",
+    "url": null,
+    "instagram": null
+   }
+  ]
  }
 ]

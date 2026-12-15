@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-19T22:50:25Z",
-  "run": "44631729014",
-  "event": "schedule",
-  "mode": "sportstory",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44631729014",
-  "videos": [
-   {
-    "title": "Arda Güler ve Kenan Yıldız Globe Soccer Ödülleri'ne Aday Gösterildi",
-    "url": "https://youtu.be/7WfQYZZcnbo",
-    "instagram": "https://www.instagram.com/reel/Df8MTK4D0Of/"
-   }
-  ],
-  "slot": "19:00"
- },
- {
   "time": "2026-11-19T23:43:13Z",
   "run": "44637238675",
   "event": "schedule",
@@ -4403,6 +4387,21 @@
     "title": "SASA Hisse Dosyası: Sasa Polyester bilanço, F/K, teknik görünüm (15 Aralık)",
     "url": "https://youtu.be/Xr3mi6CnI1g",
     "instagram": "https://www.instagram.com/reel/Dg-aSDmBvM_/"
+   }
+  ]
+ },
+ {
+  "time": "2026-12-15T17:14:08Z",
+  "run": "49598880044",
+  "event": "workflow_dispatch",
+  "mode": "hisse",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49598880044",
+  "videos": [
+   {
+    "title": "EREGL Hisse Dosyası: Ereğli Demir Çelik bilanço, F/K, teknik görünüm (15 Aralık)",
+    "url": "https://youtu.be/EU1cqLCOH3A",
+    "instagram": "https://www.instagram.com/reel/Dg-idYlAbb9/"
    }
   ]
  }

@@ -1,15 +1,5 @@
 [
  {
-  "time": "2026-11-18T23:07:19Z",
-  "run": "44414173610",
-  "event": "schedule",
-  "mode": "sportstory",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44414173610",
-  "videos": [],
-  "slot": "19:00"
- },
- {
   "time": "2026-11-18T23:12:24Z",
   "run": "44416254180",
   "event": "schedule",
@@ -4396,5 +4386,21 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49332048978",
   "videos": [],
   "slot": "18:45"
+ },
+ {
+  "time": "2026-12-15T02:03:22Z",
+  "run": "49443129579",
+  "event": "schedule",
+  "mode": "borsasabah",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49443129579",
+  "videos": [
+   {
+    "title": "Borsa Açılmadan: Küresel Piyasalar | Altın, Petrol, ABD Borsaları (15 Aralık)",
+    "url": "https://youtu.be/YelollxP1ho",
+    "instagram": "https://www.instagram.com/reel/Dg86QHzIypZ/"
+   }
+  ],
+  "slot": "09:20"
  }
 ]

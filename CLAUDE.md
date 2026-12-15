@@ -58,13 +58,14 @@ Yeni kural ancak eskisi kaldırılarak ya da birleştirilerek eklenir. Tür silm
 - **Kullanılmayan görseller:** kanal ve medya binaları, televizyon stüdyosu, büst ve heykel, "temsili" stok, eski ya
   da başka olaya ait görüntü. 29 Ekim'de Anıtkabir yok (10 Kasım içindir); Atatürk anılarında yalnızca belgeli olanlar.
 - **Alınmayan konular:** NASCAR, Amishler, Amerikan tarihi, poker, işkence tarihi, kadın suçlular, mahkeme davaları,
-  komplo teorileri, dini hikâyeler; yatırım tavsiyesi (borsa özeti yalnızca veriyi ve göstergeleri söyler; al, sat, hedef
-  gibi sözler yok, 29 Kasım 2026); yaşlılara sağlık tavsiyesi; magazinde söylenti ve
+  komplo teorileri, dini hikâyeler; yatırım tavsiyesi (borsa özeti ve hisse dosyası yalnızca veriyi ve göstergeleri
+  söyler; al, sat, hedef gibi sözler yok, 29 Kasım 2026; "uzman değerlendirmesi" yok, 15 Aralık 2026); yaşlılara sağlık tavsiyesi; magazinde söylenti ve
   özel hayat. Para serisinde yalnızca kesinleşmiş skandallar. Can kaybı olan haberde soru, merak kancası ve abone
   çağrısı yok.
 - **Takvim:** `pipeline/slots.py` `SLOTS`; saat değişirse panelin planı da (`faceless-shorts-panel/api.js`, `PLAN`).
   Borsa özeti hafta içi 18:45 (29 Kasım 2026), borsa açılmadan hafta içi 09:20; sabah takvimi
-  `pipeline/borsa_takvim.json`, yılda bir güncellenir (30 Kasım 2026). Uzun tarih videosu her gün 20:00'de (17 Kasım 2026); haftalık derleme takvimden çıktı, elle çalışır (15 Kasım 2026 ölçümü).
+  `pipeline/borsa_takvim.json`, yılda bir güncellenir (30 Kasım 2026). Hisse dosyası hafta içi 19:30, yalnızca büyük bir şirket
+  son 24 saatte bilanço açıkladıysa; elle hisse koduyla da üretilir (15 Aralık 2026). Uzun tarih videosu her gün 20:00'de (17 Kasım 2026); haftalık derleme takvimden çıktı, elle çalışır (15 Kasım 2026 ölçümü).
 - Yabancı isimler Türkçe seslendirmede doğru okunur (`pronounce`). Son ~10 günde kullanılan görsel tekrar seçilmez.
 
 ## Geliştirme

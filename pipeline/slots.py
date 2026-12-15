@@ -59,6 +59,9 @@ SLOTS = {
     "45 15 * * 1-5": ("18:45", "borsa"), "10 16 * * 1-5": ("18:45", "borsa"),
     # 19:00: tek konulu spor haberi (taraftarı yoruma çağıran soruyla biter)
     "50 15 * * *": ("19:00", "sportstory"), "15 16 * * *": ("19:00", "sportstory"),
+    # Hafta içi 19:30: hisse dosyası (pipeline/hisse.py), yalnızca büyük bir şirket son 24 saatte KAP'a finansal
+    # rapor gönderdiyse; yoksa video çıkmaz. Kanal sahibi elle ve olaya bağlı ikisini birden istedi (15 Aralık 2026)
+    "20 16 * * 1-5": ("19:30", "hisse"), "45 16 * * 1-5": ("19:30", "hisse"),
     # 20:30 günün özeti yorum getirmiyordu: yerine "Sen ne dersin?" tartışma videosu
     "20 17 * * *": ("20:30", "debate"), "45 17 * * *": ("20:30", "debate"),
     # 13:00: yalnızca önceden zamanlanmış video varsa (ör. bayram tebriği); yoksa hiçbir şey üretilmez

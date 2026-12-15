@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-18T23:12:24Z",
-  "run": "44416254180",
-  "event": "schedule",
-  "mode": "sportstory",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44416254180",
-  "videos": [
-   {
-    "title": "Arda Güler Real Madrid Sözleşmesini 2032 Yılına Kadar Uzattı",
-    "url": "https://youtu.be/WrnNibEKe0w",
-    "instagram": "https://www.instagram.com/reel/Df5qBQmis8m/"
-   }
-  ],
-  "slot": "19:00"
- },
- {
   "time": "2026-11-18T23:31:23Z",
   "run": "44420722389",
   "event": "schedule",
@@ -4402,5 +4386,15 @@
    }
   ],
   "slot": "09:20"
+ },
+ {
+  "time": "2026-12-15T02:49:28Z",
+  "run": "49449651993",
+  "event": "schedule",
+  "mode": "platform",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49449651993",
+  "videos": [],
+  "slot": "10:00"
  }
 ]

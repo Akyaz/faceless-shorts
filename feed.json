@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-18T23:39:53Z",
-  "run": "44422267973",
-  "event": "schedule",
-  "mode": "story",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44422267973",
-  "videos": [
-   {
-    "title": "COP31'de su politikaları için finansman ve işbirliği arayışı",
-    "url": "https://youtu.be/nOvEK8kjZTA",
-    "instagram": "https://www.instagram.com/reel/Df5tKbagMLd/"
-   }
-  ],
-  "slot": "21:00"
- },
- {
   "time": "2026-11-18T23:44:17Z",
   "run": "44418993446",
   "event": "schedule",
@@ -4390,5 +4374,21 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49455681964",
   "videos": [],
   "slot": "10:00"
+ },
+ {
+  "time": "2026-12-15T05:49:29Z",
+  "run": "49473285026",
+  "event": "schedule",
+  "mode": "fact",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49473285026",
+  "videos": [
+   {
+    "title": "Mısır Piramitleri Hakkında Şaşırtıcı Gerçekler",
+    "url": "https://youtu.be/hKKxcNVCsGQ",
+    "instagram": "https://www.instagram.com/reel/Dg9UIR5uKoo/"
+   }
+  ],
+  "slot": "12:00"
  }
 ]

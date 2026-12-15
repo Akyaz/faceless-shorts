@@ -21,7 +21,9 @@ import random
 import re
 import ssl
 import subprocess
+import time
 import urllib.request
+from http import client as http_client
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -138,10 +140,27 @@ def pct(x):
 SSL_CTX = ssl.create_default_context()
 
 
-def http(url, timeout=25):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json,text/html"})
-    with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
-        return resp.read().decode("utf-8", "replace")
+TRIES = 3
+
+
+def http(url, timeout=25, body=None):
+    """GET ya da JSON gövdeli POST; yarıda kesilen ya da zaman aşımına uğrayan bağlantı iki kez daha denenir.
+    İş Yatırım GitHub sunucularına bazen yavaş yanıt veriyor: 14 Aralık borsa özeti BIST 100 listesi yarıda kesildiği
+    için (IncompleteRead), 15 Aralık hisse dosyası denemesi zaman aşımı yüzünden düştü."""
+    headers = {"User-Agent": UA, "Accept": "application/json,text/html"}
+    if body is not None:
+        headers["Content-Type"] = "application/json"
+    data = json.dumps(body).encode() if body is not None else None
+    for attempt in range(1, TRIES + 1):
+        try:
+            req = urllib.request.Request(url, data=data, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
+                return resp.read().decode("utf-8", "replace")
+        except (OSError, http_client.IncompleteRead) as exc:  # URLError, zaman aşımı ve bağlantı kopması OSError
+            if attempt == TRIES or getattr(exc, "code", 500) < 500:
+                raise
+            print(f"Bağlantı sorunu ({exc}); {attempt + 1}. deneme")
+            time.sleep(5 * attempt)
 
 
 def fetch(symbol):

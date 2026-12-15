@@ -22,7 +22,6 @@ import json
 import os
 import re
 import urllib.parse
-import urllib.request
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -42,11 +41,7 @@ REPEAT_DAYS = 60  # aynı şirketin dosyası bu kadar gün içinde tekrar çıkm
 
 
 def _json(url, body=None):
-    req = urllib.request.Request(url, data=json.dumps(body).encode() if body else None,
-                                 headers={"User-Agent": borsa.UA, "Accept": "application/json",
-                                          **({"Content-Type": "application/json"} if body else {})})
-    with urllib.request.urlopen(req, timeout=30, context=borsa.SSL_CTX) as resp:
-        return json.load(resp)
+    return json.loads(borsa.http(url, timeout=45, body=body))
 
 
 # ---------- veri ----------

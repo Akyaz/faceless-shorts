@@ -84,6 +84,24 @@ class Data(unittest.TestCase):
         self.assertEqual(len(hisse.closed(b, evening)["c"]), 5)
 
 
+class Retry(unittest.TestCase):
+    def test_cut_connection_is_retried(self):
+        # 14 Aralık 2026: BIST 100 listesi yarıda kesildi ve borsa özeti çıkmadı
+        import io
+        from http.client import IncompleteRead
+        calls = []
+
+        def urlopen(req, **kw):
+            calls.append(req)
+            if len(calls) == 1:
+                raise IncompleteRead(b"x", 10)
+            return mock.MagicMock(__enter__=lambda s: io.BytesIO(b'{"ok": 1}'), __exit__=lambda *a: False)
+        with mock.patch("urllib.request.urlopen", urlopen), mock.patch("time.sleep"):
+            self.assertEqual(hisse._json("https://example.org", {"a": 1}), {"ok": 1})
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(calls[1].get_header("Content-type"), "application/json")
+
+
 class Auto(unittest.TestCase):
     def test_reports_only_recent_financial_reports(self):
         now = datetime.datetime(2026, 11, 10, 19, 30, tzinfo=TR)

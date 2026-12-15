@@ -1,14 +1,5 @@
 [
  {
-  "time": "2026-11-19T20:21:47Z",
-  "run": "44606283751",
-  "event": "workflow_dispatch",
-  "mode": "trend",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44606283751",
-  "videos": []
- },
- {
   "time": "2026-11-19T21:57:52Z",
   "run": "44623129669",
   "event": "schedule",
@@ -4400,5 +4391,20 @@
    }
   ],
   "slot": "21:00"
+ },
+ {
+  "time": "2026-12-15T15:19:06Z",
+  "run": "49573036186",
+  "event": "workflow_dispatch",
+  "mode": "hisse",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49573036186",
+  "videos": [
+   {
+    "title": "PGSUS Hisse Dosyası: Pegasus bilanço, F/K, teknik görünüm (14 Aralık)",
+    "url": "https://youtu.be/XguODiuA4h4",
+    "instagram": "https://www.instagram.com/reel/Dg-VT63pWM8/"
+   }
+  ]
  }
 ]

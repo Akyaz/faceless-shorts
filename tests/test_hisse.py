@@ -51,6 +51,18 @@ class Text(unittest.TestCase):
         self.assertIn("net faiz geliri", text)
         self.assertIn("net zarar iki milyar lira", text)
 
+    def test_support_spoken_without_resistance(self):
+        d = data()
+        d["tech"].update(support=325.0, resistance=None, price=332.75)
+        self.assertIn("Destek üç yüz yirmi beş lira.", " ".join(hisse.script(d)))
+
+    def test_empty_news_sentence_rejected(self):
+        bad = "Şirket, Kasım 2026 trafik sonuçlarına ilişkin özel durum açıklaması yaptı."
+        self.assertIn("içeriksiz: yalnızca açıklama yapıldığını söylüyor",
+                      borsa.news_problems(bad, "Özel Durum Açıklaması (Genel): Kasım 2026 Trafik Sonuçları"))
+        good = "Şirket, Kasımda 7 milyon yolcu taşıdı."
+        self.assertEqual(borsa.news_problems(good, "Kasım 2026 trafik: 7 milyon yolcu"), [])
+
     def test_money(self):
         self.assertEqual(hisse.money(1.2e12), ("bir virgül iki trilyon lira", "1,2 trilyon TL"))
         self.assertEqual(hisse.money(4.6e10), ("kırk altı milyar lira", "46 milyar TL"))

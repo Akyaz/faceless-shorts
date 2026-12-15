@@ -866,6 +866,10 @@ def _supported(value, source_values):
     return any(abs(value * scale - v) <= abs(v) * 0.01 for v in source_values for scale in (1, 1e3, 1e6, 1e9))
 
 
+EMPTY_NEWS = re.compile(r"(ilişkin|hakkında|dair|konusunda)\s+(özel durum\s+)?(açıklama(sı)?|bildirim(i)?|duyuru(su)?)\s+"
+                        r"(yaptı|yayımladı|gönderdi|paylaştı)|açıklamada bulundu", re.I)
+
+
 def news_problems(sentence, headline):
     """Haber cümlesi: tavsiye sözü yok, kayıtta olmayan sayı yok, kısa (4. ilke: her bilgi kaynakta)."""
     problems = []
@@ -877,6 +881,10 @@ def news_problems(sentence, headline):
         problems.append(f"kayıtta olmayan sayı: {', '.join(tr_num(v, 2) for v in extra)}")
     if len(sentence.split()) > NEWS_WORDS + 2:
         problems.append("uzun")
+    # Bildirimin içeriğini değil yalnızca yapıldığını söyleyen cümle: "trafik sonuçlarına ilişkin özel durum açıklaması
+    # yaptı" (15 Aralık 2026 hisse dosyası denemesi). Haber yoksa paragraf hiç girmez.
+    if EMPTY_NEWS.search(sentence):
+        problems.append("içeriksiz: yalnızca açıklama yapıldığını söylüyor")
     # Ad bir önceki cümlede söyleniyor: "...ile CW Enerji. CW Enerji, ABD'ye..." tekrarı (29 Kasım 2026 denemesi)
     if not sentence.startswith("Şirket"):
         problems.append("'Şirket' ile başlamıyor")

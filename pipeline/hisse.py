@@ -251,8 +251,11 @@ def script(d, event=False, act="", news=None):
     paragraphs.append(" ".join(price))
     dec = borsa.level_decimals(t["price"])
     tech = [f"Son kapanış {say(t['price'], 2)} lira.", borsa._averages(t), borsa._rsi_note(t["rsi"])]
-    if t["support"] and t["resistance"]:
-        tech.append(f"Destek {say(t['support'], dec)}, direnç {say(t['resistance'], dec)} lira.")
+    # Kartta hangisi çiziliyorsa o söylenir (karttaki her sayı metinde; 15 Aralık denemesinde direnç yokken
+    # kartta "Destek 325" vardı, metinde yoktu)
+    levels = [f"{w} {say(t[k], dec)}" for k, w in (("support", "Destek"), ("resistance", "direnç")) if t[k]]
+    if levels:
+        tech.append(", ".join(levels).capitalize() + " lira.")
     paragraphs.append(" ".join(x for x in tech if x))
     if news:
         paragraphs.append("Son gelişme: " + borsa.spoken_numbers(news["sentence"]))

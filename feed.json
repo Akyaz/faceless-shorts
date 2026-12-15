@@ -1,22 +1,5 @@
 [
  {
-  "time": "2026-11-18T23:44:17Z",
-  "run": "44418993446",
-  "event": "schedule",
-  "mode": "longform",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44418993446",
-  "videos": [
-   {
-    "title": "İstanbul'un Fethi: 53 Gün, 72 Gemi ve Karadan Yürüyen Donanma",
-    "url": "https://youtu.be/if0N-fKNLfk",
-    "instagram": null
-   }
-  ],
-  "slot": "20:00",
-  "script": "scripts/longform/tr-istanbulun-fethi.json"
- },
- {
   "time": "2026-11-19T07:03:25Z",
   "run": "44476457587",
   "event": "workflow_dispatch",
@@ -4390,5 +4373,21 @@
    }
   ],
   "slot": "12:00"
+ },
+ {
+  "time": "2026-12-15T09:02:36Z",
+  "run": "49502550875",
+  "event": "schedule",
+  "mode": "fact",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49502550875",
+  "videos": [
+   {
+    "title": "Willys MB: Efsanevi 4 Çeker Arazi Aracının Hikayesi",
+    "url": "https://youtu.be/3U09BLO9Bhs",
+    "instagram": "https://www.instagram.com/reel/Dg9qO4vIzrp/"
+   }
+  ],
+  "slot": "15:00"
  }
 ]

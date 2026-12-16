@@ -1,15 +1,5 @@
 [
  {
-  "time": "2026-11-19T23:56:38Z",
-  "run": "44640521460",
-  "event": "schedule",
-  "mode": "debate",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44640521460",
-  "videos": [],
-  "slot": "20:30"
- },
- {
   "time": "2026-11-20T00:10:15Z",
   "run": "44641394094",
   "event": "schedule",
@@ -4409,5 +4399,21 @@
    }
   ],
   "slot": "10:00"
+ },
+ {
+  "time": "2026-12-16T04:02:20Z",
+  "run": "49714288774",
+  "event": "schedule",
+  "mode": "fact",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49714288774",
+  "videos": [
+   {
+    "title": "Apollo 11: İnsanlığın Ay'a Attığı İlk Adımın Hikayesi",
+    "url": "https://youtu.be/DUSO4iExE3k",
+    "instagram": "https://www.instagram.com/reel/Dg_sqV1P2hS/"
+   }
+  ],
+  "slot": "12:00"
  }
 ]

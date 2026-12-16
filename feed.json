@@ -1,22 +1,5 @@
 [
  {
-  "time": "2026-11-20T23:11:17Z",
-  "run": "44832881154",
-  "event": "schedule",
-  "mode": "longform",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44832881154",
-  "videos": [
-   {
-    "title": "Dünyanın Bilinen En Eski Barış Antlaşması İstanbul'da: Kadeş'in Hikâyesi",
-    "url": "https://youtu.be/-l8yRAGMWcE",
-    "instagram": null
-   }
-  ],
-  "slot": "20:00",
-  "script": "scripts/longform/tr-kades-antlasmasi.json"
- },
- {
   "time": "2026-11-20T23:16:23Z",
   "run": "44834864312",
   "event": "schedule",
@@ -4397,5 +4380,22 @@
    }
   ],
   "slot": "18:45"
+ },
+ {
+  "time": "2026-12-16T08:15:13Z",
+  "run": "49747428512",
+  "event": "schedule",
+  "mode": "longform",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49747428512",
+  "videos": [
+   {
+    "title": "İstanbul'un Fethi: 53 Gün, 72 Gemi ve Karadan Yürüyen Donanma",
+    "url": "https://youtu.be/Ffev1fiV-Vc",
+    "instagram": null
+   }
+  ],
+  "slot": "20:00",
+  "script": "scripts/longform/tr-istanbulun-fethi.json"
  }
 ]

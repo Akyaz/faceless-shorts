@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-20T12:39:04Z",
-  "run": "44732983722",
-  "event": "workflow_dispatch",
-  "mode": "platform",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44732983722",
-  "videos": [
-   {
-    "title": "Netflix Türkiye'de 1 Numaraya Yükselen Film: Asla Teslim Olma",
-    "url": "https://youtu.be/gBjK6pINvII",
-    "instagram": "https://www.instagram.com/reel/Df9rIBRFGvM/"
-   }
-  ],
-  "slot": "10:00"
- },
- {
   "time": "2026-11-20T21:49:03Z",
   "run": "44821482381",
   "event": "schedule",
@@ -4403,5 +4387,15 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49739356637",
   "videos": [],
   "slot": "17:00"
+ },
+ {
+  "time": "2026-12-16T07:32:13Z",
+  "run": "49744160129",
+  "event": "schedule",
+  "mode": "borsa",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49744160129",
+  "videos": [],
+  "slot": "18:45"
  }
 ]

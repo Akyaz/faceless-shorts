@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-20T22:33:59Z",
-  "run": "44828500092",
-  "event": "schedule",
-  "mode": "sportstory",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44828500092",
-  "videos": [
-   {
-    "title": "Anadolu Efes EuroLeague'de ASVEL'i 107-81 Mağlup Etti",
-    "url": "https://youtu.be/AMlE9o45lNI",
-    "instagram": "https://www.instagram.com/reel/Df-vNiIgf1D/"
-   }
-  ],
-  "slot": "19:00"
- },
- {
   "time": "2026-11-20T23:11:17Z",
   "run": "44832881154",
   "event": "schedule",
@@ -4397,5 +4381,21 @@
    }
   ],
   "slot": "19:00"
+ },
+ {
+  "time": "2026-12-16T07:43:30Z",
+  "run": "49745886332",
+  "event": "schedule",
+  "mode": "borsa",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49745886332",
+  "videos": [
+   {
+    "title": "Borsa Kapanışı: BIST 100 +%0,1 | En Çok Yükselen ve Düşen Hisseler, TOASO Teknik Görünüm (16 Aralık)",
+    "url": "https://youtu.be/2RRHMZ1vHIo",
+    "instagram": "https://www.instagram.com/reel/DhAF-VuhFcN/"
+   }
+  ],
+  "slot": "18:45"
  }
 ]

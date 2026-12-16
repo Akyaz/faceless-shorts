@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-20T21:49:03Z",
-  "run": "44821482381",
-  "event": "schedule",
-  "mode": "culture",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44821482381",
-  "videos": [
-   {
-    "title": "Halef: Köklerin Çağrısı Final Yaptı: Biran Damla Yılmaz Veda Etti",
-    "url": "https://youtu.be/SEF9jdXcEgs",
-    "instagram": "https://www.instagram.com/reel/Df-qEnyiBrN/"
-   }
-  ],
-  "slot": "17:00"
- },
- {
   "time": "2026-11-20T22:33:59Z",
   "run": "44828500092",
   "event": "schedule",
@@ -4397,5 +4381,21 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49744160129",
   "videos": [],
   "slot": "18:45"
+ },
+ {
+  "time": "2026-12-16T07:37:11Z",
+  "run": "49744315186",
+  "event": "schedule",
+  "mode": "sportstory",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49744315186",
+  "videos": [
+   {
+    "title": "Fenerbahçe EuroLeague'de Hapoel Tel Aviv'i 75-65 Mağlup Etti",
+    "url": "https://youtu.be/nRJk54HKGr8",
+    "instagram": "https://www.instagram.com/reel/DhAFQNbpj5p/"
+   }
+  ],
+  "slot": "19:00"
  }
 ]

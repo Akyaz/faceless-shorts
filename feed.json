@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-21T14:29:50Z",
-  "run": "44914073841",
-  "event": "workflow_dispatch",
-  "mode": "matchday",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44914073841",
-  "videos": [
-   {
-    "title": "Süper Lig'de Bugün Hangi Maçlar Var? 21 Kasım Maç Programı ve Saatleri",
-    "url": "https://youtu.be/O_WWyjKQahI",
-    "instagram": "https://www.instagram.com/reel/DgAcmb_EVF4/"
-   }
-  ],
-  "slot": "13:30"
- },
- {
   "time": "2026-11-21T14:31:23Z",
   "run": "44914079741",
   "event": "workflow_dispatch",
@@ -4404,5 +4388,21 @@
    }
   ],
   "slot": "15:00"
+ },
+ {
+  "time": "2026-12-16T22:04:02Z",
+  "run": "49914991467",
+  "event": "schedule",
+  "mode": "culture",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49914991467",
+  "videos": [
+   {
+    "title": "Helin Elveren 15 Million Liralık Reklam Anlaşmasına İmza Attı",
+    "url": "https://youtu.be/dOKEiL7OGcE",
+    "instagram": null
+   }
+  ],
+  "slot": "17:00"
  }
 ]

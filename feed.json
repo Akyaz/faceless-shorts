@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-20T12:24:32Z",
-  "run": "44732979803",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44732979803",
-  "videos": [
-   {
-    "title": "Ayasofya: İsyanlarla Yıkılıp Üç Kez İnşa Edilen Tarihî Yapı",
-    "url": "https://youtu.be/aVjtewIf40Y",
-    "instagram": "https://www.instagram.com/reel/Df9pdkulPuc/"
-   }
-  ],
-  "slot": "12:00"
- },
- {
   "time": "2026-11-20T12:39:04Z",
   "run": "44732983722",
   "event": "workflow_dispatch",
@@ -4407,6 +4391,16 @@
   "mode": "culture",
   "status": "failure",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49738081040",
+  "videos": [],
+  "slot": "17:00"
+ },
+ {
+  "time": "2026-12-16T06:59:44Z",
+  "run": "49739356637",
+  "event": "schedule",
+  "mode": "culture",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49739356637",
   "videos": [],
   "slot": "17:00"
  }

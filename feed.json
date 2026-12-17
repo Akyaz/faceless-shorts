@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-21T22:36:58Z",
-  "run": "44956822855",
-  "event": "schedule",
-  "mode": "story",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/44956822855",
-  "videos": [
-   {
-    "title": "Real Madrid Celta Vigo'yu 2-1 Mağlup Etti: Son Gol Carlos Espi'den",
-    "url": "https://youtu.be/IpWdcoDrZ1I",
-    "instagram": "https://www.instagram.com/reel/DgBUWWPkeIl/"
-   }
-  ],
-  "slot": "21:00"
- },
- {
   "time": "2026-11-22T15:47:02Z",
   "run": "45039216910",
   "event": "workflow_dispatch",
@@ -4386,5 +4370,21 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/49938934216",
   "videos": [],
   "slot": "21:00"
+ },
+ {
+  "time": "2026-12-17T21:40:39Z",
+  "run": "50160323887",
+  "event": "schedule",
+  "mode": "debate",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/50160323887",
+  "videos": [
+   {
+    "title": "İstanbul'da Öğrenci Abonmanı 200 TL Oldu: Yeni Tarife 1 Ocak 2027'de Başlıyor",
+    "url": "https://youtu.be/MhN8S-v6UVM",
+    "instagram": null
+   }
+  ],
+  "slot": "20:30"
  }
 ]

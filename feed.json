@@ -1,15 +1,5 @@
 [
  {
-  "time": "2026-11-22T15:47:02Z",
-  "run": "45039216910",
-  "event": "workflow_dispatch",
-  "mode": "platform",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45039216910",
-  "videos": [],
-  "slot": "10:00"
- },
- {
   "time": "2026-11-22T15:52:34Z",
   "run": "45039219414",
   "event": "workflow_dispatch",
@@ -4386,5 +4376,22 @@
    }
   ],
   "slot": "20:30"
+ },
+ {
+  "time": "2026-12-17T21:48:27Z",
+  "run": "50161165150",
+  "event": "schedule",
+  "mode": "longform",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/50161165150",
+  "videos": [
+   {
+    "title": "Dünyanın Bilinen En Eski Barış Antlaşması İstanbul'da: Kadeş'in Hikâyesi",
+    "url": "https://youtu.be/Qwn6v2sDq_Y",
+    "instagram": null
+   }
+  ],
+  "slot": "20:00",
+  "script": "scripts/longform/tr-kades-antlasmasi.json"
  }
 ]

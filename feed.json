@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-22T21:28:28Z",
-  "run": "45071445895",
-  "event": "schedule",
-  "mode": "sportstory",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45071445895",
-  "videos": [
-   {
-    "title": "Beşiktaş Fuzul 92-88 Fenerbahçe Tarfin | Basketbol Süper Ligi Derbisi",
-    "url": "https://youtu.be/QQWo3GxPs_M",
-    "instagram": "https://www.instagram.com/reel/DgDxTYtjxnE/"
-   }
-  ],
-  "slot": "19:00"
- },
- {
   "time": "2026-11-22T22:38:16Z",
   "run": "45076831953",
   "event": "schedule",
@@ -4380,5 +4364,15 @@
     "instagram": null
    }
   ]
+ },
+ {
+  "time": "2026-12-18T21:32:18Z",
+  "run": "50389664647",
+  "event": "schedule",
+  "mode": "debate",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/50389664647",
+  "videos": [],
+  "slot": "20:30"
  }
 ]

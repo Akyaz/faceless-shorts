@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-22T16:10:30Z",
-  "run": "45039229216",
-  "event": "workflow_dispatch",
-  "mode": "culture",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45039229216",
-  "videos": [
-   {
-    "title": "Güller ve Günahlar 43. Bölüm Fragmanı Yayınlandı: Kızının Yerini Asla Öğrenemeyeceksin",
-    "url": "https://youtu.be/iDsrlE5BmG4",
-    "instagram": "https://www.instagram.com/reel/DgDM5PJHIEo/"
-   }
-  ],
-  "slot": "17:00"
- },
- {
   "time": "2026-11-22T21:28:28Z",
   "run": "45071445895",
   "event": "schedule",
@@ -4381,5 +4365,20 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/50169693327",
   "videos": [],
   "slot": "21:00"
+ },
+ {
+  "time": "2026-12-18T08:28:18Z",
+  "run": "50256851360",
+  "event": "workflow_dispatch",
+  "mode": "emlak",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/50256851360",
+  "videos": [
+   {
+    "title": "Kasımda Konut Satışları %11,4 Düştü: Fiyatlar, Kira, Yabancıya Satış | Kasım 2026",
+    "url": null,
+    "instagram": null
+   }
+  ]
  }
 ]

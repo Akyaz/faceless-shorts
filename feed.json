@@ -1,22 +1,5 @@
 [
  {
-  "time": "2026-11-22T22:38:16Z",
-  "run": "45076831953",
-  "event": "schedule",
-  "mode": "longform",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45076831953",
-  "videos": [
-   {
-    "title": "Piri Reis Haritası: Gerçekten Antarktika'yı mı Gösteriyor?",
-    "url": "https://youtu.be/-2LlnOQAWUQ",
-    "instagram": null
-   }
-  ],
-  "slot": "20:00",
-  "script": "scripts/longform/tr-piri-reis.json"
- },
- {
   "time": "2026-11-22T22:41:41Z",
   "run": "45078374891",
   "event": "schedule",
@@ -4374,5 +4357,22 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/50389664647",
   "videos": [],
   "slot": "20:30"
+ },
+ {
+  "time": "2026-12-18T21:38:14Z",
+  "run": "50389898863",
+  "event": "schedule",
+  "mode": "longform",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/50389898863",
+  "videos": [
+   {
+    "title": "Titanic: The Last 160 Minutes, and the Myths We Still Believe",
+    "url": "https://youtu.be/8_7o0l_CmHQ",
+    "instagram": null
+   }
+  ],
+  "slot": "20:00",
+  "script": "scripts/longform/en-titanic.json"
  }
 ]

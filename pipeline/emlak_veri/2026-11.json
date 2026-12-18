@@ -1,0 +1,38 @@
+{
+  "_not": "Kasım 2026 konut satış istatistikleri (TÜİK, 17 Aralık 2026) ve TCMB konut fiyat ve yeni kiracı kira endeksleri (Kasım 2026, 16 Aralık 2026); haberlerden derlendi (18 Aralık 2026). Her sayı 'kaynaklar'daki sayfalarda geçiyor. Geçen yılın kasım adedi (146.989) ve ocak-kasım toplamı (1.495.069) TÜİK'in düzelttiği 2025 verisidir; ilk açıklanan 141.100 değil. Yabancıya satış haberlerde '2 bin' diye geçiyor; İstanbul ve Antalya (1.514) ile kalan 79 ilin toplamı (486) 2.000 ediyor.",
+  "ay": "2026-11",
+  "ay_adi": "Kasım",
+  "toplam": {"adet": 130167, "degisim": -0.114, "onceki_yil": 146989},
+  "ilk_el": {"adet": 48716, "degisim": -0.009},
+  "ikinci_el": {"adet": 81451, "degisim": -0.167},
+  "ipotekli": {"adet": 23454, "degisim": 0.041, "pay": 0.18},
+  "yilbasindan": {"adet": 1354158, "degisim": -0.094, "onceki_yil": 1495069},
+  "fiyat": {"yillik": 0.195, "reel": -0.081, "aylik": 0.013, "kaynak": "TCMB Konut Fiyat Endeksi"},
+  "sehir_fiyat": [
+    {"ad": "İstanbul", "yillik": 0.243},
+    {"ad": "Ankara", "yillik": 0.193},
+    {"ad": "İzmir", "yillik": 0.164}
+  ],
+  "kira": {"yillik": 0.249, "reel": -0.04, "kaynak": "TCMB Yeni Kiracı Kira Endeksi"},
+  "yabanci": {"adet": 2000, "degisim": -0.022, "pay": 0.015, "yilbasindan": 19567, "yilbasindan_degisim": -0.035},
+  "yabanci_iller": [
+    {"ad": "İstanbul", "adet": 887},
+    {"ad": "Antalya", "adet": 627},
+    {"ad": "Mersin", "adet": 119},
+    {"ad": "Ankara", "adet": 65},
+    {"ad": "Yalova", "adet": 38}
+  ],
+  "uyruklar": [
+    {"ad": "Rusya", "soz": "Ruslar", "adet": 394},
+    {"ad": "İran", "soz": "İranlılar", "adet": 165},
+    {"ad": "Ukrayna", "soz": "Ukraynalılar", "adet": 135}
+  ],
+  "kaynaklar": [
+    {"ad": "Forbes Türkiye: Konut satışları kasımda yüzde 11,4 azaldı", "url": "https://www.forbes.com.tr/ekonomi/konut-satislari-kasimda-yuzde-11-4-azaldi-is-yeri-satislari-yuzde-9-8-artti"},
+    {"ad": "Emlak Haber Ajansı: Konut satışları kasımda yüzde 11,4 azaldı", "url": "https://www.emlakhaberajansi.com/konut-satislari-kasimda-yuzde-114-azaldi-ipotekli-satis-artti.html"},
+    {"ad": "İlkses: Konut satışlarında kasım düşüşü", "url": "https://ilkses.com.tr/ekonomi/konut-satislarinda-kasim-dususu-471515"},
+    {"ad": "Haberler.com (DHA): Yabancılara konut satışı 11 ayda yüzde 3,5 geriledi", "url": "https://www.haberler.com/ekonomi/yabancilara-konut-satisi-11-ayda-yuzde-3-5-20533932-haberi/"},
+    {"ad": "CNN Türk: TCMB açıkladı, konut fiyatları reel olarak yüzde 8,1 geriledi", "url": "https://www.cnnturk.com/ekonomi/tcmb-acikladi-konut-fiyatlari-reel-olarak-yuzde-8-1-geriledi-3507757"},
+    {"ad": "Emlak Haber Ajansı: Konut fiyatları kasımda reel yüzde 8,1 düştü", "url": "https://www.emlakhaberajansi.com/konut-fiyatlari-kasimda-reel-yuzde-81-dustu-istanbulda-yeni-kira-yuzde-335-artti.html"}
+  ]
+}

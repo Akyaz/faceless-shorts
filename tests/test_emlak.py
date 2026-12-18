@@ -22,9 +22,11 @@ class Data(unittest.TestCase):
         self.assertTrue(d["kaynaklar"])
 
     def test_script_rules(self):
-        ps = emlak.script(emlak.load())
+        # Beklenti veri dosyasının ayından kurulur; her ay yeni dosya eklendiğinde test değişmesin (18 Aralık 2026).
+        d = emlak.load()
+        ps = emlak.script(d)
         self.assertEqual(borsa.text_problems(ps, limit=emlak.MAX_WORDS), [])
-        self.assertTrue(ps[0].startswith("Konut satışları Ekimde"))
+        self.assertTrue(ps[0].startswith(f"Konut satışları {borsa.MONTH_LOC[d['ay_adi']]}"))
         self.assertFalse(any(borsa.ADVICE.search(p) for p in ps))
 
 

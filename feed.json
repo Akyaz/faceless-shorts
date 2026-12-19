@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-23T13:06:31Z",
-  "run": "45174132646",
-  "event": "workflow_dispatch",
-  "mode": "platform",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45174132646",
-  "videos": [
-   {
-    "title": "Bir Başkadır Netflix Türkiye Top 10 Listesine 2. Sıradan Girdi",
-    "url": "https://youtu.be/fWEFlvW-srE",
-    "instagram": "https://www.instagram.com/reel/DgFcqAFEw3y/"
-   }
-  ],
-  "slot": "10:00"
- },
- {
   "time": "2026-11-23T13:11:04Z",
   "run": "45174141080",
   "event": "workflow_dispatch",
@@ -4374,5 +4358,21 @@
    }
   ],
   "slot": "15:00"
+ },
+ {
+  "time": "2026-12-19T12:37:02Z",
+  "run": "50485994313",
+  "event": "workflow_dispatch",
+  "mode": "culture",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/50485994313",
+  "videos": [
+   {
+    "title": "18 Aralık Reyting Zirvesi Taşacak Bu Deniz'in Oldu",
+    "url": "https://youtu.be/cZga50Y6IgE",
+    "instagram": null
+   }
+  ],
+  "slot": "17:00"
  }
 ]

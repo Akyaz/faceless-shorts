@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-23T12:34:58Z",
-  "run": "45174110576",
-  "event": "workflow_dispatch",
-  "mode": "horoscope1",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45174110576",
-  "videos": [
-   {
-    "title": "Koç, Boğa, İkizler, Yengeç Haftalık Burç Yorumu (23-29 Kasım)",
-    "url": "https://youtu.be/FToBL5GwQF8",
-    "instagram": "https://www.instagram.com/reel/DgFZAZtH-VH/"
-   }
-  ],
-  "slot": "pazartesi 08:00"
- },
- {
   "time": "2026-11-23T12:41:12Z",
   "run": "45174113604",
   "event": "workflow_dispatch",
@@ -4374,5 +4358,21 @@
    }
   ],
   "slot": "10:00"
+ },
+ {
+  "time": "2026-12-19T12:27:26Z",
+  "run": "50485985708",
+  "event": "workflow_dispatch",
+  "mode": "fact",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/50485985708",
+  "videos": [
+   {
+    "title": "Beylerbeyi Sarayı: İçinde Deniz Suyu Olan Saray",
+    "url": "https://youtu.be/aPYYx0jadGI",
+    "instagram": null
+   }
+  ],
+  "slot": "12:00"
  }
 ]

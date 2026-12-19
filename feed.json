@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-23T13:16:35Z",
-  "run": "45174143363",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45174143363",
-  "videos": [
-   {
-    "title": "Kapadokya'nın Milyon Yıllık Gizli Yeraltı Dünyası",
-    "url": "https://youtu.be/PG-Nm8VsfWs",
-    "instagram": "https://www.instagram.com/reel/DgFdz4WEcMa/"
-   }
-  ],
-  "slot": "15:00"
- },
- {
   "time": "2026-11-23T21:24:07Z",
   "run": "45267950358",
   "event": "schedule",
@@ -4367,6 +4351,22 @@
   "status": "failure",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/50535145455",
   "videos": [],
+  "slot": "20:30"
+ },
+ {
+  "time": "2026-12-19T20:48:18Z",
+  "run": "50536077639",
+  "event": "schedule",
+  "mode": "debate",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/50536077639",
+  "videos": [
+   {
+    "title": "İzmir Körfezi'nde 2 Yıl İçinde Koku Kalmayacak: Cemil Tugay Açıkladı",
+    "url": "https://youtu.be/LFoTgO9eTMI",
+    "instagram": null
+   }
+  ],
   "slot": "20:30"
  }
 ]

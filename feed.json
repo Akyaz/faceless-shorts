@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-23T21:30:32Z",
-  "run": "45269664021",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45269664021",
-  "videos": [
-   {
-    "title": "İnka İmparatorluğu: 700 Dili Birleştiren Tarihi Dev Devlet",
-    "url": "https://youtu.be/Oi6eH-3Br3U",
-    "instagram": "https://www.instagram.com/reel/DgGWVc-EjD-/"
-   }
-  ],
-  "slot": "15:00"
- },
- {
   "time": "2026-11-23T21:34:58Z",
   "run": "45269697748",
   "event": "workflow_dispatch",
@@ -4368,5 +4352,21 @@
    }
   ],
   "slot": "pazar 08:00"
+ },
+ {
+  "time": "2026-12-20T09:29:06Z",
+  "run": "50606928328",
+  "event": "workflow_dispatch",
+  "mode": "horoscope2",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/50606928328",
+  "videos": [
+   {
+    "title": "Aslan, Başak, Terazi, Akrep Haftalık Burç Yorumu (21-27 Aralık)",
+    "url": "https://youtu.be/YX3xek1b1c0",
+    "instagram": null
+   }
+  ],
+  "slot": "pazar 08:30"
  }
 ]

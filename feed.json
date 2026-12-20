@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-24T03:12:42Z",
-  "run": "45315525824",
-  "event": "schedule",
-  "mode": "sportstory",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45315525824",
-  "videos": [
-   {
-    "title": "Tarık Biberovic Devşirme Statüsünde Kalacak: Hidayet Türkoğlu Açıkladı",
-    "url": "https://youtu.be/-vWI55uDrEk",
-    "instagram": "https://www.instagram.com/reel/DgG9fhlDPuS/"
-   }
-  ],
-  "slot": "19:00"
- },
- {
   "time": "2026-11-24T03:23:39Z",
   "run": "45319021545",
   "event": "schedule",
@@ -4374,5 +4358,21 @@
    }
   ],
   "slot": "13:30"
+ },
+ {
+  "time": "2026-12-20T21:44:44Z",
+  "run": "50683565978",
+  "event": "schedule",
+  "mode": "story",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/50683565978",
+  "videos": [
+   {
+    "title": "Kylian Mbappé 28 Yaşında: Neymar ve Cruyff'u Geride Bıraktı",
+    "url": "https://youtu.be/T1skWlroEyY",
+    "instagram": null
+   }
+  ],
+  "slot": "21:00"
  }
 ]

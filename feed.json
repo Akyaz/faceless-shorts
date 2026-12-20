@@ -1,22 +1,5 @@
 [
  {
-  "time": "2026-11-23T21:49:59Z",
-  "run": "45269683466",
-  "event": "workflow_dispatch",
-  "mode": "longform",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45269683466",
-  "videos": [
-   {
-    "title": "1177 BC: The Year Civilization Collapsed. What Really Happened?",
-    "url": "https://youtu.be/boZqRDR5gKA",
-    "instagram": null
-   }
-  ],
-  "slot": "20:00",
-  "script": "scripts/longform/en-bronze-age-collapse.json"
- },
- {
   "time": "2026-11-24T01:26:38Z",
   "run": "45303874482",
   "event": "schedule",
@@ -4369,5 +4352,21 @@
    }
   ],
   "slot": "pazar 09:00"
+ },
+ {
+  "time": "2026-12-20T09:39:58Z",
+  "run": "50606935193",
+  "event": "workflow_dispatch",
+  "mode": "platform",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/50606935193",
+  "videos": [
+   {
+    "title": "Pride and Prejudice Netflix Türkiye'de İkinci Sırada",
+    "url": "https://youtu.be/nurPzlw7gj8",
+    "instagram": null
+   }
+  ],
+  "slot": "10:00"
  }
 ]

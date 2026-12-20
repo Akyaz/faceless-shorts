@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-24T01:26:38Z",
-  "run": "45303874482",
-  "event": "schedule",
-  "mode": "culture",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45303874482",
-  "videos": [
-   {
-    "title": "Kızılcık Şerbeti'nde Ömer ve Kıvılcım Yeniden Yakınlaştı",
-    "url": "https://youtu.be/Yl9Vt73zzTg",
-    "instagram": "https://www.instagram.com/reel/DgGxWbogBKT/"
-   }
-  ],
-  "slot": "17:00"
- },
- {
   "time": "2026-11-24T02:44:02Z",
   "run": "45313666798",
   "event": "schedule",
@@ -4368,5 +4352,21 @@
    }
   ],
   "slot": "10:00"
+ },
+ {
+  "time": "2026-12-20T09:43:57Z",
+  "run": "50606938707",
+  "event": "workflow_dispatch",
+  "mode": "fact",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/50606938707",
+  "videos": [
+   {
+    "title": "İstanbul Havalimanı: Dünyanın En Büyük Projelerinden Biri",
+    "url": "https://youtu.be/ihLziTo9yb0",
+    "instagram": null
+   }
+  ],
+  "slot": "12:00"
  }
 ]

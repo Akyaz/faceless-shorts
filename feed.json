@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-23T21:29:23Z",
-  "run": "45269652410",
-  "event": "workflow_dispatch",
-  "mode": "matchday",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45269652410",
-  "videos": [
-   {
-    "title": "Galatasaray - Aston Villa Maçı Bugün Saat Kaçta? 24 Kasım Maç Programı",
-    "url": "https://youtu.be/fRSl-YfWQaA",
-    "instagram": "https://www.instagram.com/reel/DgGWNDijATT/"
-   }
-  ],
-  "slot": "13:30"
- },
- {
   "time": "2026-11-23T21:30:32Z",
   "run": "45269664021",
   "event": "workflow_dispatch",
@@ -4368,5 +4352,21 @@
    }
   ],
   "slot": "21:00"
+ },
+ {
+  "time": "2026-12-20T09:25:24Z",
+  "run": "50606926061",
+  "event": "workflow_dispatch",
+  "mode": "horoscope1",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/50606926061",
+  "videos": [
+   {
+    "title": "Koç, Boğa, İkizler, Yengeç Haftalık Burç Yorumu (21-27 Aralık)",
+    "url": "https://youtu.be/OtQdungqF9k",
+    "instagram": null
+   }
+  ],
+  "slot": "pazar 08:00"
  }
 ]

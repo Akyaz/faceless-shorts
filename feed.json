@@ -1,15 +1,5 @@
 [
  {
-  "time": "2026-11-24T02:44:02Z",
-  "run": "45313666798",
-  "event": "schedule",
-  "mode": "sportstory",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45313666798",
-  "videos": [],
-  "slot": "19:00"
- },
- {
   "time": "2026-11-24T03:12:42Z",
   "run": "45315525824",
   "event": "schedule",
@@ -4368,5 +4358,21 @@
    }
   ],
   "slot": "12:00"
+ },
+ {
+  "time": "2026-12-20T09:45:24Z",
+  "run": "50606942835",
+  "event": "workflow_dispatch",
+  "mode": "matchday",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/50606942835",
+  "videos": [
+   {
+    "title": "Süper Lig'de Bugün Hangi Maçlar Var? 20 Aralık Maç Programı ve Saatleri",
+    "url": "https://youtu.be/YTk9RiONRAA",
+    "instagram": null
+   }
+  ],
+  "slot": "13:30"
  }
 ]

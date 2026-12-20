@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-23T21:34:58Z",
-  "run": "45269697748",
-  "event": "workflow_dispatch",
-  "mode": "story",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45269697748",
-  "videos": [
-   {
-    "title": "Monza Fiorentina'yı 3-0 Mağlup Etti: Serie A 12. Hafta Sonucu",
-    "url": "https://youtu.be/VEFicV1S2xU",
-    "instagram": "https://www.instagram.com/reel/DgGW2AEkX7s/"
-   }
-  ]
- },
- {
   "time": "2026-11-23T21:49:59Z",
   "run": "45269683466",
   "event": "workflow_dispatch",
@@ -4368,5 +4353,21 @@
    }
   ],
   "slot": "pazar 08:30"
+ },
+ {
+  "time": "2026-12-20T09:32:13Z",
+  "run": "50606930525",
+  "event": "workflow_dispatch",
+  "mode": "horoscope3",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/50606930525",
+  "videos": [
+   {
+    "title": "Yay, Oğlak, Kova, Balık Haftalık Burç Yorumu (21-27 Aralık)",
+    "url": "https://youtu.be/lJbLUKnQ5TI",
+    "instagram": null
+   }
+  ],
+  "slot": "pazar 09:00"
  }
 ]

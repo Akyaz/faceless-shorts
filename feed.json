@@ -1,14 +1,5 @@
 [
  {
-  "time": "2026-11-24T13:40:36Z",
-  "run": "45401242818",
-  "event": "workflow_dispatch",
-  "mode": "story",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45401242818",
-  "videos": []
- },
- {
   "time": "2026-11-24T21:38:09Z",
   "run": "45492327972",
   "event": "schedule",
@@ -4382,5 +4373,21 @@
    }
   ],
   "slot": "20:30"
+ },
+ {
+  "time": "2026-12-21T23:58:44Z",
+  "run": "50928961823",
+  "event": "schedule",
+  "mode": "story",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/50928961823",
+  "videos": [
+   {
+    "title": "Liverpool Endrick İçin Teklif Yaptı: Bayern Münih Devrede",
+    "url": "https://youtu.be/JgN8SB5-kHc",
+    "instagram": null
+   }
+  ],
+  "slot": "21:00"
  }
 ]

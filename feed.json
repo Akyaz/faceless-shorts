@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-24T03:37:19Z",
-  "run": "45319665355",
-  "event": "schedule",
-  "mode": "debate",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45319665355",
-  "videos": [
-   {
-    "title": "COP31 İklim Zirvesi Neden Anlaşmasız Bitti?",
-    "url": "https://youtu.be/FoS7NCckDYY",
-    "instagram": "https://www.instagram.com/reel/DgHATZOCauw/"
-   }
-  ],
-  "slot": "20:30"
- },
- {
   "time": "2026-11-24T03:43:48Z",
   "run": "45319860966",
   "event": "schedule",
@@ -4380,5 +4364,21 @@
    }
   ],
   "slot": "15:00"
+ },
+ {
+  "time": "2026-12-21T21:55:38Z",
+  "run": "50907879220",
+  "event": "schedule",
+  "mode": "culture",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/50907879220",
+  "videos": [
+   {
+    "title": "Karakuyu Başladı: Sermiyan Midyat Yeni Diziyle Ekrana Döndü",
+    "url": "https://youtu.be/iJ_yvsQc0Fo",
+    "instagram": null
+   }
+  ],
+  "slot": "17:00"
  }
 ]

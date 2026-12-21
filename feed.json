@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-24T13:26:16Z",
-  "run": "45401202792",
-  "event": "workflow_dispatch",
-  "mode": "ucl",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45401202792",
-  "videos": [
-   {
-    "title": "Şampiyonlar Ligi'nde Bugün Hangi Maçlar Var? 24 Kasım Maç Programı ve Saatleri",
-    "url": "https://youtu.be/mw79C5yv03c",
-    "instagram": "https://www.instagram.com/reel/DgIDtqCmViB/"
-   }
-  ]
- },
- {
   "time": "2026-11-24T13:40:36Z",
   "run": "45401242818",
   "event": "workflow_dispatch",
@@ -4381,5 +4366,21 @@
   ],
   "slot": "20:00",
   "script": "scripts/longform/tr-piri-reis.json"
+ },
+ {
+  "time": "2026-12-21T23:54:20Z",
+  "run": "50927232294",
+  "event": "schedule",
+  "mode": "debate",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/50927232294",
+  "videos": [
+   {
+    "title": "Made in EU Kararı Ertelendi: 2027 Beklenmeli mi?",
+    "url": "https://youtu.be/MB8mtxlPYr0",
+    "instagram": null
+   }
+  ],
+  "slot": "20:30"
  }
 ]

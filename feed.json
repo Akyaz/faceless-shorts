@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-25T17:59:30Z",
-  "run": "45670124630",
-  "event": "workflow_dispatch",
-  "mode": "matchday",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45670124630",
-  "videos": [
-   {
-    "title": "Shakhtar Donetsk - Fenerbahçe Maçı Bugün Saat Kaçta? 25 Kasım Maç Programı",
-    "url": "https://youtu.be/hS7gRo13NFs",
-    "instagram": "https://www.instagram.com/reel/DgLHxr6t2Tb/"
-   }
-  ],
-  "slot": "13:30"
- },
- {
   "time": "2026-11-25T18:09:06Z",
   "run": "45670136023",
   "event": "workflow_dispatch",
@@ -4383,5 +4367,15 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51186019471",
   "videos": [],
   "slot": "20:30"
+ },
+ {
+  "time": "2026-12-22T22:54:16Z",
+  "run": "51186776304",
+  "event": "schedule",
+  "mode": "story",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51186776304",
+  "videos": [],
+  "slot": "21:00"
  }
 ]

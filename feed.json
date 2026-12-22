@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-25T00:11:51Z",
-  "run": "45515794161",
-  "event": "schedule",
-  "mode": "sportstory",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45515794161",
-  "videos": [
-   {
-    "title": "Arda Güler 2 Asist Yaptı: Real Madrid PSV'yi 5-1 Mağlup Etti",
-    "url": "https://youtu.be/LAVFt8CoJs4",
-    "instagram": "https://www.instagram.com/reel/DgJNmMAkxna/"
-   }
-  ],
-  "slot": "19:00"
- },
- {
   "time": "2026-11-25T01:29:08Z",
   "run": "45525954173",
   "event": "schedule",
@@ -4383,5 +4367,21 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51154570718",
   "videos": [],
   "slot": "12:00"
+ },
+ {
+  "time": "2026-12-22T20:03:46Z",
+  "run": "51154565649",
+  "event": "workflow_dispatch",
+  "mode": "platform",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51154565649",
+  "videos": [
+   {
+    "title": "Sonra Gözler Görür Netflix Türkiye'de Zirveye Yerleşti",
+    "url": "https://youtu.be/-GYdpwb4vjk",
+    "instagram": null
+   }
+  ],
+  "slot": "10:00"
  }
 ]

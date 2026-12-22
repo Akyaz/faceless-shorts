@@ -1,15 +1,5 @@
 [
  {
-  "time": "2026-11-25T02:35:31Z",
-  "run": "45533734939",
-  "event": "schedule",
-  "mode": "story",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45533734939",
-  "videos": [],
-  "slot": "21:00"
- },
- {
   "time": "2026-11-25T17:59:30Z",
   "run": "45670124630",
   "event": "workflow_dispatch",
@@ -4381,6 +4371,16 @@
   "mode": "debate",
   "status": "failure",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51182906189",
+  "videos": [],
+  "slot": "20:30"
+ },
+ {
+  "time": "2026-12-22T22:47:51Z",
+  "run": "51186019471",
+  "event": "schedule",
+  "mode": "debate",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51186019471",
   "videos": [],
   "slot": "20:30"
  }

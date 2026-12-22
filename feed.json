@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-24T21:38:09Z",
-  "run": "45492327972",
-  "event": "schedule",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45492327972",
-  "videos": [
-   {
-    "title": "Volkswagen Beetle: Dünyanın En Çok Satılan Tek Platformlu Otomobili",
-    "url": "https://youtu.be/_lgkNUhwYMc",
-    "instagram": "https://www.instagram.com/reel/DgI8AEcHLQn/"
-   }
-  ],
-  "slot": "15:00"
- },
- {
   "time": "2026-11-24T23:30:15Z",
   "run": "45508722683",
   "event": "schedule",
@@ -4389,5 +4373,21 @@
    }
   ],
   "slot": "21:00"
+ },
+ {
+  "time": "2026-12-22T19:56:00Z",
+  "run": "51154541019",
+  "event": "workflow_dispatch",
+  "mode": "borsasabah",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51154541019",
+  "videos": [
+   {
+    "title": "Borsa Açılmadan: Küresel Piyasalar | Altın, Petrol, ABD Borsaları (22 Aralık)",
+    "url": "https://youtu.be/zjoKiYe2JNQ",
+    "instagram": null
+   }
+  ],
+  "slot": "09:20"
  }
 ]

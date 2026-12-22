@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-24T23:30:15Z",
-  "run": "45508722683",
-  "event": "schedule",
-  "mode": "culture",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45508722683",
-  "videos": [
-   {
-    "title": "Leyla Dizisi Uluslararası Emmy Ödülü Kazandı",
-    "url": "https://youtu.be/YjFEmh3r5sA",
-    "instagram": "https://www.instagram.com/reel/DgJI1V8mQtp/"
-   }
-  ],
-  "slot": "17:00"
- },
- {
   "time": "2026-11-25T00:11:51Z",
   "run": "45515794161",
   "event": "schedule",
@@ -4389,5 +4373,15 @@
    }
   ],
   "slot": "09:20"
+ },
+ {
+  "time": "2026-12-22T19:59:29Z",
+  "run": "51154570718",
+  "event": "workflow_dispatch",
+  "mode": "fact",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51154570718",
+  "videos": [],
+  "slot": "12:00"
  }
 ]

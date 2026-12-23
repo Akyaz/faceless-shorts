@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-25T18:20:42Z",
-  "run": "45670141042",
-  "event": "workflow_dispatch",
-  "mode": "platform",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45670141042",
-  "videos": [
-   {
-    "title": "Netflix Türkiye'de Haftanın Birincisi Guarding Stars Oldu",
-    "url": "https://youtu.be/TrUZbeWmWrA",
-    "instagram": "https://www.instagram.com/reel/DgLKKGTz-Wk/"
-   }
-  ],
-  "slot": "10:00"
- },
- {
   "time": "2026-11-25T18:20:51Z",
   "run": "45670156457",
   "event": "workflow_dispatch",
@@ -4371,5 +4355,21 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51194882542",
   "videos": [],
   "slot": "21:00"
+ },
+ {
+  "time": "2026-12-23T21:32:57Z",
+  "run": "51440185292",
+  "event": "schedule",
+  "mode": "sportstory",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51440185292",
+  "videos": [
+   {
+    "title": "Fenerbahçe Kupada 6 Golle Turladı: Kerem ve Nene Manşetlerde",
+    "url": "https://youtu.be/Ep0K5GvUrRI",
+    "instagram": null
+   }
+  ],
+  "slot": "19:00"
  }
 ]

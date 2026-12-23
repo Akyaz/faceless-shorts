@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-25T18:20:51Z",
-  "run": "45670156457",
-  "event": "workflow_dispatch",
-  "mode": "story",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45670156457",
-  "videos": [
-   {
-    "title": "Barcelona Sabah Maçı Öncesi Bakü'de Antrenman Yaptı",
-    "url": "https://youtu.be/O3msPhkzzRg",
-    "instagram": "https://www.instagram.com/reel/DgLKOGfS_Im/"
-   }
-  ],
-  "slot": "21:00"
- },
- {
   "time": "2026-11-25T18:39:30Z",
   "run": "45670183324",
   "event": "workflow_dispatch",
@@ -4371,5 +4355,15 @@
    }
   ],
   "slot": "19:00"
+ },
+ {
+  "time": "2026-12-23T21:33:55Z",
+  "run": "51441496039",
+  "event": "schedule",
+  "mode": "hisse",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51441496039",
+  "videos": [],
+  "slot": "19:30"
  }
 ]

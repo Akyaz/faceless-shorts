@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-26T00:33:04Z",
-  "run": "45727555852",
-  "event": "schedule",
-  "mode": "sportstory",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45727555852",
-  "videos": [
-   {
-    "title": "Ersin Destanoğlu'nun Maçında Sarhoş Hakem Skandalı",
-    "url": "https://youtu.be/XDHh3SGqIxs",
-    "instagram": "https://www.instagram.com/reel/DgL00P0C2J5/"
-   }
-  ],
-  "slot": "19:00"
- },
- {
   "time": "2026-11-26T01:05:20Z",
   "run": "45731415691",
   "event": "schedule",
@@ -4360,6 +4344,22 @@
   "status": "failure",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51450970737",
   "videos": [],
+  "slot": "21:00"
+ },
+ {
+  "time": "2026-12-23T23:08:36Z",
+  "run": "51459567023",
+  "event": "schedule",
+  "mode": "story",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51459567023",
+  "videos": [
+   {
+    "title": "Ankara'da Grip Vakalarında Artış: Uzmanlardan Aşı ve Maske Uyarısı",
+    "url": "https://youtu.be/hrO4Cj_KLa0",
+    "instagram": null
+   }
+  ],
   "slot": "21:00"
  }
 ]

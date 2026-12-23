@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-25T23:02:59Z",
-  "run": "45716485394",
-  "event": "schedule",
-  "mode": "culture",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45716485394",
-  "videos": [
-   {
-    "title": "2026 Kainat Güzeli Porto Riko'dan Jennifer Barreto Oldu",
-    "url": "https://youtu.be/U0GVWV-XveM",
-    "instagram": "https://www.instagram.com/reel/DgLqg3ZAq6L/"
-   }
-  ],
-  "slot": "17:00"
- },
- {
   "time": "2026-11-25T23:50:25Z",
   "run": "45724152532",
   "event": "schedule",
@@ -4361,5 +4345,21 @@
   ],
   "slot": "20:00",
   "script": "scripts/longform/tr-truva.json"
+ },
+ {
+  "time": "2026-12-23T22:15:38Z",
+  "run": "51447983205",
+  "event": "schedule",
+  "mode": "debate",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51447983205",
+  "videos": [
+   {
+    "title": "RAMS Park'ta Yeni Çimler Seriliyor: Feyenoord Maçına 27 Gün Kaldı",
+    "url": "https://youtu.be/rCrU1HDJyeE",
+    "instagram": null
+   }
+  ],
+  "slot": "20:30"
  }
 ]

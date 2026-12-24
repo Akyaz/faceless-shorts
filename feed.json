@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-26T18:16:52Z",
-  "run": "45873871675",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45873871675",
-  "videos": [
-   {
-    "title": "Apple: Kuruluştan 3 Trilyon Dolarlık Devrim Hikayesi",
-    "url": "https://youtu.be/x6HgZ8ugr4A",
-    "instagram": "https://www.instagram.com/reel/DgNujupBstD/"
-   }
-  ],
-  "slot": "12:00"
- },
- {
   "time": "2026-11-26T21:35:43Z",
   "run": "45898532065",
   "event": "schedule",
@@ -4359,6 +4343,16 @@
   "mode": "story",
   "status": "failure",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51676272354",
+  "videos": [],
+  "slot": "21:00"
+ },
+ {
+  "time": "2026-12-24T23:07:20Z",
+  "run": "51682530964",
+  "event": "schedule",
+  "mode": "story",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51682530964",
   "videos": [],
   "slot": "21:00"
  }

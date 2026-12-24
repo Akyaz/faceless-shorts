@@ -1,15 +1,5 @@
 [
  {
-  "time": "2026-11-26T01:12:45Z",
-  "run": "45734037599",
-  "event": "schedule",
-  "mode": "story",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45734037599",
-  "videos": [],
-  "slot": "21:00"
- },
- {
   "time": "2026-11-26T01:53:40Z",
   "run": "45738098607",
   "event": "schedule",
@@ -4361,5 +4351,21 @@
   ],
   "slot": "20:00",
   "script": "scripts/longform/en-gobekli-tepe.json"
+ },
+ {
+  "time": "2026-12-24T22:18:30Z",
+  "run": "51674823392",
+  "event": "schedule",
+  "mode": "debate",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51674823392",
+  "videos": [
+   {
+    "title": "Michael Olise Transferine 220 Milyon Euro Ödenmeli mi?",
+    "url": "https://youtu.be/fY4br1QFeY8",
+    "instagram": null
+   }
+  ],
+  "slot": "20:30"
  }
 ]

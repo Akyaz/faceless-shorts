@@ -1,15 +1,5 @@
 [
  {
-  "time": "2026-11-27T01:16:08Z",
-  "run": "45920864722",
-  "event": "schedule",
-  "mode": "debate",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45920864722",
-  "videos": [],
-  "slot": "20:30"
- },
- {
   "time": "2026-11-27T01:22:49Z",
   "run": "45920978174",
   "event": "schedule",
@@ -4336,6 +4326,22 @@
   "status": "failure",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51855718382",
   "videos": [],
+  "slot": "21:00"
+ },
+ {
+  "time": "2026-12-25T23:02:46Z",
+  "run": "51860966342",
+  "event": "schedule",
+  "mode": "story",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51860966342",
+  "videos": [
+   {
+    "title": "İstanbul'da 22 İlçede Elektrik Kesintisi: 8 Saat Sürdü",
+    "url": "https://youtu.be/jgTC_JfEdiY",
+    "instagram": null
+   }
+  ],
   "slot": "21:00"
  }
 ]

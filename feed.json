@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-26T22:50:46Z",
-  "run": "45906070961",
-  "event": "schedule",
-  "mode": "culture",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45906070961",
-  "videos": [
-   {
-    "title": "Güneşin Doğduğu Yer Dizisinin 10. Bölümünde Leyla ve Ceyhun'un Kararı",
-    "url": "https://youtu.be/-_OcdcpTcUU",
-    "instagram": "https://www.instagram.com/reel/DgON6aeJYw1/"
-   }
-  ],
-  "slot": "17:00"
- },
- {
   "time": "2026-11-27T00:19:24Z",
   "run": "45914559685",
   "event": "schedule",
@@ -4349,5 +4333,22 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51849235952",
   "videos": [],
   "slot": "19:00"
+ },
+ {
+  "time": "2026-12-25T22:01:39Z",
+  "run": "51852799739",
+  "event": "schedule",
+  "mode": "longform",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51852799739",
+  "videos": [
+   {
+    "title": "Efes: Dünyanın Yedi Harikasından Biri Nasıl Tek Sütuna Dönüştü?",
+    "url": "https://youtu.be/g3-6GScCKiE",
+    "instagram": null
+   }
+  ],
+  "slot": "20:00",
+  "script": "scripts/longform/tr-efes.json"
  }
 ]

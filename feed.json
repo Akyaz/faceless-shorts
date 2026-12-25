@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-27T00:19:24Z",
-  "run": "45914559685",
-  "event": "schedule",
-  "mode": "sportstory",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45914559685",
-  "videos": [
-   {
-    "title": "Avrupa'da Türk Fırtınası: Temsilcilerimiz Haftayı 4'te 4 ile Kapattı",
-    "url": "https://youtu.be/z8SrbRDZFBI",
-    "instagram": "https://www.instagram.com/reel/DgOYCyXSmAZ/"
-   }
-  ],
-  "slot": "19:00"
- },
- {
   "time": "2026-11-27T01:07:58Z",
   "run": "45920326239",
   "event": "schedule",
@@ -4350,5 +4334,15 @@
   ],
   "slot": "20:00",
   "script": "scripts/longform/tr-efes.json"
+ },
+ {
+  "time": "2026-12-25T22:10:44Z",
+  "run": "51854102346",
+  "event": "schedule",
+  "mode": "debate",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51854102346",
+  "videos": [],
+  "slot": "20:30"
  }
 ]

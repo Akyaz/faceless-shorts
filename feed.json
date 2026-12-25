@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-26T21:35:43Z",
-  "run": "45898532065",
-  "event": "schedule",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45898532065",
-  "videos": [
-   {
-    "title": "Magna Carta: Kralın Gücünü Sınırlayan Tarihi Belge",
-    "url": "https://youtu.be/lbtCktYpyDM",
-    "instagram": "https://www.instagram.com/reel/DgOFVfUs0D-/"
-   }
-  ],
-  "slot": "15:00"
- },
- {
   "time": "2026-11-26T22:50:46Z",
   "run": "45906070961",
   "event": "schedule",
@@ -4355,5 +4339,15 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51682530964",
   "videos": [],
   "slot": "21:00"
+ },
+ {
+  "time": "2026-12-25T21:41:03Z",
+  "run": "51849235952",
+  "event": "schedule",
+  "mode": "sportstory",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/51849235952",
+  "videos": [],
+  "slot": "19:00"
  }
 ]

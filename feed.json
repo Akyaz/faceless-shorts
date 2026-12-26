@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-27T22:26:35Z",
-  "run": "46076334020",
-  "event": "schedule",
-  "mode": "culture",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46076334020",
-  "videos": [
-   {
-    "title": "Kızılcık Şerbeti Kadrosuna Birand Tunca Katıldı",
-    "url": "https://youtu.be/9Sw_Q6RcSzo",
-    "instagram": "https://www.instagram.com/reel/DgQv7izO-Uc/"
-   }
-  ],
-  "slot": "17:00"
- },
- {
   "time": "2026-11-27T23:49:08Z",
   "run": "46084263478",
   "event": "schedule",
@@ -4331,5 +4315,21 @@
    }
   ],
   "slot": "pazar 09:00"
+ },
+ {
+  "time": "2026-12-26T22:41:54Z",
+  "run": "52018997220",
+  "event": "workflow_dispatch",
+  "mode": "horoscope1",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52018997220",
+  "videos": [
+   {
+    "title": "Koç, Boğa, İkizler, Yengeç Haftalık Burç Yorumu (28 Aralık - 3 Ocak)",
+    "url": "https://youtu.be/bWPmnItYWrw",
+    "instagram": "https://www.instagram.com/reel/Dhbcs7OOaZ6/"
+   }
+  ],
+  "slot": "pazar 08:00"
  }
 ]

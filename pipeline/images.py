@@ -233,11 +233,12 @@ def _resolve(url):
     raise ValueError("NASA dosyası yok")
 
 
-def commons_files(titles):
-    """Elle seçilmiş Wikimedia dosyaları ("File:...") wikimedia() ile aynı biçimde, verilen sırayla."""
+def commons_files(titles, width=1400):
+    """Elle seçilmiş Wikimedia dosyaları ("File:...") wikimedia() ile aynı biçimde, verilen sırayla.
+    width: indirilen küçük kopyanın genişliği; yatay video 1920 piksel (27 Aralık 2026)."""
     params = urllib.parse.urlencode({
         "action": "query", "format": "json", "titles": "|".join(titles),
-        "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1400,
+        "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": width,
     })
     pages = {p.get("title"): p for p in _get_json(f"https://commons.wikimedia.org/w/api.php?{params}")
              .get("query", {}).get("pages", {}).values()}
@@ -635,7 +636,7 @@ def find_backgrounds(plan, out_dir, count, per_query=3, exclude=None):
     exclude: daha önce kullanılmış adresler; uzun videoda bölümler aynı görseli tekrarlamasın diye."""
     out_dir.mkdir(parents=True, exist_ok=True)
     if plan.get("image_files"):  # görseller elle seçilmiş: arama ve eleme yapılmaz, sıra korunur
-        files = commons_files(plan["image_files"])
+        files = commons_files(plan["image_files"], 1920 if plan.get("wide") else 1400)
         if plan.get("vet_files"):  # olayın Vikipedi sayfalarından kendiliğinden gelen dosyalar: görülerek seçilir
             files = _select(plan, files) or []
         fixed = _save(files, out_dir, count, exclude)

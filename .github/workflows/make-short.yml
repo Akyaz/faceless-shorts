@@ -262,6 +262,17 @@ jobs:
             out/metadata.json
             out/*/short.mp4
             out/*/metadata.json
+      # Bilgi videolarının metni ve görsel kaynakları aylık derleme için 90 gün saklanır (pipeline/monthly.py);
+      # yalnızca metadata.json, video dosyası değil (27 Aralık 2026)
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && env.MODE == 'fact' }}
+        with:
+          name: bilgi
+          retention-days: 90
+          if-no-files-found: ignore
+          path: |
+            out/metadata.json
+            out/*/metadata.json
       # Telegram mesajı ve yönetim panelinin okuduğu kayıt; başarısız çalışmalar da bildirilir
       - name: Sonucu bildir
         if: ${{ always() }}

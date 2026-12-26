@@ -1,0 +1,107 @@
+name: Aylık bilgi derlemesi
+
+# Önceki ayın en çok izlenen bilgi Shorts'larından yatay, uzun bir video (pipeline/monthly.py).
+# Kanal sahibi bilgi videolarını normal video olarak da istedi; aylık derleme seçildi (27 Aralık 2026).
+on:
+  # Ayın 1'i 14:00 (Türkiye saati, UTC+3); GitHub geciktirebildiği için 10 dakika erken başlar, ikincisi yedek.
+  # Asıl tetikleme dışarıdan (cron-job.org, slot: "ayın 1'i 14:00").
+  schedule:
+    - cron: "50 10 1 * *"
+    - cron: "15 11 1 * *"
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Saat adı (ayın 1'i 14:00); dışarıdan zamanlayıcı (cron-job.org) doldurur. Doluysa bu ay zaten çıktıysa atlanır ve video yüklenir"
+        type: string
+        default: ""
+      upload:
+        description: "Üretilen videoyu kanala da yükle"
+        type: boolean
+        default: false
+      month:
+        description: "Derlenecek ay (örnek 2026-12); boşsa önceki ay"
+        type: string
+        default: ""
+
+jobs:
+  slot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 130  # öndeki çalışmalar bitene kadar beklenir (pipeline/slots.py, WAIT_MINUTES)
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+      slot: ${{ steps.decide.outputs.slot }}
+      mode: ${{ steps.decide.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: decide
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SCHEDULE: ${{ github.event.schedule }}
+          SLOT_INPUT: ${{ inputs.slot }}
+          INPUT_MODE: monthly
+          WORKFLOW_FILE: monthly.yml
+        run: python3 -m pipeline.slots
+
+  monthly:
+    needs: slot
+    # Dışarıdan tetiklemede saat adı başka türe aitse üretmez
+    if: ${{ needs.slot.outputs.run == 'true' && needs.slot.outputs.mode == 'monthly' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      actions: read
+      contents: write  # sonuç kaydı panel-data dalına yazılır
+    env:
+      MODE: monthly
+      SLOT: ${{ needs.slot.outputs.slot }}
+      MONTH: ${{ inputs.month }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sistem paketleri
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Python paketleri
+        run: pip install -r requirements.txt
+      - name: Geçen ayın bilgi videolarının kayıtlarını indir
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m pipeline.monthly --fetch month
+      - name: Derlemeyi üret
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # seslendirme
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}  # izlenme sayıları
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m pipeline.monthly --month month --out out
+      - name: YouTube'a yükle
+        if: ${{ github.event_name == 'schedule' || inputs.upload || inputs.slot != '' }}
+        env:
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m pipeline.upload out/short.mp4 out/metadata.json
+      # Yüklemeden sonra saklanır: panelden önizleme ve sonradan yükleme için
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: short
+          retention-days: 14
+          if-no-files-found: ignore
+          path: |
+            out/short.mp4
+            out/metadata.json
+      - name: Sonucu bildir
+        if: ${{ always() }}
+        env:
+          JOB_STATUS: ${{ job.status }}
+          GITHUB_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m pipeline.report out

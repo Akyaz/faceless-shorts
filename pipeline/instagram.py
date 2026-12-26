@@ -190,6 +190,9 @@ def main():
     print(f"Instagram anahtarı: {token[:4]}… ({len(token)} karakter), adres: {_host()}")
     video_path, meta_path = sys.argv[1], sys.argv[2]
     meta = json.loads(open(meta_path, encoding="utf-8").read())
+    if meta.get("wide"):  # yatay uzun video (aylık derleme) Reels olmaz; panelden yüklenince de atlanır
+        print("Yatay video; Instagram atlanıyor.")
+        return
     run = os.environ.get("SOURCE_RUN_ID") or os.environ.get("GITHUB_RUN_ID")
     can_record = bool(run and os.environ.get("GITHUB_TOKEN") and os.environ.get("GITHUB_REPOSITORY"))
     if not meta.get("instagram_url") and can_record:  # elle tekrar tetiklenince de kayda bakılır

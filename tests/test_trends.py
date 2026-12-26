@@ -70,7 +70,7 @@ class Schedule(unittest.TestCase):
     def test_crons_match_workflow(self):
         import pathlib, re
         root = pathlib.Path(__file__).resolve().parent.parent / ".github/workflows"
-        files = {"longform": "longform.yml"}
+        files = {"longform": "longform.yml", "monthly": "monthly.yml"}
         for cron, (_, mode) in slots.SLOTS.items():
             name = files.get(mode, "make-short.yml")
             crons = set(re.findall(r'cron: "([^"]+)"', (root / name).read_text()))

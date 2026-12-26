@@ -102,6 +102,19 @@ def _photo(path, size=(W, H), dim=0.5):
         front = src.resize((round(src.width * fit), round(src.height * fit)), Image.LANCZOS)
         img.paste(front, ((w - front.width) // 2, 790 - front.height // 2))
         return Image.blend(img, Image.new("RGB", size), dim)
+    if w > h and src.width < src.height * 1.25:
+        # Dikey ya da kareye yakın fotoğraf yatay kadraja kırpılınca konunun çoğu kesiliyordu (aylık bilgi derlemesi
+        # Shorts'un dikey görsellerini kullanıyor, 27 Aralık 2026): bütün hâliyle ortada, arkasında bulanık hâli
+        from PIL import ImageFilter
+        back = src.resize((round(src.width * scale / 8), round(src.height * scale / 8)), Image.BILINEAR)
+        back = back.filter(ImageFilter.GaussianBlur(4)).resize((round(src.width * scale), round(src.height * scale)),
+                                                              Image.BILINEAR)
+        left, top = (back.width - w) // 2, (back.height - h) // 2
+        img = Image.blend(back.crop((left, top, left + w, top + h)), Image.new("RGB", size), 0.45)
+        fit = h / src.height
+        front = src.resize((round(src.width * fit), h), Image.LANCZOS)
+        img.paste(front, ((w - front.width) // 2, 0))
+        return Image.blend(img, Image.new("RGB", size), dim)
     src = src.resize((round(src.width * scale), round(src.height * scale)), Image.LANCZOS)
     left, top = (src.width - w) // 2, (src.height - h) // 2
     img = src.crop((left, top, left + w, top + h))

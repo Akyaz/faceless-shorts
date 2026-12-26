@@ -22,6 +22,8 @@ Zamanlama (Türkiye saati, günde 6 Shorts, maç günü 7, ve 1 tarih videosu): 
 
 Maç programı: `python -m pipeline.fixtures --auto` (iş akışında `matchday` türü) o gün Süper Lig maçı varsa Süper Lig programını, yoksa Türk takımlarının Şampiyonlar Ligi, Avrupa Ligi ve Konferans Ligi maçlarını gösterir; `--league ucl|uel|uecl|superlig` tek bir turnuvayı seçer. `python -m pipeline.fixtures` (iş akışında `ucl` türü) Şampiyonlar Ligi'nde o günün maçlarını ve Türkiye saatiyle başlama saatlerini tek bir tabloda gösteren 12 saniyelik bir video üretir; o gün maç yoksa video çıkmaz. `--results` (iş akışında "results") önce bir önceki günün sonuçlarını skorlar tek tek gelecek şekilde gösterir; `--emphasize` seçilen takımların maçını kırmızı çerçeveye alır. Veri ESPN'in açık skor tablosundan alınır.
 
+Aylık bilgi derlemesi: **Aylık bilgi derlemesi** iş akışı ayın 1'i 14:00'te önceki ayın yayınlanmış bilgi Shorts'larından (Biliyor muydun? ve diğer bilgi serileri) en çok izlenen 25'ini yatay (1920x1080), bölümlü, 15-20 dakikalık bir videoda toplar (`pipeline/monthly.py`). Metinler ve Short'ta seçilmiş Commons görselleri yeniden kullanılır; bilgi videolarının kaydı bunun için 90 gün saklanır. Instagram'a gönderilmez.
+
 Haftalık derleme: **Haftalık derleme** iş akışı her pazar 11:00'de son 7 günün tek haber videolarından 10 haber seçip yatay (1920x1080), yaklaşık 5 dakikalık bir video üretir (`pipeline/weekly.py`). Metinler yeniden yazılmaz; "yarın", "bugün" gibi o güne bağlı ifade içeren haberler alınmaz.
 
 Çalıştırma: Actions sekmesinde **Short üret** → *Run workflow*. Video, çalışmanın "Artifacts" bölümünden indirilir.

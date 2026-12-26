@@ -65,7 +65,7 @@ Yeni kural ancak eskisi kaldırılarak ya da birleştirilerek eklenir. Tür silm
 - **Takvim:** `pipeline/slots.py` `SLOTS`; saat değişirse panelin planı da (`faceless-shorts-panel/api.js`, `PLAN`).
   Borsa özeti hafta içi 18:45 (29 Kasım 2026), borsa açılmadan hafta içi 09:20; sabah takvimi
   `pipeline/borsa_takvim.json`, yılda bir güncellenir (30 Kasım 2026). Hisse dosyası hafta içi 19:30, yalnızca büyük bir şirket
-  son 24 saatte bilanço açıkladıysa; elle hisse koduyla da üretilir (15 Aralık 2026). Uzun tarih videosu her gün 20:00'de (17 Kasım 2026); haftalık derleme takvimden çıktı, elle çalışır (15 Kasım 2026 ölçümü).
+  son 24 saatte bilanço açıkladıysa; elle hisse koduyla da üretilir (15 Aralık 2026). Uzun tarih videosu her gün 20:00'de (17 Kasım 2026); haftalık derleme takvimden çıktı, elle çalışır (15 Kasım 2026 ölçümü). Aylık bilgi derlemesi ayın 1'i 14:00: önceki ayın en çok izlenen 25 bilgi Short'u yatay tek videoda, Short'taki metin ve görsellerle (`monthly.yml`, 27 Aralık 2026).
 - Yabancı isimler Türkçe seslendirmede doğru okunur (`pronounce`). Son ~10 günde kullanılan görsel tekrar seçilmez.
 
 ## Geliştirme

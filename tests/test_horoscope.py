@@ -76,7 +76,7 @@ class Schedule(unittest.TestCase):
     def test_workflow_crons_match_slots(self):
         # Saat-tür eşleşmesi slots.py'de, tetikleme satırları iş akışında: biri değişip diğeri unutulmasın
         crons = set()
-        for name in ("make-short.yml", "longform.yml", "weekly.yml"):
+        for name in ("make-short.yml", "longform.yml", "weekly.yml", "monthly.yml"):
             text = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / name).read_text()
             crons |= set(re.findall(r'- cron: "([^"]+)"', text))
         self.assertEqual(crons, set(slots.SLOTS))

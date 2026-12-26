@@ -72,6 +72,9 @@ SLOTS = {
     # 21:00: Google'da en çok aranan konunun haberi (pipeline/trends.py). Pazar 11:00 haftalık derleme kapalı
     # (ortanca 36 izlenme, 15 Kasım 2026 ölçümü); iş akışı elle çalıştırılabilir
     "50 17 * * *": ("21:00", "story"), "15 18 * * *": ("21:00", "story"),
+    # Ayın 1'i 14:00: önceki ayın en çok izlenen bilgi Shorts'larından yatay derleme (monthly.yml). Kanal sahibi
+    # bilgi videolarını normal video olarak da istedi (27 Aralık 2026)
+    "50 10 1 * *": ("ayın 1'i 14:00", "monthly"), "15 11 1 * *": ("ayın 1'i 14:00", "monthly"),
 }
 
 

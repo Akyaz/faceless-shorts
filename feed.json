@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-27T17:35:28Z",
-  "run": "46042430528",
-  "event": "workflow_dispatch",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46042430528",
-  "videos": [
-   {
-    "title": "Mercedes-Benz 300 SL: Efsanevi Martı Kanat Aracın Hikayesi",
-    "url": "https://youtu.be/T2y6hLpltvo",
-    "instagram": "https://www.instagram.com/reel/DgQOm_jO-dC/"
-   }
-  ],
-  "slot": "12:00"
- },
- {
   "time": "2026-11-27T17:37:44Z",
   "run": "46042429053",
   "event": "workflow_dispatch",
@@ -4344,5 +4328,21 @@
   ],
   "slot": "20:00",
   "script": "scripts/longform/tr-malazgirt.json"
+ },
+ {
+  "time": "2026-12-26T21:32:26Z",
+  "run": "52008406512",
+  "event": "schedule",
+  "mode": "debate",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52008406512",
+  "videos": [
+   {
+    "title": "Mohamed Salah Caddesi Doğru Karar mı?",
+    "url": "https://youtu.be/bwwKMijVcU4",
+    "instagram": null
+   }
+  ],
+  "slot": "20:30"
  }
 ]

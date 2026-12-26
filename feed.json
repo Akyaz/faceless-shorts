@@ -4324,19 +4324,13 @@
   "slot": "21:00"
  },
  {
-  "time": "2026-12-26T22:04:42Z",
+  "time": "2026-12-26T22:25:28Z",
   "run": "52014497637",
   "event": "schedule",
   "mode": "story",
   "status": "failure",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52014497637",
-  "videos": [
-   {
-    "title": "Manchester City Newcastle United Deplasmanında: Premier Lig'de Dev Maç",
-    "url": "https://youtu.be/nVIZVYG2phg",
-    "instagram": null
-   }
-  ],
+  "videos": [],
   "slot": "21:00"
  }
 ]

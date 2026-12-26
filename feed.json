@@ -1,15 +1,5 @@
 [
  {
-  "time": "2026-11-28T00:35:52Z",
-  "run": "46088640703",
-  "event": "schedule",
-  "mode": "debate",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46088640703",
-  "videos": [],
-  "slot": "20:30"
- },
- {
   "time": "2026-11-28T00:37:17Z",
   "run": "46087351212",
   "event": "schedule",
@@ -4331,5 +4321,20 @@
    }
   ],
   "slot": "pazar 08:30"
+ },
+ {
+  "time": "2026-12-26T23:02:22Z",
+  "run": "52019599972",
+  "event": "workflow_dispatch",
+  "mode": "monthly",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52019599972",
+  "videos": [
+   {
+    "title": "Aralık 2026: En Çok İzlenen 13 İlginç Bilgi",
+    "url": null,
+    "instagram": null
+   }
+  ]
  }
 ]

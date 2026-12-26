@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-27T01:22:49Z",
-  "run": "45920978174",
-  "event": "schedule",
-  "mode": "story",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/45920978174",
-  "videos": [
-   {
-    "title": "BDDK Başkanlığına Yusuf Kenan Bağır Atandı",
-    "url": "https://youtu.be/91zicBW98Sw",
-    "instagram": "https://www.instagram.com/reel/DgOfTbwBred/"
-   }
-  ],
-  "slot": "21:00"
- },
- {
   "time": "2026-11-27T17:35:28Z",
   "run": "46042430528",
   "event": "workflow_dispatch",
@@ -4343,5 +4327,22 @@
    }
   ],
   "slot": "21:00"
+ },
+ {
+  "time": "2026-12-26T21:13:30Z",
+  "run": "52007928675",
+  "event": "schedule",
+  "mode": "longform",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52007928675",
+  "videos": [
+   {
+    "title": "Malazgirt 1071: Bir İmparatorun Esir Düştüğü Gün",
+    "url": "https://youtu.be/PUWU3nWY3ac",
+    "instagram": null
+   }
+  ],
+  "slot": "20:00",
+  "script": "scripts/longform/tr-malazgirt.json"
  }
 ]

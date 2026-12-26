@@ -49,6 +49,13 @@ class Stale(unittest.TestCase):
         # 4 Kasım 23:51 UTC'de tetiklenip 12 saat kuyrukta bekleyen 21:00 tarih videosu
         self.assertIn("kuyrukta", slots.stale("schedule", "21:00", at("2026-11-04T23:51:00"), at("2026-11-05T11:28:00")))
 
+    def test_after_midnight_is_yesterdays_slot(self):
+        # 26 Aralık 01:19 (TSİ) başlayan 21:00 tetiklemesi dünkü saatin; 4 saat geç
+        self.assertIn("sonra", slots.stale("schedule", "21:00", at("2026-12-25T22:19:00"), at("2026-12-25T22:20:00")))
+        # Saatinden 10 dakika önce başlayan tetikleme bayat değil
+        self.assertEqual(slots.stale("schedule", "21:00", at("2026-12-26T17:50:00"), at("2026-12-26T17:51:00")), "")
+        self.assertEqual(slots.stale("schedule", "20:30", at("2026-12-26T19:40:00"), at("2026-12-26T19:41:00")), "")
+
     def test_manual_late_slot_allowed(self):
         # Panelden kaçan saati sonradan üretmek serbest
         self.assertEqual(slots.stale("workflow_dispatch", "10:00", at("2026-11-04T14:00:00"), at("2026-11-04T14:01:00")), "")

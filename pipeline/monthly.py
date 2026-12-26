@@ -38,7 +38,8 @@ COUNT = 25  # yaklaşık 15-20 dakika (bilgi başına 35-45 saniye)
 MIN_COUNT = 6
 IMAGES_PER_FACT = 3
 RATE = "+8%"  # bilgi Shorts'larının temposu
-COMMONS = re.compile(r"https://commons\.wikimedia\.org/wiki/(File:[^\s)]+)")
+# Satır sonundaki parantezli adres; dosya adının kendisinde de parantez olabilir ("Mini_Cooper_S_1964_(AJB_44B).jpg")
+COMMONS = re.compile(r"\(https://commons\.wikimedia\.org/wiki/(File:.+)\)\s*$", re.M)
 VIDEO_ID = re.compile(r"(?:youtu\.be/|[?&]v=|/shorts/)([\w-]{11})")
 
 
@@ -110,7 +111,9 @@ def _download(run, name, dest):
 
 def commons_titles(plan):
     """Short'ta kullanılan Commons dosyaları, görsel kaynak satırlarından."""
-    return list(dict.fromkeys(urllib.parse.unquote(m) for m in COMMONS.findall(plan.get("image_credit") or "")))
+    # Commons API adları boşluklu döndürür; alt çizgili ad eşleşmiyordu (27 Aralık 2026 denemesi)
+    return list(dict.fromkeys(urllib.parse.unquote(m).replace("_", " ")
+                              for m in COMMONS.findall(plan.get("image_credit") or "")))
 
 
 def collect(root):

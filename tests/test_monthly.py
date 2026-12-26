@@ -11,7 +11,8 @@ from pipeline import instagram, monthly, render, slots, upload
 
 CREDIT = ("Görsel: J Zapell, Public domain, Wikimedia Commons (https://commons.wikimedia.org/wiki/File:FallPando02.jpg)\n"
           "Görsel: George Longenecker, CC BY-SA 4.0, Wikimedia Commons (https://commons.wikimedia.org/wiki/File:"
-          "Bristlecone_Pine_Great_Basin_National_Park,_Nevada.jpg)\nGörsel: Ali, Pexels (https://www.pexels.com/photo/1)")
+          "Bristlecone_Pine_Great_Basin_National_Park,_Nevada.jpg)\nGörsel: Ali, Pexels (https://www.pexels.com/photo/1)\n"
+          "Görsel: B, CC BY 2.0, Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Mini_Cooper_S_1964_(AJB_44B).jpg)")
 
 
 def plan(n, kind="fact", question=False):
@@ -60,7 +61,8 @@ class Collect(unittest.TestCase):
 
     def test_commons_titles_skip_stock(self):
         self.assertEqual(monthly.commons_titles(plan(1)),
-                         ["File:FallPando02.jpg", "File:Bristlecone_Pine_Great_Basin_National_Park,_Nevada.jpg"])
+                         ["File:FallPando02.jpg", "File:Bristlecone Pine Great Basin National Park, Nevada.jpg",
+                          "File:Mini Cooper S 1964 (AJB 44B).jpg"])
 
     def test_fetch_downloads_month_artifacts_and_older_runs(self):
         listing = "111\t2026-12-05T10:00:00Z\n222\t2026-11-20T10:00:00Z\n333\t2026-12-31T21:30:00Z\n"

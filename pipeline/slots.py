@@ -98,7 +98,12 @@ def stale(event, slot, created, now):
     """Tetikleme bayatsa sebebi, değilse boş."""
     if now - created > MAX_LATE:
         return f"çalışma {(now - created) / datetime.timedelta(hours=1):.1f} saat kuyrukta bekledi"
-    if event == "schedule" and created - slot_time(slot, created.astimezone(TURKEY).date()) > MAX_LATE:
+    slot_at = slot_time(slot, created.astimezone(TURKEY).date())
+    if slot_at - created > datetime.timedelta(hours=1):
+        # Gece yarısından sonra başlayan dünkü tetikleme: bugünün saatiyle karşılaştırılınca bayat sayılmıyor, 21:00
+        # videosu gece 01:00'de çıkıp ertesi günün 21:00'ini de kapatıyordu (24-27 Aralık 2026)
+        slot_at -= datetime.timedelta(days=1)
+    if event == "schedule" and created - slot_at > MAX_LATE:
         return f"GitHub tetiklemeyi {slot} saatinden çok sonra başlattı"
     return ""
 

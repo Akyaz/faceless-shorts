@@ -219,8 +219,9 @@ def quotes_from(wikitext):
         text = clean_wiki(line[1:])
         words = len(text.split())
         # Yarım bırakılmış alıntı ("..." ile biten) alınmaz
+        # Türkçe olmayan alıntı (Küçük Prens sayfasındaki Fransızca özgün metinler) alınmaz
         if QUOTE_WORDS[0] <= words <= QUOTE_WORDS[1] and not unfit(text) and text[-1:] in ".!?" \
-                and not text.endswith(".."):
+                and not text.endswith("..") and re.search(r"[ıİşŞğĞçÇöÖüÜ]", text):
             found.append(text)
     return found
 
@@ -242,7 +243,7 @@ def _choose(pool, count):
     if not os.environ.get("GEMINI_API_KEY") or not pool:
         return None
     from . import script
-    listing = "\n".join(f"{i}. [{theme}] {quote} ({author})" for i, (theme, author, quote) in enumerate(pool, 1))
+    listing = "\n".join(f"{i}. [{c[0]}] {c[2]} ({c[1]})" for i, c in enumerate(pool, 1))
     try:
         picks = json.loads(script._generate(CHOOSE_RULES + listing, os.environ["GEMINI_API_KEY"]))["pick"]
         chosen = [pool[int(n) - 1] for n in dict.fromkeys(picks) if 1 <= int(n) <= len(pool)]
@@ -252,25 +253,41 @@ def _choose(pool, count):
     print(f"Söz seçimi: {picks}")
     if len(chosen) < count:
         return []
-    theme = max({t for t, _, _ in chosen[:count]}, key=lambda t: sum(1 for c in chosen[:count] if c[0] == t))
-    return [{"theme": theme, "quotes": [(a, q) for _, a, q in chosen[:count]]}]
+    theme = max({c[0] for c in chosen[:count]}, key=lambda t: sum(1 for c in chosen[:count] if c[0] == t))
+    return [{"theme": theme, "quotes": [c[1:] for c in chosen[:count]]}]
+
+
+POPULAR = Path(__file__).with_name("soz_populer.json")
+
+
+def sources(rng, popular_path=POPULAR):
+    """Taranacak Vikisöz sayfaları: (sayfa, okunacak ad). YouTube'da en çok izlenen söz videolarında geçen yazar ve
+    kitaplar öne alınır (pipeline/soz_populer.py, aylık tarama); sabit yazar listesi çeşitlilik için eklenir.
+    Kanal sahibi sevilen kitap alıntılarını istedi (27 Aralık 2026)."""
+    try:
+        items = json.loads(Path(popular_path).read_text(encoding="utf-8"))["items"]
+    except (OSError, ValueError, KeyError):
+        items = []
+    top = [(i["page"], i["credit"]) for i in sorted(items, key=lambda i: -i.get("views", 0))[:15]]
+    rng.shuffle(top)
+    rest = [(a, a) for a in AUTHORS if a not in {p for p, _ in top}]
+    rng.shuffle(rest)
+    return top[:7] + rest[:10 - len(top[:7])]
 
 
 def pick_quotes(state, rng, count=3):
-    authors = AUTHORS[:]
-    rng.shuffle(authors)
-    pool = []  # (tema, yazar, söz)
-    for author in authors[:10]:
+    pool = []  # (tema, okunacak ad, söz, sayfa)
+    for page, credit in sources(rng):
         time.sleep(1)
         try:
-            wikitext = _api("tr.wikiquote.org", action="parse", page=author, prop="wikitext")["parse"]["wikitext"]
+            wikitext = _api("tr.wikiquote.org", action="parse", page=page, prop="wikitext")["parse"]["wikitext"]
         except Exception as exc:
-            print(f"Vikisöz sayfası alınamadı ({author}): {exc}")
+            print(f"Vikisöz sayfası alınamadı ({page}): {exc}")
             continue
         for quote in quotes_from(wikitext):
             theme = theme_of(quote)
             if theme and f"soz:{quote[:80]}" not in state["used"]:
-                pool.append((theme, author, quote))
+                pool.append((theme, credit, quote, page))
     recent = state.get("themes", [])[-3:]
     fresh = [c for c in pool if c[0] not in recent] or pool
     rng.shuffle(fresh)
@@ -278,19 +295,19 @@ def pick_quotes(state, rng, count=3):
     if chosen is not None:  # model seçti ya da uygun söz olmadığını söyledi
         return chosen[0] if chosen else None
     by_theme = {}
-    for theme, author, quote in pool:
-        by_theme.setdefault(theme, []).append((author, quote))
+    for theme, *rest in pool:
+        by_theme.setdefault(theme, []).append(tuple(rest))
     # En az üç sözü ve iki yazarı olan, son günlerde işlenmemiş dert
-    ready = [t for t, qs in by_theme.items() if len(qs) >= count and len({a for a, _ in qs}) >= 2]
+    ready = [t for t, qs in by_theme.items() if len(qs) >= count and len({q[0] for q in qs}) >= 2]
     ready.sort(key=lambda t: (t in recent, -len(by_theme[t])))
     if not ready:
         return None
     theme = ready[0]
     chosen, seen = [], set()
-    for author, quote in sorted(by_theme[theme], key=lambda x: rng.random()):
-        if author not in seen or len(by_theme[theme]) < count * 2:
-            chosen.append((author, quote))
-            seen.add(author)
+    for item in sorted(by_theme[theme], key=lambda x: rng.random()):
+        if item[0] not in seen or len(by_theme[theme]) < count * 2:
+            chosen.append(item)
+            seen.add(item[0])
         if len(chosen) == count:
             break
     return {"theme": theme, "quotes": chosen}
@@ -299,15 +316,15 @@ def pick_quotes(state, rng, count=3):
 def quote_plan(picked):
     theme, quotes = picked["theme"], picked["quotes"]
     segments = [{"kind": "story", "text": f"{theme} üzerine üç söz."}]
-    for author, quote in quotes:
+    for author, quote, _ in quotes:
         segments.append({"kind": "story", "text": f"{quote} {author}."})
     sources = [{"title": f"{author}: \"{quote[:70]}{'…' if len(quote) > 70 else ''}\"", "source": "Vikisöz",
-                "link": "https://tr.wikiquote.org/wiki/" + urllib.parse.quote(author.replace(" ", "_"))}
-               for author, quote in quotes]
-    names = ", ".join(dict.fromkeys(a for a, _ in quotes))
+                "link": "https://tr.wikiquote.org/wiki/" + urllib.parse.quote(page.replace(" ", "_"))}
+               for author, quote, page in quotes]
+    names = ", ".join(dict.fromkeys(a.split(",")[0] for a, _, _ in quotes))
     return _common({"title": f"{theme} Üzerine Üç Söz | {names}", "hook_title": theme, "label": "ÖZLÜ SÖZ",
                     "segments": segments, "sources": sources, "theme": theme,
-                    "author_tag": quotes[0][0]})
+                    "author_tag": quotes[0][0].split(",")[0]})
 
 
 # --- Ortak ---------------------------------------------------------------------------------------------------
@@ -351,7 +368,7 @@ def plan(state_path=STATE, rng=None):
             picked = pick_quotes(state, rng)
             if not picked:
                 continue
-            result, used = quote_plan(picked), [f"soz:{q[:80]}" for _, q in picked["quotes"]]
+            result, used = quote_plan(picked), [f"soz:{q[1][:80]}" for q in picked["quotes"]]
         state["used"] = (state["used"] + used)[-2000:]
         state["last"], state["themes"] = kind, (state["themes"] + [result["theme"]])[-10:]
         Path(state_path).parent.mkdir(parents=True, exist_ok=True)

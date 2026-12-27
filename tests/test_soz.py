@@ -17,9 +17,12 @@ WIKI = """* Yalnızlık, insanın kendisiyle baş başa kaldığı en dürüst a
 ** Orijinali: ...
 * [[Aşk]] seni seks ile değil sevgiyle bulur.
 * Yaşamak, herkesten daha iyi yaşamak...
+* Les enfants seuls savent ce qu'ils cherchent.
 == Hakkında ==
 * O, yalnızlığın şairiydi ve hep yalnız kaldı.
 """
+BOOK = ("'''''[[w:Kürk Mantolu Madonna|Kürk Mantolu Madonna]]''''', [[Sabahattin Ali]]'nin romanıdır.\n"
+        "== Anlatıcı ==")
 
 
 class Text(unittest.TestCase):
@@ -46,6 +49,30 @@ class Text(unittest.TestCase):
             self.assertGreater(2026 - died, 70, author)
 
 
+class Popular(unittest.TestCase):
+    def test_sources_prefer_popular(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "p.json"
+            path.write_text(json.dumps({"items": [{"page": "Kürk Mantolu Madonna", "views": 900,
+                                                   "credit": "Sabahattin Ali, Kürk Mantolu Madonna"}]}))
+            got = soz.sources(random.Random(1), path)
+        self.assertEqual(got[0], ("Kürk Mantolu Madonna", "Sabahattin Ali, Kürk Mantolu Madonna"))
+        self.assertEqual(len(got), 10)
+        self.assertEqual(len(soz.sources(random.Random(1), Path("yok.json"))), 10)
+
+    def test_book_author_and_rank(self):
+        from pipeline import soz_populer
+        self.assertEqual(soz_populer.book_author(BOOK), "Sabahattin Ali")
+        items = [{"page": "Fyodor Dostoyevski", "name": "Dostoyevski", "credit": "Fyodor Dostoyevski"},
+                 {"page": "Kürk Mantolu Madonna", "name": "Kürk Mantolu Madonna", "credit": "x"},
+                 {"page": "Cemal Süreya", "name": "Cemal Süreya", "credit": "Cemal Süreya"}]
+        videos = {"a": ("DOSTOYEVSKİ'nin sözleri", 300), "b": ("Kürk Mantolu Madonna alıntıları", 500),
+                  "c": ("Dostoyevski - Beyaz Geceler", 400)}
+        ranked = soz_populer.rank(items, videos)
+        self.assertEqual([(i["page"], i["views"], i["videos"]) for i in ranked],
+                         [("Fyodor Dostoyevski", 700, 2), ("Kürk Mantolu Madonna", 500, 1)])
+
+
 class Plan(unittest.TestCase):
     def test_poem_plan(self):
         poem = {"id": "siir:Geçmiyor Günler", "title": "Geçmiyor Günler", "author": "Sabahattin Ali",
@@ -61,7 +88,9 @@ class Plan(unittest.TestCase):
     def test_alternates_and_remembers(self):
         poem = {"id": "siir:A", "title": "A", "author": "Orhan Veli Kanık", "text": "x " * 30, "link": "l",
                 "theme": "Özlem"}
-        quotes = {"theme": "Yalnızlık", "quotes": [("A", "Yalnızım."), ("B", "Yalnız kaldım."), ("C", "Yalnızlık.")]}
+        quotes = {"theme": "Yalnızlık", "quotes": [("A", "Yalnızım.", "A"), ("B", "Yalnız kaldım.", "B"),
+                                                   ("Sabahattin Ali, Kürk Mantolu Madonna", "Yalnızlık.",
+                                                    "Kürk Mantolu Madonna")]}
         with tempfile.TemporaryDirectory() as root, mock.patch.object(soz, "pick_poem", return_value=poem), \
                 mock.patch.object(soz, "pick_quotes", return_value=quotes):
             path = Path(root) / "soz.json"
@@ -71,15 +100,18 @@ class Plan(unittest.TestCase):
         self.assertEqual(second["segments"][0]["text"], "Yalnızlık üzerine üç söz.")
         self.assertIn("siir:A", state["used"])
         self.assertEqual(state["last"], "soz")
+        self.assertIn("Yalnızlık. Sabahattin Ali, Kürk Mantolu Madonna.", [x["text"] for x in second["segments"]])
+        self.assertTrue(second["sources"][2]["link"].endswith("K%C3%BCrk_Mantolu_Madonna"))
 
     def test_gemini_choice_only_picks(self):
-        pool = [("Yalnızlık", "A", "Yalnızım."), ("Aşk", "B", "Seviyorum."), ("Yalnızlık", "C", "Yalnız kaldım."),
-                ("Yalnızlık", "D", "Yalnızlık zor.")]
+        pool = [("Yalnızlık", "A", "Yalnızım.", "A"), ("Aşk", "B", "Seviyorum.", "B"),
+                ("Yalnızlık", "C", "Yalnız kaldım.", "C"), ("Yalnızlık", "D", "Yalnızlık zor.", "D")]
         with mock.patch.dict("os.environ", {"GEMINI_API_KEY": "k"}), \
                 mock.patch("pipeline.script._generate", return_value='{"pick": [1, 3, 4]}'):
             got = soz._choose(pool, 3)
-        self.assertEqual(got, [{"theme": "Yalnızlık", "quotes": [("A", "Yalnızım."), ("C", "Yalnız kaldım."),
-                                                                  ("D", "Yalnızlık zor.")]}])
+        self.assertEqual(got, [{"theme": "Yalnızlık", "quotes": [("A", "Yalnızım.", "A"),
+                                                                  ("C", "Yalnız kaldım.", "C"),
+                                                                  ("D", "Yalnızlık zor.", "D")]}])
 
     def test_wiring(self):
         self.assertEqual(slots.SLOTS["50 18 * * *"], ("22:00", "soz"))

@@ -1,15 +1,5 @@
 [
  {
-  "time": "2026-11-28T11:06:42Z",
-  "run": "46135749291",
-  "event": "workflow_dispatch",
-  "mode": "story",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46135749291",
-  "videos": [],
-  "slot": "21:00"
- },
- {
   "time": "2026-11-28T11:13:59Z",
   "run": "46135758030",
   "event": "workflow_dispatch",
@@ -4361,5 +4351,22 @@
    }
   ],
   "slot": "19:00"
+ },
+ {
+  "time": "2026-12-27T12:47:30Z",
+  "run": "52107803942",
+  "event": "workflow_dispatch",
+  "mode": "borsahafta",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52107803942",
+  "videos": [
+   {
+    "title": "Borsada Haftanın Özeti: ISCTR +%22,6, BIST 100 +%0,6 | 21–25 Aralık 2026",
+    "url": "https://youtu.be/PseCmISy5vE",
+    "instagram": null,
+    "instagram_lavista": "https://www.instagram.com/reel/Dhc9bHxOh-c/",
+    "instagram_quickrecap": "https://www.instagram.com/reel/Dhc9gYWhZXW/"
+   }
+  ]
  }
 ]

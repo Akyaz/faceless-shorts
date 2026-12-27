@@ -1,0 +1,29 @@
+name: Instagram anahtarlarını yenile
+
+# Instagram anahtarlarının süresi 60 gün; ayda iki kez yenilenir, biri kaçsa da süre dolmaz (pipeline/ig_refresh.py).
+# 16 Aralık 2026'da süre doldu ve videolar Instagram'a gidemedi; kanal sahibi otomatik yenileme istedi (27 Aralık 2026).
+on:
+  schedule:
+    - cron: "0 6 1,15 * *"
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Anahtarları yenile
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_TOKEN_LAVISTA: ${{ secrets.IG_TOKEN_LAVISTA }}
+          IG_TOKEN_QUICKRECAP: ${{ secrets.IG_TOKEN_QUICKRECAP }}
+          SECRETS_TOKEN: ${{ secrets.SECRETS_TOKEN }}  # secret yazabilen GitHub anahtarı
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m pipeline.ig_refresh

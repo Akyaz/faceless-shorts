@@ -282,7 +282,7 @@ def find_images(plan, work):
         mine, other = [p for p, _ in own], [p for p, _ in rest]
         backgrounds = [(other[(i // 2) % len(other)] if i % 2 and other else mine[(i // 2 if other else i) % len(mine)])
                        if mine else None for i in range(len(segments))]
-        return backgrounds, [c for _, c in own + rest]
+        return _match_people(plan, own, backgrounds), [c for _, c in own + rest]
     single = all(s.get("kind", "story") == "story" for s in segments)  # özetlerde yer her maddenin kendisinde
     if plan.get("mode") and single and not ((plan.get("place") or {}).get("city") or "").strip():
         # Yeri olmayan haber (burs, zam, sınav): bina araması alakasız görsel getiriyordu; video kartlarla anlatılır.
@@ -307,6 +307,47 @@ def find_images(plan, work):
     if known:
         per_segment[0], per_segment[-1] = per_segment[0] or known[0], per_segment[-1] or known[-1]
     return per_segment, credits
+
+
+def _surname(name):
+    words = [w for w in re.findall(r"\w+", images._fold(name)) if len(w) >= 3]
+    return words[-1] if words else ""
+
+
+def _named_person(seg, names):
+    """Paragrafın anlattığı kişi: kartta adı yazan kişi, yoksa metinde adı ilk geçen kişi; hiçbiri yoksa None."""
+    scene = seg.get("scene") or {}
+    card = images._fold(" ".join([scene.get("label") or ""] + list(scene.get("lines") or [])))
+    for name in names:
+        if _surname(name) and re.search(rf"\b{_surname(name)}", card):
+            return name
+    words = re.findall(r"\w+", images._fold(seg.get("text", "")))
+    first = {}
+    for name in names:
+        key = _surname(name)
+        hit = next((i for i, w in enumerate(words) if key and w.startswith(key)), None)
+        if hit is not None:
+            first[name] = hit
+    return min(first, key=first.get) if first else None
+
+
+def _match_people(plan, own, backgrounds):
+    """Birden çok kişili haberde her paragraf, adı geçen kişinin kendi fotoğrafını gösterir. Melissa Vargas ve Zehra
+    Güneş videosunda Vargas anlatılırken Güneş'in, Güneş anlatılırken Vargas'ın fotoğrafı geliyordu; fotoğraflar
+    paragraflara sırayla dağıtılıyordu (27 Aralık 2026). Adı geçmeyen paragraf sıradaki fotoğrafı korur."""
+    names = [n for n in plan.get("subjects") or [] if _surname(n)]
+    if len(names) < 2:
+        return backgrounds
+    from urllib.parse import unquote
+    photos = {n: [path for path, credit in own if _surname(n) in images._fold(unquote(credit).replace("_", " "))]
+              for n in names}
+    shown, out = {}, list(backgrounds)
+    for i, seg in enumerate(plan["segments"]):
+        person = _named_person(seg, names)
+        if person and photos[person]:
+            k = shown.get(person, 0)
+            out[i], shown[person] = photos[person][k % len(photos[person])], k + 1
+    return out
 
 
 def _section_images(plan, work):

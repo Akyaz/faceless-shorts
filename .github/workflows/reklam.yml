@@ -1,0 +1,34 @@
+name: Reklam videosunu hazırla
+
+# Bilgisayarda hazırlanmış bir reklam videosunu (ilk örnek: Allah Dostu uygulaması, 28 Aralık 2026) yükleme hattına
+# sokar. Video ve metadata.json bu depoda bir sürüm (release) dosyası olarak durur; bu iş onları "short" çıktısı
+# yapar. Sonra "Hazır videoyu yükle" bu çalışmanın numarasıyla YouTube'a ve Instagram hesaplarına yükler,
+# panelde "Önizle" ile de izlenir.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Videonun bulunduğu sürümün etiketi (örnek reklam-allah-dostu-1)"
+        required: true
+
+jobs:
+  hazirla:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Videoyu ve açıklamayı indir
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          mkdir out
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D out -p short.mp4 -p metadata.json
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: short
+          retention-days: 14
+          path: |
+            out/short.mp4
+            out/metadata.json

@@ -76,7 +76,8 @@ def caption(meta):
              or ("abone ol" not in line.lower() and "subscribe" not in line.lower())]
     # YouTube açıklamasındaki kanal satırı zaten başlığın altında; eski videolarda (@ adresli) yoksa eklenir
     lines = [line for line in lines if "youtube.com/@QuickRecapChannel" not in line]
-    if not any(CHANNEL_LINK in line for line in lines):
+    # Uygulama reklamında abone satırı eklenmez: tek çağrı uygulamayı indirmek (28 Aralık 2026)
+    if not meta.get("ad") and not any(CHANNEL_LINK in line for line in lines):
         lines.insert(1, f"\nYouTube'da abone ol: {SUBSCRIBE_LINK}")
     text = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).replace("#shorts", "#reels #quickrecapchannel")
     tags = [w for w in text.split() if w.startswith("#")]
@@ -232,9 +233,11 @@ def main():
         try:
             if linked is None:
                 # Instagram kopyasında YouTube kanalının adresi videonun altında görünür (açıklamadaki bağlantı tıklanmıyor)
+                # Uygulama reklamında kanal adresi yazılmaz, indirme çağrısıyla karışır (28 Aralık 2026)
                 from . import render
-                linked = str(Path(video_path).with_suffix(".instagram.mp4"))
-                render.add_link(video_path, linked)
+                linked = video_path if meta.get("ad") else str(Path(video_path).with_suffix(".instagram.mp4"))
+                if not meta.get("ad"):
+                    render.add_link(video_path, linked)
             url = _publish(token, secret, main_user if key == "instagram" else None, linked, meta)
         except RuntimeError as exc:  # bir hesabın hatası diğer hesapları durdurmaz
             print(f"{secret}: {exc}")

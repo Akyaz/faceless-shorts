@@ -26,7 +26,26 @@ def run(meta, uploader, env=ENV):
         return json.loads(path.read_text()), code
 
 
+def run_with(meta, uploader, link):
+    """run() gibi, ama add_link taklidi dışarıdan verilir."""
+    with tempfile.TemporaryDirectory() as root:
+        path = Path(root) / "metadata.json"
+        path.write_text(json.dumps(meta))
+        with mock.patch.dict(os.environ, ENV), mock.patch("sys.argv", ["x", str(Path(root) / "short.mp4"), str(path)]), \
+                mock.patch.object(instagram, "upload", side_effect=uploader):
+            instagram.main()
+        return json.loads(path.read_text()), None
+
+
 class Accounts(unittest.TestCase):
+    def test_ad_has_no_channel_link(self):
+        meta = {"title": "Reklam", "ad": True, "description": "Uygulamayı indir: https://play.google.com/x\n\n#zikir"}
+        self.assertNotIn("abone", instagram.caption(meta).lower())
+        with mock.patch("pipeline.render.add_link") as link:
+            got, _ = run_with(meta, lambda path, m: "https://instagram.com/reel/1", link)
+        link.assert_not_called()
+        self.assertEqual(got["instagram_url"], "https://instagram.com/reel/1")
+
     def test_every_account_gets_the_video(self):
         tokens = []
 

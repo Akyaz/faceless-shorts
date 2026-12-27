@@ -5,15 +5,15 @@
    "page": "Cemal Süreya",
    "name": "Cemal Süreya",
    "credit": "Cemal Süreya",
-   "views": 4210427,
+   "views": 4210469,
    "videos": 1
   },
   {
-   "page": "Gazzâlî",
-   "name": "İmam Gazali",
-   "credit": "Gazzâlî",
-   "views": 2076805,
-   "videos": 1
+   "page": "Fyodor Dostoyevski",
+   "name": "Fyodor Dostoyevski",
+   "credit": "Fyodor Dostoyevski",
+   "views": 4171948,
+   "videos": 3
   },
   {
    "page": "Ömer Hayyam",
@@ -26,28 +26,28 @@
    "page": "Yaşar Kemal",
    "name": "Yaşar Kemal",
    "credit": "Yaşar Kemal",
-   "views": 1011581,
+   "views": 1011675,
    "videos": 8
   },
   {
    "page": "Cengiz Aytmatov",
    "name": "Cengiz Aytmatov",
    "credit": "Cengiz Aytmatov",
-   "views": 853149,
-   "videos": 1
+   "views": 854969,
+   "videos": 2
   },
   {
    "page": "Cahit Zarifoğlu",
    "name": "Cahit Zarifoğlu",
    "credit": "Cahit Zarifoğlu",
-   "views": 710823,
+   "views": 710986,
    "videos": 2
   },
   {
-   "page": "Özdemir Asaf",
-   "name": "Özdemir Asaf",
-   "credit": "Özdemir Asaf",
-   "views": 418938,
+   "page": "İoanna Kuçuradi",
+   "name": "İoanna Kuçuradi",
+   "credit": "İoanna Kuçuradi",
+   "views": 388126,
    "videos": 1
   },
   {
@@ -72,6 +72,13 @@
    "videos": 3
   },
   {
+   "page": "Friedrich Nietzsche",
+   "name": "Friedrich Nietzsche",
+   "credit": "Friedrich Nietzsche",
+   "views": 172344,
+   "videos": 3
+  },
+  {
    "page": "Orhan Pamuk",
    "name": "Orhan Pamuk",
    "credit": "Orhan Pamuk",
@@ -82,7 +89,7 @@
    "page": "Franz Kafka",
    "name": "Franz Kafka",
    "credit": "Franz Kafka",
-   "views": 145584,
+   "views": 145589,
    "videos": 1
   },
   {
@@ -90,6 +97,13 @@
    "name": "Aldous Huxley",
    "credit": "Aldous Huxley",
    "views": 122328,
+   "videos": 1
+  },
+  {
+   "page": "Bertrand Russell",
+   "name": "Bertrand Russell",
+   "credit": "Bertrand Russell",
+   "views": 65571,
    "videos": 1
   },
   {
@@ -105,6 +119,13 @@
    "credit": "Thomas Paine",
    "views": 64070,
    "videos": 1
+  },
+  {
+   "page": "Lev Tolstoy",
+   "name": "Lev Tolstoy",
+   "credit": "Lev Tolstoy",
+   "views": 49837,
+   "videos": 3
   },
   {
    "page": "Emil Cioran",
@@ -124,7 +145,7 @@
    "page": "Albert Camus",
    "name": "Albert Camus",
    "credit": "Albert Camus",
-   "views": 43114,
+   "views": 43116,
    "videos": 1
   },
   {
@@ -142,17 +163,17 @@
    "videos": 1
   },
   {
-   "page": "Lev Tolstoy",
-   "name": "Lev Tolstoy",
-   "credit": "Lev Tolstoy",
-   "views": 28566,
-   "videos": 2
-  },
-  {
    "page": "George Orwell",
    "name": "George Orwell",
    "credit": "George Orwell",
    "views": 22294,
+   "videos": 1
+  },
+  {
+   "page": "Michel de Montaigne",
+   "name": "Michel de Montaigne",
+   "credit": "Michel de Montaigne",
+   "views": 22264,
    "videos": 1
   },
   {

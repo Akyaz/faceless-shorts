@@ -27,7 +27,8 @@ API = "https://www.googleapis.com/youtube/v3"
 OUT = soz.POPULAR
 
 NAMES_RULES = """Aşağıda YouTube'daki söz, alıntı ve şiir videolarının başlıkları var. Başlıklarda geçen yazar, şair,
-düşünür ve kitap adlarını çıkar. Televizyon programı, dizi karakteri, sunucu ve seslendiren kişi alınmaz. Adları
+düşünür ve edebi kitap adlarını çıkar. Şarkıcı, oyuncu, siyasetçi, sporcu, bilim insanı, tarihçi, televizyon
+programı, dizi karakteri, sunucu ve seslendiren kişi alınmaz (ilk taramada Özlem Tekin ve Barış Manço geldi). Adları
 Türkçe Vikipedi'deki yazılışıyla yaz (ör. "Fyodor Dostoyevski", "Kürk Mantolu Madonna").
 Yalnızca JSON: {"names": ["...", "..."]}
 
@@ -79,12 +80,14 @@ def _key(name):
 
 
 def book_author(wikitext):
-    """Kitap sayfasının ilk cümlesindeki yazar bağlantısı: "[[Sabahattin Ali]]'nin 1943 yılında yayımlanan romanı"."""
-    head = wikitext.split("\n==")[0]
-    for link in re.findall(r"\[\[([^\]|:]+)(?:\|[^\]]*)?\]\]", head):
-        if not link.lower().startswith(("w:", "kategori")):
-            return link.strip()
-    return ""
+    """Kitap sayfasının ilk paragrafındaki yazar: "[[Sabahattin Ali]]'nin 1943 yılında yayımlanan romanıdır".
+    Kişi sayfasında boş döner (Yaşar Kemal sayfası kitap sanılıp "Alphonse Daudet" yazılmıştı, 27 Aralık 2026)."""
+    lines = [l for l in wikitext.splitlines() if l.strip() and not l.lstrip().startswith(("{{", "[[Dosya", "[[File"))]
+    first = lines[0] if lines else ""
+    if not re.search(r"roman|kitab|öykü|eseri|şiir kitab|novel", first, re.I):
+        return ""
+    match = re.search(r"\[\[([^\]|:]+)(?:\|[^\]]*)?\]\]\s*['’]\s*(?:n)?[ıiuü]n\b", first)
+    return match.group(1).strip() if match else ""
 
 
 def verify(names):
@@ -99,7 +102,7 @@ def verify(names):
         wikitext, page = parsed["wikitext"], parsed["title"]
         if len(soz.quotes_from(wikitext)) < 3:
             continue
-        author = book_author(wikitext) if re.search(r"roman|kitab|öykü|eseri", wikitext[:600], re.I) else ""
+        author = book_author(wikitext)
         out.append({"page": page, "name": name, "credit": f"{author}, {page}" if author and author != page else page})
     return out
 

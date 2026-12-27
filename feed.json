@@ -1,15 +1,5 @@
 [
  {
-  "time": "2026-11-28T22:52:22Z",
-  "run": "46198697642",
-  "event": "schedule",
-  "mode": "debate",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46198697642",
-  "videos": [],
-  "slot": "20:30"
- },
- {
   "time": "2026-11-28T22:56:39Z",
   "run": "46197776575",
   "event": "schedule",
@@ -4369,6 +4359,23 @@
     "instagram": "https://www.instagram.com/reel/Dhd0yOoOr1G/",
     "instagram_lavista": "https://www.instagram.com/reel/Dhd06O9vIGX/",
     "instagram_quickrecap": "https://www.instagram.com/reel/Dhd1BycxcL8/"
+   }
+  ]
+ },
+ {
+  "time": "2026-12-27T21:01:32Z",
+  "run": "52170810212",
+  "event": "workflow_dispatch",
+  "mode": "retry",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52170860710",
+  "videos": [
+   {
+    "title": "Zikirde sayıyı kaçırmaya son: Allah Dostu zikirmatik uygulaması",
+    "url": "https://youtu.be/xwrH8VVmPA4",
+    "instagram": null,
+    "instagram_lavista": null,
+    "instagram_quickrecap": null
    }
   ]
  }

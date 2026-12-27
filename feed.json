@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-28T11:03:48Z",
-  "run": "46135746594",
-  "event": "workflow_dispatch",
-  "mode": "debate",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46135746594",
-  "videos": [
-   {
-    "title": "İstanbul ve Trakya İçin Kar Yağışı ve Fırtına Uyarısı Yapıldı",
-    "url": "https://youtu.be/lQsCVgR_sV0",
-    "instagram": "https://www.instagram.com/reel/DgSGmT3qe9-/"
-   }
-  ],
-  "slot": "20:30"
- },
- {
   "time": "2026-11-28T11:06:42Z",
   "run": "46135749291",
   "event": "workflow_dispatch",
@@ -4359,5 +4343,23 @@
    }
   ],
   "slot": "17:00"
+ },
+ {
+  "time": "2026-12-27T12:39:25Z",
+  "run": "52107771781",
+  "event": "workflow_dispatch",
+  "mode": "sportstory",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52107771781",
+  "videos": [
+   {
+    "title": "Melissa Vargas 2026'nın En İyi Kadın Voleybolcusu Seçildi",
+    "url": "https://youtu.be/65w-VeGZHl8",
+    "instagram": null,
+    "instagram_lavista": "https://www.instagram.com/reel/Dhc8bMhBsLI/",
+    "instagram_quickrecap": "https://www.instagram.com/reel/Dhc8lLkNQD8/"
+   }
+  ],
+  "slot": "19:00"
  }
 ]

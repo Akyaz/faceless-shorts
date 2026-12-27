@@ -28,7 +28,8 @@ OUT = soz.POPULAR
 
 NAMES_RULES = """Aşağıda YouTube'daki söz, alıntı ve şiir videolarının başlıkları var. Başlıklarda geçen yazar, şair,
 düşünür ve edebi kitap adlarını çıkar. Şarkıcı, oyuncu, siyasetçi, sporcu, bilim insanı, tarihçi, televizyon
-programı, dizi karakteri, sunucu ve seslendiren kişi alınmaz (ilk taramada Özlem Tekin ve Barış Manço geldi). Adları
+programı, dizi karakteri, sunucu, seslendiren kişi ve din adamı alınmaz (ilk taramada Özlem Tekin, Barış Manço ve
+Gazzâlî geldi). Adları
 Türkçe Vikipedi'deki yazılışıyla yaz (ör. "Fyodor Dostoyevski", "Kürk Mantolu Madonna").
 Yalnızca JSON: {"names": ["...", "..."]}
 
@@ -74,9 +75,20 @@ def names_from(titles):
     return list(soz.AUTHORS)
 
 
-def _key(name):
-    """Başlıkta aranacak parça: kişi adında soyadı, kitapta adın tamamı."""
-    return soz.lower(name)
+# Dini metin alınmaz (kanalın alınmayan konuları); sözleri ayrıca soz.unfit eler
+RELIGIOUS_AUTHORS = {"gazzâlî", "imam gazali", "gazali", "mevlânâ celâleddîn-i rûmî", "mevlana", "nurullah genç",
+                     "yunus emre", "said nursi", "hacı bektaş-ı veli"}
+
+
+def _keys(item):
+    """Başlıkta aranacak parçalar: adın tamamı; kişide ayrıca uzun soyadı ("Dostoyevski'nin Sözleri").
+    Kemal, Yücel gibi kısa soyadları başka kişilerle karışır, alınmaz."""
+    keys = {soz.lower(item["name"]), soz.lower(item["page"])}
+    if "," not in item["credit"]:  # kitap değil, kişi
+        last = soz.lower(item["page"]).split()[-1]
+        if len(last) >= 6:
+            keys.add(last)
+    return {k for k in keys if k}
 
 
 def book_author(wikitext):
@@ -94,12 +106,16 @@ def verify(names):
     """Vikisöz'de sayfası ve en az üç Türkçe sözü olan adlar: [{page, credit}]."""
     out = []
     for name in names:
+        if soz.lower(name) in RELIGIOUS_AUTHORS:
+            continue
         time.sleep(1)
         try:
             parsed = soz._api("tr.wikiquote.org", action="parse", page=name, prop="wikitext", redirects=1)["parse"]
         except Exception:
             continue  # sayfa yok
         wikitext, page = parsed["wikitext"], parsed["title"]
+        if soz.lower(page) in RELIGIOUS_AUTHORS:
+            continue
         if len(soz.quotes_from(wikitext)) < 3:
             continue
         author = book_author(wikitext)
@@ -110,8 +126,8 @@ def verify(names):
 def rank(items, videos):
     """Her adın geçtiği videoların toplam izlenmesi; en çok izlenen başta."""
     for item in items:
-        keys = {_key(item["name"]), _key(item["page"])}
-        hits = [(t, v) for t, v in videos.values() if any(k and k in soz.lower(t) for k in keys)]
+        keys = _keys(item)
+        hits = [(t, v) for t, v in videos.values() if any(k in soz.lower(t) for k in keys)]
         item["views"], item["videos"] = sum(v for _, v in hits), len(hits)
     return sorted([i for i in items if i["videos"]], key=lambda i: -i["views"])
 

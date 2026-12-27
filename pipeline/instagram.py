@@ -201,7 +201,7 @@ def _publish(token, secret, user_id, linked, meta):
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", "replace")
         if "OAuthException" in body and ("expired" in body.lower() or "session" in body.lower()):
-            raise RuntimeError(f"Instagram anahtarının süresi dolmuş; yeni anahtar alıp {secret} secret'ını "
+            raise RuntimeError(f"Instagram anahtarı geçersiz ya da süresi dolmuş; yeni anahtar alıp {secret} secret'ını "
                                f"güncelleyin. Instagram yanıtı: {body[:300]}")
         raise RuntimeError(f"Instagram yüklemeyi reddetti (HTTP {exc.code}): {body[:800]}")
 

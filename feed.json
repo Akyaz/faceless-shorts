@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-28T11:13:59Z",
-  "run": "46135758030",
-  "event": "workflow_dispatch",
-  "mode": "story",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46135758030",
-  "videos": [
-   {
-    "title": "Beşiktaş Galatasaray Derbisinde 15 Futbolcunun İlk Maç Heyecanı",
-    "url": "https://youtu.be/QN5LsQ7Zc6U",
-    "instagram": "https://www.instagram.com/reel/DgSHvwihlMQ/"
-   }
-  ]
- },
- {
   "time": "2026-11-28T21:30:49Z",
   "run": "46191563116",
   "event": "schedule",
@@ -4368,5 +4353,14 @@
     "instagram_quickrecap": "https://www.instagram.com/reel/Dhc9gYWhZXW/"
    }
   ]
+ },
+ {
+  "time": "2026-12-27T12:58:04Z",
+  "run": "52111709238",
+  "event": "workflow_dispatch",
+  "mode": "sportstory",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52111709238",
+  "videos": []
  }
 ]

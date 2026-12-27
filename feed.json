@@ -1,15 +1,5 @@
 [
  {
-  "time": "2026-11-28T01:30:26Z",
-  "run": "46093274262",
-  "event": "schedule",
-  "mode": "story",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46093274262",
-  "videos": [],
-  "slot": "21:00"
- },
- {
   "time": "2026-11-28T11:03:48Z",
   "run": "46135746594",
   "event": "workflow_dispatch",
@@ -4351,5 +4341,23 @@
    }
   ],
   "slot": "15:00"
+ },
+ {
+  "time": "2026-12-27T12:32:17Z",
+  "run": "52107755872",
+  "event": "workflow_dispatch",
+  "mode": "culture",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52107755872",
+  "videos": [
+   {
+    "title": "Bir Başkadır Variety'nin 2026 En İyi Dizileri Listesinde",
+    "url": "https://youtu.be/fI7P80ANAh0",
+    "instagram": null,
+    "instagram_lavista": "https://www.instagram.com/reel/Dhc7rX8TfsW/",
+    "instagram_quickrecap": "https://www.instagram.com/reel/Dhc7xMViomD/"
+   }
+  ],
+  "slot": "17:00"
  }
 ]

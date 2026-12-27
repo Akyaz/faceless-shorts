@@ -1,15 +1,5 @@
 [
  {
-  "time": "2026-11-28T00:45:06Z",
-  "run": "46089354217",
-  "event": "schedule",
-  "mode": "story",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46089354217",
-  "videos": [],
-  "slot": "21:00"
- },
- {
   "time": "2026-11-28T01:30:26Z",
   "run": "46093274262",
   "event": "schedule",
@@ -4343,5 +4333,23 @@
    }
   ],
   "slot": "12:00"
+ },
+ {
+  "time": "2026-12-27T12:31:41Z",
+  "run": "52107762374",
+  "event": "workflow_dispatch",
+  "mode": "fact",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52107762374",
+  "videos": [
+   {
+    "title": "Versay Sarayı: Lüksün ve Tuvaletsizliğin Şaşırtıcı Tarihi",
+    "url": "https://youtu.be/hYWkHYUWpH4",
+    "instagram": null,
+    "instagram_lavista": "https://www.instagram.com/reel/Dhc7nbvAS29/",
+    "instagram_quickrecap": "https://www.instagram.com/reel/Dhc7sPhvdkN/"
+   }
+  ],
+  "slot": "15:00"
  }
 ]

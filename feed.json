@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-28T21:30:49Z",
-  "run": "46191563116",
-  "event": "schedule",
-  "mode": "culture",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46191563116",
-  "videos": [
-   {
-    "title": "Menekşe Dizisinin Yayın Tarihi Belli Oldu: 7 Aralık'ta Başlıyor",
-    "url": "https://youtu.be/s_ep3F9kooQ",
-    "instagram": "https://www.instagram.com/reel/DgTOWBATxw0/"
-   }
-  ],
-  "slot": "17:00"
- },
- {
   "time": "2026-11-28T22:23:36Z",
   "run": "46195708009",
   "event": "schedule",
@@ -4362,5 +4346,22 @@
   "status": "failure",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52111709238",
   "videos": []
+ },
+ {
+  "time": "2026-12-27T13:17:20Z",
+  "run": "52113952848",
+  "event": "workflow_dispatch",
+  "mode": "soz",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52113952848",
+  "videos": [
+   {
+    "title": "Geçmiyor Günler | Sabahattin Ali Şiiri",
+    "url": null,
+    "instagram": null,
+    "instagram_lavista": null,
+    "instagram_quickrecap": null
+   }
+  ]
  }
 ]

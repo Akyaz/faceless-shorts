@@ -48,6 +48,8 @@ THEMES = [
     ("Ayrılık", ["ayrıl", "veda", "gidiyor", "gittin", "gidersen"], ["train station", "empty road", "airport window"]),
     ("Aşk", ["aşk", "sevda", "sevgi", "seviyor", "sevmek", "sevdi"], ["candle light", "rose petals", "sunset clouds"]),
     ("Acı", ["acı", "keder", "dert", "hüzün", "gözyaş", "mutsuz", "kırgın"], ["rain drops", "dark clouds", "stormy sea"]),
+    ("Yorgunluk", ["yorul", "yorgun", "kırıl", "bıktım", "tükendi"], ["rainy night city", "empty chair window",
+                                                                   "foggy road"]),
     ("Zaman", ["ömür", "ömrü", "yıllar", "yaşlan", "geçmiyor", "geçip gid"], ["clock", "hourglass", "autumn leaves"]),
     ("Umut", ["umut", "ümit"], ["sunrise", "light through clouds", "spring flowers"]),
     ("Mutluluk", ["mutlu"], ["sunlight field", "sunflowers", "calm sea"]),
@@ -197,6 +199,7 @@ def poem_plan(poem):
 # --- Söz ----------------------------------------------------------------------------------------------------
 
 def clean_wiki(line):
+    line = re.sub(r"<br\s*/?>", " ", line)  # dize sonları: "Hani<br>Ben" birleşip "HaniBen" oluyordu
     line = re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", "", line, flags=re.S)
     line = re.sub(r"\{\{[^{}]*\}\}", "", line)
     line = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", line)
@@ -217,6 +220,8 @@ def quotes_from(wikitext):
         if skipping or not re.match(r"^\*[^*:]", line):
             continue
         text = clean_wiki(line[1:])
+        if any(d in lower(text) for d in DISPUTED):
+            continue
         words = len(text.split())
         # Yarım bırakılmış alıntı ("..." ile biten) alınmaz
         # Türkçe olmayan alıntı (Küçük Prens sayfasındaki Fransızca özgün metinler) alınmaz
@@ -258,6 +263,10 @@ def _choose(pool, count):
 
 
 POPULAR = Path(__file__).with_name("soz_populer.json")
+# Her söz gününde taranan yazarlar: kanal sahibi Can Yücel'i istedi (27 Aralık 2026)
+PINNED = ["Can Yücel"]
+# Vikisöz'de olup başkasına ait olduğu tartışılan sözler (internette Can Yücel'e mal edilir); okunmaz (ilke 4)
+DISPUTED = ["ömür dediğin üç gündür", "ben gidiyorum dediğimde"]
 
 
 def sources(rng, popular_path=POPULAR):
@@ -270,9 +279,11 @@ def sources(rng, popular_path=POPULAR):
         items = []
     top = [(i["page"], i["credit"]) for i in sorted(items, key=lambda i: -i.get("views", 0))[:15]]
     rng.shuffle(top)
-    rest = [(a, a) for a in AUTHORS if a not in {p for p, _ in top}]
+    pinned = [(a, a) for a in PINNED]
+    top = [t for t in top if t[0] not in PINNED][:7]
+    rest = [(a, a) for a in AUTHORS if a not in {p for p, _ in top} | set(PINNED)]
     rng.shuffle(rest)
-    return top[:7] + rest[:10 - len(top[:7])]
+    return pinned + top + rest[:10 - len(pinned) - len(top)]
 
 
 def pick_quotes(state, rng, count=3):

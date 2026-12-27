@@ -18,6 +18,8 @@ WIKI = """* Yalnızlık, insanın kendisiyle baş başa kaldığı en dürüst a
 * [[Aşk]] seni seks ile değil sevgiyle bulur.
 * Yaşamak, herkesten daha iyi yaşamak...
 * Les enfants seuls savent ce qu'ils cherchent.
+* Hani<br>Ben artık yalnız şarkı söylemek istiyorum.
+* Ömür dediğin üç gündür, dün geçti yarın meçhuldür, yalnız bugün var.
 == Hakkında ==
 * O, yalnızlığın şairiydi ve hep yalnız kaldı.
 """
@@ -36,7 +38,8 @@ class Text(unittest.TestCase):
 
     def test_quotes_skip_about_unfit_and_unfinished(self):
         self.assertEqual(soz.quotes_from(WIKI), ["Yalnızlık, insanın kendisiyle baş başa kaldığı en dürüst andır.",
-                                                 "Yalnız kalmayı bilmeyen, kalabalıkta da yalnızdır."])
+                                                 "Yalnız kalmayı bilmeyen, kalabalıkta da yalnızdır.",
+                                                 "Hani Ben artık yalnız şarkı söylemek istiyorum."])
 
     def test_theme_and_religion(self):
         self.assertEqual(soz.theme_of("Seni özledim, hasretin yakıyor; ama yalnız değilim."), "Özlem")
@@ -56,7 +59,8 @@ class Popular(unittest.TestCase):
             path.write_text(json.dumps({"items": [{"page": "Kürk Mantolu Madonna", "views": 900,
                                                    "credit": "Sabahattin Ali, Kürk Mantolu Madonna"}]}))
             got = soz.sources(random.Random(1), path)
-        self.assertEqual(got[0], ("Kürk Mantolu Madonna", "Sabahattin Ali, Kürk Mantolu Madonna"))
+        self.assertEqual(got[0], ("Can Yücel", "Can Yücel"))  # kanal sahibinin istediği yazar her gün
+        self.assertEqual(got[1], ("Kürk Mantolu Madonna", "Sabahattin Ali, Kürk Mantolu Madonna"))
         self.assertEqual(len(got), 10)
         self.assertEqual(len(soz.sources(random.Random(1), Path("yok.json"))), 10)
 

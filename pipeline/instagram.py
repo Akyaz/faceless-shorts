@@ -1,6 +1,7 @@
 """Dikey videoyu Instagram'a Reels olarak yükler (Instagram Graph API, dosyadan doğrudan yükleme).
 
-Gerekli ortam değişkeni: IG_ACCESS_TOKEN (instagram_business_content_publish ya da instagram_content_publish izinli)
+Gerekli ortam değişkeni: IG_ACCESS_TOKEN (instagram_business_content_publish ya da instagram_content_publish izinli);
+ek hesaplar: IG_TOKEN_LAVISTA, IG_TOKEN_QUICKRECAP (her video tüm hesaplara yüklenir)
 İsteğe bağlı: IG_USER_ID (yoksa anahtardan bulunur), IG_GRAPH_HOST (Facebook ile giriş yapılmış anahtar için
 graph.facebook.com; varsayılan graph.instagram.com)
 
@@ -180,14 +181,39 @@ def upload(video_path, meta):
     return link.get("permalink") or media["id"]
 
 
-def main():
-    if not os.environ.get("IG_ACCESS_TOKEN"):
-        print("IG_ACCESS_TOKEN yok; Instagram atlanıyor.")
-        return
-    token = os.environ["IG_ACCESS_TOKEN"].strip()
-    os.environ["IG_ACCESS_TOKEN"] = token  # kopyalarken gelen boşluk ve satır sonu anahtarı bozar
+# Her video tüm hesaplara yüklenir; kanal sahibi iki hesap daha bağladı (27 Aralık 2026).
+# (panel kaydındaki anahtar, metadata.json anahtarı, secret adı); ilki asıl hesap, eski kayıtlarla uyumlu.
+ACCOUNTS = [("instagram", "instagram_url", "IG_ACCESS_TOKEN"),
+            ("instagram_lavista", "instagram_lavista_url", "IG_TOKEN_LAVISTA"),
+            ("instagram_quickrecap", "instagram_quickrecap_url", "IG_TOKEN_QUICKRECAP")]
+
+
+def _publish(token, secret, user_id, linked, meta):
+    """Tek hesaba yükler; bağlantıyı döner, hata olursa çalışmayı durdurmadan hata metnini fırlatır."""
+    os.environ["IG_ACCESS_TOKEN"] = token
+    os.environ.pop("IG_USER_ID", None)
+    if user_id:  # IG_USER_ID yalnızca asıl hesabın Facebook anahtarına aittir
+        os.environ["IG_USER_ID"] = user_id
     # Teşhis için yalnızca anahtarın türünü gösteren ilk karakterler yazılır
-    print(f"Instagram anahtarı: {token[:4]}… ({len(token)} karakter), adres: {_host()}")
+    print(f"{secret}: {token[:4]}… ({len(token)} karakter), adres: {_host()}")
+    try:
+        return upload(linked, meta)
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", "replace")
+        if "OAuthException" in body and ("expired" in body.lower() or "session" in body.lower()):
+            raise RuntimeError(f"Instagram anahtarının süresi dolmuş; yeni anahtar alıp {secret} secret'ını "
+                               f"güncelleyin. Instagram yanıtı: {body[:300]}")
+        raise RuntimeError(f"Instagram yüklemeyi reddetti (HTTP {exc.code}): {body[:800]}")
+
+
+def main():
+    main_user = os.environ.get("IG_USER_ID")
+    accounts = [(key, field, secret, os.environ.get(secret, "").strip())  # kopyalarken gelen boşluk anahtarı bozar
+                for key, field, secret in ACCOUNTS]
+    accounts = [a for a in accounts if a[3]]
+    if not accounts:
+        print("Instagram anahtarı yok; Instagram atlanıyor.")
+        return
     video_path, meta_path = sys.argv[1], sys.argv[2]
     meta = json.loads(open(meta_path, encoding="utf-8").read())
     if meta.get("wide"):  # yatay uzun video (aylık derleme) Reels olmaz; panelden yüklenince de atlanır
@@ -195,36 +221,37 @@ def main():
         return
     run = os.environ.get("SOURCE_RUN_ID") or os.environ.get("GITHUB_RUN_ID")
     can_record = bool(run and os.environ.get("GITHUB_TOKEN") and os.environ.get("GITHUB_REPOSITORY"))
-    if not meta.get("instagram_url") and can_record:  # elle tekrar tetiklenince de kayda bakılır
-        from .report import find_link
-        meta["instagram_url"] = find_link(run, meta.get("title"), "instagram")
-    if meta.get("instagram_url"):  # aynı video iki kez paylaşılmasın
-        print(f"Instagram'da zaten var: {meta['instagram_url']}")
-        return
-    try:
-        # Instagram kopyasında YouTube kanalının adresi videonun altında görünür (açıklamadaki bağlantı tıklanmıyor)
-        from . import render
-        linked = str(Path(video_path).with_suffix(".instagram.mp4"))
-        render.add_link(video_path, linked)
-        url = upload(linked, meta)
-    except RuntimeError as exc:
-        sys.exit(str(exc))
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", "replace")
-        if "OAuthException" in body and ("expired" in body.lower() or "session" in body.lower()):
-            sys.exit("Instagram anahtarının süresi dolmuş; yeni anahtar alıp IG_ACCESS_TOKEN secret'ını güncelleyin. "
-                     f"Instagram yanıtı: {body[:300]}")
-        sys.exit(f"Instagram yüklemeyi reddetti (HTTP {exc.code}): {body[:800]}")
-    meta["instagram_url"] = url
-    if can_record and os.environ.get("SOURCE_RUN_ID"):  # elle yüklemede kayıt bu çalışmanın raporuyla yazılmaz
-        from .report import add_link
+    linked, failures = None, []
+    for key, field, secret, token in accounts:
+        if not meta.get(field) and can_record:  # elle tekrar tetiklenince de kayda bakılır
+            from .report import find_link
+            meta[field] = find_link(run, meta.get("title"), key)
+        if meta.get(field):  # aynı video aynı hesapta iki kez paylaşılmasın
+            print(f"{secret} hesabında zaten var: {meta[field]}")
+            continue
         try:
-            add_link(run, meta.get("title"), "instagram", url)
-        except Exception as exc:  # kayıt yazılamasa da paylaşım yapıldı
-            print(f"Instagram bağlantısı panel kaydına yazılamadı: {exc}")
-    with open(meta_path, "w", encoding="utf-8") as f:
-        json.dump(meta, f, ensure_ascii=False, indent=2)
-    print(f"Instagram'a yüklendi: {url}")
+            if linked is None:
+                # Instagram kopyasında YouTube kanalının adresi videonun altında görünür (açıklamadaki bağlantı tıklanmıyor)
+                from . import render
+                linked = str(Path(video_path).with_suffix(".instagram.mp4"))
+                render.add_link(video_path, linked)
+            url = _publish(token, secret, main_user if key == "instagram" else None, linked, meta)
+        except RuntimeError as exc:  # bir hesabın hatası diğer hesapları durdurmaz
+            print(f"{secret}: {exc}")
+            failures.append(f"{secret}: {exc}")
+            continue
+        meta[field] = url
+        if can_record and os.environ.get("SOURCE_RUN_ID"):  # elle yüklemede kayıt bu çalışmanın raporuyla yazılmaz
+            from .report import add_link
+            try:
+                add_link(run, meta.get("title"), key, url)
+            except Exception as exc:  # kayıt yazılamasa da paylaşım yapıldı
+                print(f"Instagram bağlantısı panel kaydına yazılamadı: {exc}")
+        with open(meta_path, "w", encoding="utf-8") as f:
+            json.dump(meta, f, ensure_ascii=False, indent=2)
+        print(f"Instagram'a yüklendi ({secret}): {url}")
+    if failures:
+        sys.exit("\n".join(failures))
 
 
 if __name__ == "__main__":

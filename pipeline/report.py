@@ -30,8 +30,9 @@ def collect(out_dir):
             meta = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
+        from .instagram import ACCOUNTS
         videos.append({"title": meta.get("title", ""), "url": meta.get("youtube_url"),
-                       "instagram": meta.get("instagram_url")})
+                       **{key: meta.get(field) for key, field, _ in ACCOUNTS}})
     return videos
 
 

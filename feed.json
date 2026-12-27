@@ -4348,16 +4348,16 @@
   "videos": []
  },
  {
-  "time": "2026-12-27T13:17:20Z",
+  "time": "2026-12-27T13:39:05Z",
   "run": "52113952848",
   "event": "workflow_dispatch",
   "mode": "soz",
   "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52113952848",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52116868372",
   "videos": [
    {
     "title": "Geçmiyor Günler | Sabahattin Ali Şiiri",
-    "url": null,
+    "url": "https://youtu.be/SboXvuGGJ9w",
     "instagram": null,
     "instagram_lavista": null,
     "instagram_quickrecap": null

@@ -4323,16 +4323,16 @@
   "slot": "pazar 08:30"
  },
  {
-  "time": "2026-12-26T23:02:22Z",
+  "time": "2026-12-27T08:08:41Z",
   "run": "52019599972",
   "event": "workflow_dispatch",
   "mode": "monthly",
   "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52019599972",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52079302644",
   "videos": [
    {
     "title": "Aralık 2026: En Çok İzlenen 13 İlginç Bilgi",
-    "url": null,
+    "url": "https://youtu.be/nhXdqxe1pgI",
     "instagram": null
    }
   ]

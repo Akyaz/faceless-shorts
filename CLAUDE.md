@@ -42,7 +42,7 @@ Görsel kararı konuya göre verilir, video türüne göre değil (`subject_kind
 kişi → kişinin kendi fotoğrafları ve olayın geçtiği şehir; yer ve olay → o yerin fotoğrafı; ne kişisi ne yeri olan
 haber (burs, zam) → video yok, sıradaki haber. Bilgi kartı yalnızca fotoğraflı videoda tek bir paragrafı destekler
 (19 Kasım 2026). Maç programı ve borsa özeti gerçek veriden çizilen kartlarla anlatılır; borsada şirketin serbest
-lisanslı fotoğrafı varsa eklenir (29 Kasım 2026). Beğenilen örnek: Kızılcık Şerbeti videosu (15 Kasım 2026).
+lisanslı fotoğrafı varsa eklenir (29 Kasım 2026). Beğenilen örnek: Kızılcık Şerbeti videosu (15 Kasım 2026). İstisna: şiir ve söz videosunda (`soz.py`) yalnızca derdin havasını veren stok görüntü kullanılır; kanal sahibinin kararı (27 Aralık 2026).
 
 **Değişiklik kuralı:** Bir hata çıkınca önce hangi ilkenin tutmadığı bulunur ve o ilkenin tek uygulaması düzeltilir.
 Yeni kural ancak eskisi kaldırılarak ya da birleştirilerek eklenir. Tür silmek ya da kapatmak için kanal sahibine sorulur.
@@ -65,7 +65,7 @@ Yeni kural ancak eskisi kaldırılarak ya da birleştirilerek eklenir. Tür silm
 - **Takvim:** `pipeline/slots.py` `SLOTS`; saat değişirse panelin planı da (`faceless-shorts-panel/api.js`, `PLAN`).
   Borsa özeti hafta içi 18:45 (29 Kasım 2026), borsa açılmadan hafta içi 09:20; sabah takvimi
   `pipeline/borsa_takvim.json`, yılda bir güncellenir (30 Kasım 2026). Hisse dosyası hafta içi 19:30, yalnızca büyük bir şirket
-  son 24 saatte bilanço açıkladıysa; elle hisse koduyla da üretilir (15 Aralık 2026). Uzun tarih videosu her gün 20:00'de (17 Kasım 2026); haftalık derleme takvimden çıktı, elle çalışır (15 Kasım 2026 ölçümü). Aylık bilgi derlemesi ayın 1'i 14:00: önceki ayın en çok izlenen 25 bilgi Short'u yatay tek videoda, Short'taki metin ve görsellerle (`monthly.yml`, 27 Aralık 2026).
+  son 24 saatte bilanço açıkladıysa; elle hisse koduyla da üretilir (15 Aralık 2026). Uzun tarih videosu her gün 20:00'de (17 Kasım 2026); haftalık derleme takvimden çıktı, elle çalışır (15 Kasım 2026 ölçümü). Şiir ve söz her gün 22:00: ortak dertler üzerine, sırayla telifi bitmiş bir şairin şiiri (Vikikaynak) ya da Vikisöz'den üç kısa söz; metin kaynaktan olduğu gibi, dram müziğiyle, tüm hesaplara (27 Aralık 2026). Aylık bilgi derlemesi ayın 1'i 14:00: önceki ayın en çok izlenen 25 bilgi Short'u yatay tek videoda, Short'taki metin ve görsellerle (`monthly.yml`, 27 Aralık 2026).
 - Yabancı isimler Türkçe seslendirmede doğru okunur (`pronounce`). Son ~10 günde kullanılan görsel tekrar seçilmez.
 
 ## Geliştirme

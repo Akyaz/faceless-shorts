@@ -16,7 +16,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from . import captions, evergreen, horoscope, images, music, onthisday, platforms, playlists, render, review, scenes, script, trends, zodiac_card
+from . import captions, evergreen, horoscope, images, music, onthisday, platforms, playlists, render, review, scenes, script, soz, trends, zodiac_card
 
 
 def _offline_audio(text, out_path):
@@ -264,6 +264,9 @@ def subject_kind(plan):
 def find_images(plan, work):
     """Her segment için arka plan dosyası (yoksa None) ve kaynak satırları."""
     segments = plan["segments"]
+    if plan.get("kind") == "soz":
+        # Şiir ve söz: kanal sahibinin kararıyla yalnızca derdin havasını veren stok görüntü (27 Aralık 2026)
+        return soz.backgrounds(plan, work)
     if any(plan.get("sections") or []):
         return _section_images(plan, work)
     kind = subject_kind(plan)
@@ -572,7 +575,7 @@ def with_subject_photos(args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["story", "world", "trend", "digest", "morning", "sports", "debate", "onthisday", "fact", "sportstory", "culture", "platform",
-                                       "horoscope1", "horoscope2", "horoscope3"],
+                                       "horoscope1", "horoscope2", "horoscope3", "soz"],
                     default="story")
     ap.add_argument("--out", default="out")
     ap.add_argument("--offline", action="store_true")
@@ -596,6 +599,8 @@ def main():
             plan = onthisday.plan()
         elif args.mode.startswith("horoscope"):  # haftalık burç: horoscope1 Koç-Yengeç, 2 Aslan-Akrep, 3 Yay-Balık
             plan = horoscope.plan(int(args.mode[-1]))
+        elif args.mode == "soz":  # şiir ya da söz: metin kaynaktan olduğu gibi, dil modeli yazmaz
+            plan = soz.plan(Path(args.history).parent / "soz.json" if args.history else soz.STATE)
         elif args.mode == "fact":
             plan = evergreen.plan(Path(args.history).parent / "evergreen.json" if args.history else evergreen.STATE)
         else:
@@ -617,6 +622,8 @@ def main():
     wide = plan.get("wide")
     # Dikey videolar başlıktan türetilen kendi görünümü ve sesiyle çıkar (render.make_style)
     look = None if wide else render.make_style(plan["title"], plan.get("lang", "tr"))
+    if look and plan.get("voice"):  # türün kendi okuma biçimi (şiirde yavaş, derin ses)
+        look.update(plan["voice"])
     if look:
         plan["style"] = look
         print("Stil: " + ", ".join(f"{k}={v}" for k, v in look.items() if k != "lang"))

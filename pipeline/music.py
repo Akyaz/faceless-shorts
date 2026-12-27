@@ -14,6 +14,7 @@ TRACKS = {
     "gergin": "The Complex",         # kriz, afet, uyarı
     "umutlu": "Inspired",            # iyi haber
     "huzunlu": "Heartbreaking",      # kayıp, üzücü olay
+    "dram": "Mourning Song",         # şiir ve söz (pipeline/soz.py), 27 Aralık 2026
 }
 GAIN_DB = -15  # seslendirmenin yaklaşık 17 LU altı: duyulur ama konuşmayı bastırmaz
 

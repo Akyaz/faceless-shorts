@@ -29,6 +29,7 @@ PLAYLISTS = {
     "Haftalık Burç Yorumları": "Her pazar gelecek haftanın gökyüzü olaylarıyla 12 burcun haftalık yorumu.",
     "Haftanın Özeti": "Her pazar haftanın en önemli 10 haberi.",
     "Tarih Belgeselleri": "Tarihin dönüm noktaları, sohbet havasında anlatılan uzun belgeseller.",
+    "Şiir ve Söz": "Her akşam yalnızlık, özlem, ayrılık gibi ortak dertler üzerine bir şiir ya da üç söz; telifi bitmiş şairlerden ve Vikisöz'den.",
     "World News": "One story from world news, explained in English.",
     "History Documentaries": "Turning points of history, told as a conversation.",
 }
@@ -48,6 +49,8 @@ BY_LABEL = {
     "SABAH ÖZETİ": "Günün Özeti",
     "TREND": "Bilim ve Teknoloji",
     "WORLD": "World News",
+    "ŞİİR": "Şiir ve Söz",
+    "ÖZLÜ SÖZ": "Şiir ve Söz",
 }
 
 

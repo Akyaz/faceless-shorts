@@ -80,7 +80,8 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python -m pipeline.monthly --month month --out out
       - name: YouTube'a yükle
-        if: ${{ github.event_name == 'schedule' || inputs.upload || inputs.slot != '' }}
+        # Derleme zaten yayındaysa video üretilmez ve yükleme atlanır
+        if: ${{ (github.event_name == 'schedule' || inputs.upload || inputs.slot != '') && hashFiles('out/short.mp4') != '' }}
         env:
           YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}

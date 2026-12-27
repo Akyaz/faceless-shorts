@@ -83,6 +83,19 @@ class Collect(unittest.TestCase):
         self.assertEqual(links, {"444": {"X": "u"}, "111": {"Y": "v"}})
 
 
+    def test_month_already_published_is_skipped(self):
+        feed = [{"mode": "monthly", "run": 9, "videos": [{"title": "Aralık 2026: En Çok İzlenen 13 İlginç Bilgi",
+                                                          "url": "https://youtu.be/x"}]}]
+        self.assertEqual(monthly.already_published(feed, datetime.date(2026, 12, 1)), "https://youtu.be/x")
+        self.assertIsNone(monthly.already_published(feed, datetime.date(2027, 1, 1)))
+        with tempfile.TemporaryDirectory() as root, mock.patch.object(monthly, "_gh", return_value="") as gh, \
+                mock.patch("pipeline.report.read_feed", return_value=(feed, "sha")), \
+                mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "a/b"}):
+            monthly.fetch(root, datetime.date(2027, 1, 1))
+            self.assertTrue((Path(root) / "done").exists())
+        self.assertFalse([a for a in gh.call_args_list if a.args[:2] == ("run", "download")])
+
+
 class Choose(unittest.TestCase):
     def test_most_viewed_first(self):
         plans = [{"url": f"u{i}"} for i in range(4)]

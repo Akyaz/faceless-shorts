@@ -71,6 +71,18 @@ def published(feed, start, end):
     return found
 
 
+def already_published(feed, start):
+    """Bu ayın derlemesi panel kaydında yayınlanmış görünüyorsa bağlantısı. Aralık derlemesinin denemesi 27 Aralık'ta
+    panelden yüklendi; 1 Ocak'taki çalışma aynı videoyu ikinci kez üretmesin (27 Aralık 2026)."""
+    prefix = f"{MONTHS[start.month - 1]} {start.year}:"
+    for entry in feed:
+        if entry.get("mode") == "monthly":
+            for video in entry.get("videos", []):
+                if video.get("url") and video.get("title", "").startswith(prefix):
+                    return video["url"]
+    return None
+
+
 def fetch(dest, today, month=""):
     """Önceki ayın bilgi Shorts'larının metadata.json dosyalarını dest/<çalışma>/ altına indirir; panel kaydındaki
     yayın bağlantılarını dest/links.json'a yazar."""
@@ -89,10 +101,16 @@ def fetch(dest, today, month=""):
         if lo <= datetime.datetime.fromisoformat(created.replace("Z", "+00:00")) < hi:
             runs.add(run)
     try:
-        links = published(read_feed()[0], start, end)
+        feed = read_feed()[0]
     except Exception as exc:
         print(f"Panel kaydı okunamadı ({exc}); yalnızca çalışmada yüklenen videolar alınacak")
-        links = {}
+        feed = []
+    done = already_published(feed, start)
+    if done:  # aynı ayın derlemesi ikinci kez yüklenmesin
+        print(f"Bu ayın derlemesi zaten yayında: {done}")
+        (dest / "done").write_text(done)
+        return
+    links = published(feed, start, end)
     (dest / "links.json").write_text(json.dumps(links, ensure_ascii=False))
     for run in sorted(runs):
         _download(run, "bilgi", dest)
@@ -228,6 +246,9 @@ def main():
         return
     start, _ = window(today, args.ay)
     month = MONTHS[start.month - 1]
+    if (Path(args.month) / "done").exists():
+        print("Bu ayın derlemesi zaten yayında; üretilmedi.")
+        return
     out = Path(args.out)
     work = out / "work"
     work.mkdir(parents=True, exist_ok=True)

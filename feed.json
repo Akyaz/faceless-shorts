@@ -1,22 +1,5 @@
 [
  {
-  "time": "2026-11-28T22:56:39Z",
-  "run": "46197776575",
-  "event": "schedule",
-  "mode": "longform",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46197776575",
-  "videos": [
-   {
-    "title": "Derinkuyu: Bir Evin Bodrumundan Çıkan Yeraltı Şehri",
-    "url": "https://youtu.be/7MRb-nIehZc",
-    "instagram": null
-   }
-  ],
-  "slot": "20:00",
-  "script": "scripts/longform/tr-derinkuyu.json"
- },
- {
   "time": "2026-11-28T23:02:40Z",
   "run": "46199091463",
   "event": "schedule",
@@ -4378,5 +4361,23 @@
     "instagram_quickrecap": "https://www.instagram.com/reel/Dhd2dU2p70C/"
    }
   ]
+ },
+ {
+  "time": "2026-12-28T14:07:30Z",
+  "run": "52310144385",
+  "event": "workflow_dispatch",
+  "mode": "fact",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52310144385",
+  "videos": [
+   {
+    "title": "Mercedes-Benz 300 SL: Saatte 260 Kilometreye Ulaşan Efsane",
+    "url": "https://youtu.be/Qbmihcu_jKE",
+    "instagram": "https://www.instagram.com/reel/DhfrOUfiL2H/",
+    "instagram_lavista": "https://www.instagram.com/reel/DhfrX-Lp0EU/",
+    "instagram_quickrecap": "https://www.instagram.com/reel/DhfrdIDqgAi/"
+   }
+  ],
+  "slot": "12:00"
  }
 ]

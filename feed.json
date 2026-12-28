@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-28T23:02:40Z",
-  "run": "46199091463",
-  "event": "schedule",
-  "mode": "debate",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46199091463",
-  "videos": [
-   {
-    "title": "F-16 Dünya'nın En İyi Savaş Uçağı Mı?",
-    "url": "https://youtu.be/hWs0PmOYQL4",
-    "instagram": "https://www.instagram.com/reel/DgTY3InBJv8/"
-   }
-  ],
-  "slot": "20:30"
- },
- {
   "time": "2026-11-28T23:06:13Z",
   "run": "46199197701",
   "event": "schedule",
@@ -4379,5 +4363,23 @@
    }
   ],
   "slot": "12:00"
+ },
+ {
+  "time": "2026-12-28T14:11:51Z",
+  "run": "52310154239",
+  "event": "workflow_dispatch",
+  "mode": "culture",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52310154239",
+  "videos": [
+   {
+    "title": "Ömür Usta 27 Aralık Reytinglerinde Üç Kategoride Birinci Oldu",
+    "url": "https://youtu.be/h8Bvz6E02qE",
+    "instagram": "https://www.instagram.com/reel/DhfrykvhNr6/",
+    "instagram_lavista": "https://www.instagram.com/reel/Dhfr3drsf3E/",
+    "instagram_quickrecap": "https://www.instagram.com/reel/Dhfr8-_qoIl/"
+   }
+  ],
+  "slot": "17:00"
  }
 ]

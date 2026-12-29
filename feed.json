@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-29T15:52:16Z",
-  "run": "46279789774",
-  "event": "workflow_dispatch",
-  "mode": "borsahafta",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46279789774",
-  "videos": [
-   {
-    "title": "Borsada Haftanın Özeti: CWENE +%14,0, BIST 100 −%1,4 | 23–27 Kasım 2026",
-    "url": null,
-    "instagram": null
-   }
-  ]
- },
- {
   "time": "2026-11-29T16:07:08Z",
   "run": "46280883749",
   "event": "workflow_dispatch",
@@ -4382,5 +4367,22 @@
   "status": "failure",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52457615414",
   "videos": []
+ },
+ {
+  "time": "2026-12-29T11:10:44Z",
+  "run": "52506483953",
+  "event": "workflow_dispatch",
+  "mode": "hisse",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52506483953",
+  "videos": [
+   {
+    "title": "TURSG Hisse Dosyası: Türkiye Sigorta bilanço, F/K, teknik görünüm (28 Aralık)",
+    "url": "https://youtu.be/ttGO2b8hYL4",
+    "instagram": "https://www.instagram.com/reel/Dhh7xlGgHAL/",
+    "instagram_lavista": "https://www.instagram.com/reel/Dhh76Kih3Y1/",
+    "instagram_quickrecap": "https://www.instagram.com/reel/Dhh8BgORr-W/"
+   }
+  ]
  }
 ]

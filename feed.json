@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-29T22:22:10Z",
-  "run": "46316879065",
-  "event": "schedule",
-  "mode": "sportstory",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46316879065",
-  "videos": [
-   {
-    "title": "Fenerbahçe Erzurumspor FK'yı 3-0 Mağlup Etti",
-    "url": "https://youtu.be/zz5ozvdYNOA",
-    "instagram": "https://www.instagram.com/reel/DgV4_Sxhco7/"
-   }
-  ],
-  "slot": "19:00"
- },
- {
   "time": "2026-11-29T23:16:59Z",
   "run": "46320676057",
   "event": "schedule",
@@ -4379,5 +4363,23 @@
    }
   ],
   "slot": "19:00"
+ },
+ {
+  "time": "2026-12-29T17:27:24Z",
+  "run": "52568025832",
+  "event": "workflow_dispatch",
+  "mode": "story",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52568025832",
+  "videos": [
+   {
+    "title": "İstanbul'da Trafik Yoğunluğu Yüzde 85'e Yükseldi",
+    "url": "https://youtu.be/YzYlkycWPPM",
+    "instagram": "https://www.instagram.com/reel/Dhim54OhZRD/",
+    "instagram_lavista": "https://www.instagram.com/reel/DhinBolO9l1/",
+    "instagram_quickrecap": "https://www.instagram.com/reel/DhinFwDBV_a/"
+   }
+  ],
+  "slot": "21:00"
  }
 ]

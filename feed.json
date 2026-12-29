@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-29T15:34:54Z",
-  "run": "46278428038",
-  "event": "workflow_dispatch",
-  "mode": "borsahafta",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46278428038",
-  "videos": [
-   {
-    "title": "Borsada Haftanın Özeti: CWENE +%14,0, BIST 100 −%1,4 | 23–27 Kasım 2026",
-    "url": null,
-    "instagram": null
-   }
-  ]
- },
- {
   "time": "2026-11-29T15:52:16Z",
   "run": "46279789774",
   "event": "workflow_dispatch",
@@ -4388,5 +4373,14 @@
     "instagram_quickrecap": "https://www.instagram.com/reel/Dhgoln0IPpW/"
    }
   ]
+ },
+ {
+  "time": "2026-12-29T05:42:22Z",
+  "run": "52457615414",
+  "event": "workflow_dispatch",
+  "mode": "digest",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52457615414",
+  "videos": []
  }
 ]

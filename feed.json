@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-29T23:25:39Z",
-  "run": "46322856655",
-  "event": "schedule",
-  "mode": "story",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46322856655",
-  "videos": [
-   {
-    "title": "Spurs Celtics NBA Maçı Öncesi Son Durum ve Kadrolar",
-    "url": "https://youtu.be/erpSfzWTiR8",
-    "instagram": "https://www.instagram.com/reel/DgWAR5wswRV/"
-   }
-  ],
-  "slot": "21:00"
- },
- {
   "time": "2026-11-30T12:52:09Z",
   "run": "46422511132",
   "event": "workflow_dispatch",
@@ -4383,5 +4367,15 @@
     "instagram_quickrecap": "https://www.instagram.com/reel/DhiqETKBLKw/"
    }
   ]
+ },
+ {
+  "time": "2026-12-30T15:45:58Z",
+  "run": "52781652954",
+  "event": "workflow_dispatch",
+  "mode": "borsa",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52781652954",
+  "videos": [],
+  "slot": "18:45"
  }
 ]

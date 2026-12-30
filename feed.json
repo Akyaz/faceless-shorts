@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-30T12:52:09Z",
-  "run": "46422511132",
-  "event": "workflow_dispatch",
-  "mode": "borsasabah",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46422511132",
-  "videos": [
-   {
-    "title": "Borsa Açılmadan: Küresel Piyasalar | Altın, Petrol, ABD Borsaları (30 Kasım)",
-    "url": null,
-    "instagram": null
-   }
-  ]
- },
- {
   "time": "2026-11-30T12:53:44Z",
   "run": "46422492370",
   "event": "workflow_dispatch",
@@ -4377,5 +4362,23 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52781652954",
   "videos": [],
   "slot": "18:45"
+ },
+ {
+  "time": "2026-12-30T15:50:51Z",
+  "run": "52781638581",
+  "event": "workflow_dispatch",
+  "mode": "culture",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52781638581",
+  "videos": [
+   {
+    "title": "Susuz Yaz 5. Bölümde Bahar Muhtar Oldu, Osman Eğitmenliği Seçti",
+    "url": "https://youtu.be/EBvv2MwcTW0",
+    "instagram": "https://www.instagram.com/reel/DhlAmX3BDqs/",
+    "instagram_lavista": "https://www.instagram.com/reel/DhlArfphDG3/",
+    "instagram_quickrecap": "https://www.instagram.com/reel/DhlA1aPoyZl/"
+   }
+  ],
+  "slot": "17:00"
  }
 ]

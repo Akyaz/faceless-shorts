@@ -4324,16 +4324,6 @@
   ]
  },
  {
-  "time": "2026-12-30T15:45:58Z",
-  "run": "52781652954",
-  "event": "workflow_dispatch",
-  "mode": "borsa",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52781652954",
-  "videos": [],
-  "slot": "18:45"
- },
- {
   "time": "2026-12-30T15:50:51Z",
   "run": "52781638581",
   "event": "workflow_dispatch",
@@ -4377,5 +4367,23 @@
   "status": "failure",
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52781691773",
   "videos": []
+ },
+ {
+  "time": "2026-12-30T20:08:12Z",
+  "run": "52781652954",
+  "event": "workflow_dispatch",
+  "mode": "borsa",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52781652954",
+  "videos": [
+   {
+    "title": "Borsa Kapanışı: BIST 100 +%0,4 | En Çok Yükselen ve Düşen Hisseler, ENKAI Teknik Görünüm (30 Aralık)",
+    "url": "https://youtu.be/hMMv5P8sxN0",
+    "instagram": "https://www.instagram.com/reel/DhleImoKVyN/",
+    "instagram_lavista": "https://www.instagram.com/reel/DhleNu2CmVg/",
+    "instagram_quickrecap": "https://www.instagram.com/reel/DhleSRSxL5X/"
+   }
+  ],
+  "slot": "18:45"
  }
 ]

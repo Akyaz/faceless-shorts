@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-30T14:30:48Z",
-  "run": "46436810411",
-  "event": "workflow_dispatch",
-  "mode": "horoscope2",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46436810411",
-  "videos": [
-   {
-    "title": "Aslan, Başak, Terazi, Akrep Haftalık Burç Yorumu (30 Kasım - 6 Aralık)",
-    "url": "https://youtu.be/dRRCV5K4GrY",
-    "instagram": "https://www.instagram.com/reel/DgXn2OGtEm1/"
-   }
-  ],
-  "slot": "pazartesi 08:30"
- },
- {
   "time": "2026-11-30T14:36:46Z",
   "run": "46436814896",
   "event": "workflow_dispatch",
@@ -4395,5 +4379,23 @@
    }
   ],
   "slot": "20:30"
+ },
+ {
+  "time": "2026-12-30T20:23:53Z",
+  "run": "52829240542",
+  "event": "workflow_dispatch",
+  "mode": "story",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52829240542",
+  "videos": [
+   {
+    "title": "EYT'yi Kaçıranlara Kademeli Emeklilik Sürprizi Geliyor mu?",
+    "url": "https://youtu.be/Es22wkDfE9E",
+    "instagram": "https://www.instagram.com/reel/DhlfyC9ipzB/",
+    "instagram_lavista": "https://www.instagram.com/reel/Dhlf82BN39R/",
+    "instagram_quickrecap": "https://www.instagram.com/reel/DhlgHbUxnAb/"
+   }
+  ],
+  "slot": "21:00"
  }
 ]

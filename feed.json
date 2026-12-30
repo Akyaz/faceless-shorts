@@ -4360,15 +4360,6 @@
   "slot": "10:00"
  },
  {
-  "time": "2026-12-30T16:05:41Z",
-  "run": "52781691773",
-  "event": "workflow_dispatch",
-  "mode": "story",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52781691773",
-  "videos": []
- },
- {
   "time": "2026-12-30T20:08:12Z",
   "run": "52781652954",
   "event": "workflow_dispatch",
@@ -4385,5 +4376,22 @@
    }
   ],
   "slot": "18:45"
+ },
+ {
+  "time": "2026-12-30T20:10:46Z",
+  "run": "52781691773",
+  "event": "workflow_dispatch",
+  "mode": "story",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52781691773",
+  "videos": [
+   {
+    "title": "Aston Villa Liverpool ile Karşılaşıyor: Premier Lig'de Kritik Maç",
+    "url": "https://youtu.be/8SUWwmq7xxE",
+    "instagram": "https://www.instagram.com/reel/Dhled3rB4Y6/",
+    "instagram_lavista": "https://www.instagram.com/reel/Dhlei5JqsIG/",
+    "instagram_quickrecap": "https://www.instagram.com/reel/DhlennspN2K/"
+   }
+  ]
  }
 ]

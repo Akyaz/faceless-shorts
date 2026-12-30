@@ -1,20 +1,5 @@
 [
  {
-  "time": "2026-11-30T14:11:36Z",
-  "run": "46435961379",
-  "event": "workflow_dispatch",
-  "mode": "borsasabah",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46435961379",
-  "videos": [
-   {
-    "title": "Borsa Açılmadan: Küresel Piyasalar | Altın, Petrol, ABD Borsaları (30 Kasım)",
-    "url": null,
-    "instagram": null
-   }
-  ]
- },
- {
   "time": "2026-11-30T14:22:18Z",
   "run": "46436805330",
   "event": "workflow_dispatch",
@@ -4383,5 +4368,14 @@
    }
   ],
   "slot": "10:00"
+ },
+ {
+  "time": "2026-12-30T16:05:41Z",
+  "run": "52781691773",
+  "event": "workflow_dispatch",
+  "mode": "story",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/52781691773",
+  "videos": []
  }
 ]

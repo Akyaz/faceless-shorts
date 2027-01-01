@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-12-01T06:48:43Z",
-  "run": "46592985562",
-  "event": "schedule",
-  "mode": "sportstory",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46592985562",
-  "videos": [
-   {
-    "title": "Mario Lemina Derbi Hatası Sonrası Özür Diledi: Sorumluluk Benim",
-    "url": "https://youtu.be/2YqMXAy2wNM",
-    "instagram": "https://www.instagram.com/reel/DgZXx3XtM2E/"
-   }
-  ],
-  "slot": "19:00"
- },
- {
   "time": "2026-12-01T07:45:44Z",
   "run": "46598691079",
   "event": "schedule",
@@ -4429,5 +4413,22 @@
    }
   ],
   "slot": "15:00"
+ },
+ {
+  "time": "2027-01-01T21:33:54Z",
+  "run": "53202131433",
+  "event": "workflow_dispatch",
+  "mode": "culture",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/53202131433",
+  "videos": [
+   {
+    "title": "Karakuyu 4. Bölüm Fragmanı: Ferda ile Kahraman Evleniyor",
+    "url": "https://youtu.be/DUTykeMUXPk",
+    "instagram": "https://www.instagram.com/reel/Dhqxkt3AsIG/",
+    "instagram_lavista": "https://www.instagram.com/reel/Dhqxp6MMGl_/",
+    "instagram_quickrecap": "https://www.instagram.com/reel/DhqxvQ5hM3A/"
+   }
+  ]
  }
 ]

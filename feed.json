@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-30T14:36:46Z",
-  "run": "46436814896",
-  "event": "workflow_dispatch",
-  "mode": "horoscope3",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46436814896",
-  "videos": [
-   {
-    "title": "Yay, Oğlak, Kova, Balık Haftalık Burç Yorumu (30 Kasım - 6 Aralık)",
-    "url": "https://youtu.be/MLQ8RLI1aQc",
-    "instagram": "https://www.instagram.com/reel/DgXoho3hMQV/"
-   }
-  ],
-  "slot": "pazartesi 09:00"
- },
- {
   "time": "2026-11-30T15:08:52Z",
   "run": "46436864297",
   "event": "workflow_dispatch",
@@ -4397,5 +4381,15 @@
    }
   ],
   "slot": "21:00"
+ },
+ {
+  "time": "2027-01-01T10:52:18Z",
+  "run": "53127900717",
+  "event": "workflow_dispatch",
+  "mode": "fact",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/53127900717",
+  "videos": [],
+  "slot": "12:00"
  }
 ]

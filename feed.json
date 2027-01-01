@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-30T21:45:22Z",
-  "run": "46519356173",
-  "event": "schedule",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46519356173",
-  "videos": [
-   {
-    "title": "Panama Kanalı: İki Okyanusu Bağlayan Mühendislik Harikası",
-    "url": "https://youtu.be/oGmQutX0bac",
-    "instagram": "https://www.instagram.com/reel/DgYZmTqJRan/"
-   }
-  ],
-  "slot": "12:00"
- },
- {
   "time": "2026-12-01T00:29:32Z",
   "run": "46544867615",
   "event": "schedule",
@@ -4420,5 +4404,24 @@
    }
   ],
   "slot": "21:00"
+ },
+ {
+  "time": "2027-01-01T20:53:15Z",
+  "run": "53196156819",
+  "event": "workflow_dispatch",
+  "mode": "longform",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/53196156819",
+  "videos": [
+   {
+    "title": "The Antikythera Mechanism: A 2,000-Year-Old Computer Found in a Shipwreck",
+    "url": "https://youtu.be/0qzxCKK81KU",
+    "instagram": null,
+    "instagram_lavista": null,
+    "instagram_quickrecap": null
+   }
+  ],
+  "slot": "20:00",
+  "script": "scripts/longform/en-antikythera.json"
  }
 ]

@@ -1,14 +1,5 @@
 [
  {
-  "time": "2026-11-30T15:17:43Z",
-  "run": "46448510753",
-  "event": "workflow_dispatch",
-  "mode": "sports",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46448510753",
-  "videos": []
- },
- {
   "time": "2026-11-30T18:12:10Z",
   "run": "46466762749",
   "event": "workflow_dispatch",
@@ -4409,5 +4400,23 @@
    }
   ],
   "slot": "12:00"
+ },
+ {
+  "time": "2027-01-01T20:40:56Z",
+  "run": "53196169707",
+  "event": "workflow_dispatch",
+  "mode": "soz",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/53196169707",
+  "videos": [
+   {
+    "title": "Seyahat Üstüne Şiirler | Orhan Veli Kanık Şiiri",
+    "url": "https://youtu.be/UJcTkwU-oNY",
+    "instagram": "https://www.instagram.com/reel/Dhqrf93hacM/",
+    "instagram_lavista": "https://www.instagram.com/reel/DhqrlGzpHX4/",
+    "instagram_quickrecap": "https://www.instagram.com/reel/DhqrqE-MST-/"
+   }
+  ],
+  "slot": "22:00"
  }
 ]

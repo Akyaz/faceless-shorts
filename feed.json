@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-12-01T00:29:32Z",
-  "run": "46544867615",
-  "event": "schedule",
-  "mode": "fact",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46544867615",
-  "videos": [
-   {
-    "title": "Uluslararası Uzay İstasyonu Hakkında İnanılmaz Gerçekler",
-    "url": "https://youtu.be/TWlfBuP8iHI",
-    "instagram": "https://www.instagram.com/reel/DgYsYcsPsvU/"
-   }
-  ],
-  "slot": "15:00"
- },
- {
   "time": "2026-12-01T04:22:17Z",
   "run": "46574536785",
   "event": "schedule",
@@ -4423,5 +4407,23 @@
   ],
   "slot": "20:00",
   "script": "scripts/longform/en-antikythera.json"
+ },
+ {
+  "time": "2027-01-01T21:05:04Z",
+  "run": "53196197778",
+  "event": "workflow_dispatch",
+  "mode": "sportstory",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/53196197778",
+  "videos": [
+   {
+    "title": "Barcelona Anadolu Efes Yenilgisi Sonrası Galbiati'yi Göreve Getirdi",
+    "url": "https://youtu.be/Gwo1mV6h0JE",
+    "instagram": "https://www.instagram.com/reel/DhquJhfq5HZ/",
+    "instagram_lavista": "https://www.instagram.com/reel/DhquSPqz4kX/",
+    "instagram_quickrecap": "https://www.instagram.com/reel/DhqubVFImoe/"
+   }
+  ],
+  "slot": "19:00"
  }
 ]

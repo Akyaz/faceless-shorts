@@ -1,15 +1,5 @@
 [
  {
-  "time": "2026-12-01T06:13:58Z",
-  "run": "46588598668",
-  "event": "schedule",
-  "mode": "sportstory",
-  "status": "failure",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46588598668",
-  "videos": [],
-  "slot": "19:00"
- },
- {
   "time": "2026-12-01T06:48:43Z",
   "run": "46592985562",
   "event": "schedule",
@@ -4421,5 +4411,23 @@
   "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/53196224815",
   "videos": [],
   "slot": "17:00"
+ },
+ {
+  "time": "2027-01-01T21:25:49Z",
+  "run": "53196238200",
+  "event": "workflow_dispatch",
+  "mode": "fact",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/53196238200",
+  "videos": [
+   {
+    "title": "Sümela Manastırı: Kayalıklardaki Bin Yıllık Mucize",
+    "url": "https://youtu.be/NqlOcwBO52I",
+    "instagram": "https://www.instagram.com/reel/DhqwlzFBFEK/",
+    "instagram_lavista": "https://www.instagram.com/reel/Dhqwr1XhAOo/",
+    "instagram_quickrecap": "https://www.instagram.com/reel/DhqwzHbzvD_/"
+   }
+  ],
+  "slot": "15:00"
  }
 ]

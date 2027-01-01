@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-11-30T18:12:10Z",
-  "run": "46466762749",
-  "event": "workflow_dispatch",
-  "mode": "borsa",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46466762749",
-  "videos": [
-   {
-    "title": "Borsa Kapanışı: BIST 100 −%0,3 | En Çok Yükselen ve Düşen Hisseler, EREGL Teknik Görünüm (30 Kasım)",
-    "url": "https://youtu.be/yts3GPwQjsg",
-    "instagram": "https://www.instagram.com/reel/DgYBNF6TRqs/"
-   }
-  ],
-  "slot": "18:45"
- },
- {
   "time": "2026-11-30T21:45:22Z",
   "run": "46519356173",
   "event": "schedule",
@@ -4418,5 +4402,23 @@
    }
   ],
   "slot": "22:00"
+ },
+ {
+  "time": "2027-01-01T20:51:45Z",
+  "run": "53196183223",
+  "event": "workflow_dispatch",
+  "mode": "story",
+  "status": "success",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/53196183223",
+  "videos": [
+   {
+    "title": "Malatya Yeşilyurtspor Zirvede: 40 Maçta 100 Gol",
+    "url": "https://youtu.be/cYy6SvpiHlo",
+    "instagram": "https://www.instagram.com/reel/DhqsnJhhtYT/",
+    "instagram_lavista": "https://www.instagram.com/reel/DhqswlZhbwQ/",
+    "instagram_quickrecap": "https://www.instagram.com/reel/Dhqs5JBhBuE/"
+   }
+  ],
+  "slot": "21:00"
  }
 ]

@@ -1,21 +1,5 @@
 [
  {
-  "time": "2026-12-01T07:59:17Z",
-  "run": "46602481706",
-  "event": "schedule",
-  "mode": "story",
-  "status": "success",
-  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/46602481706",
-  "videos": [
-   {
-    "title": "Vergi Borç Yapılandırması 2026: Tecil Faizi Düştü, Taksit Uzadı",
-    "url": "https://youtu.be/-ZbJ1I4FGSE",
-    "instagram": "https://www.instagram.com/reel/DgZf3oKhfT9/"
-   }
-  ],
-  "slot": "21:00"
- },
- {
   "time": "2026-12-01T16:31:47Z",
   "run": "46689138540",
   "event": "workflow_dispatch",
@@ -4433,5 +4417,14 @@
    }
   ],
   "slot": "12:00"
+ },
+ {
+  "time": "2027-01-02T11:56:58Z",
+  "run": "53293568446",
+  "event": "workflow_dispatch",
+  "mode": "fact",
+  "status": "failure",
+  "link": "https://github.com/Akyaz/faceless-shorts/actions/runs/53293568446",
+  "videos": []
  }
 ]
